@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ज्ञान सीढ़ी</title>
+<style>body{font-family:sans-serif;max-width:480px;margin:auto;padding:16px}
+button{display:block;width:100%;padding:14px;margin:8px 0;font-size:18px;border-radius:8px;border:1px solid #888}</style>
+</head><body><h2>ज्ञान सीढ़ी</h2><div id="app"></div>
+<script>
+const app=document.getElementById('app');
+let P=JSON.parse(localStorage.p||'{}');
+const sh=a=>a.slice().sort(()=>Math.random()-.5);
+const R=n=>1+Math.floor(Math.random()*n);
+function mathGen(l){let r=[];for(let k=0;k<5;k++){let m=l*5,a=R(m),b=R(m),q,ans;
+if(l<=3){q=a+" + "+b;ans=a+b}
+else if(l<=6){if(a<b)[a,b]=[b,a];q=a+" − "+b;ans=a-b}
+else{a=R(l+3)+1;b=R(l+3)+1;q=a+" × "+b;ans=a*b}
+r.push({q:q+" = ?",o:[ans,ans+1,ans+2,ans-1].map(String),a:String(ans)})}return r}
+function stat(L){return l=>L[l-1].map(x=>({q:x[0],o:x[1],a:x[1][0]}))}
+const D={
+"गणित":{n:10,gen:mathGen},
+"हिंदी":{n:3,gen:stat([
+[["'सूरज' का पर्यायवाची?",["रवि","चाँद","तारा"]],["'दिन' का विलोम?",["रात","सुबह","शाम"]]],
+[["सही वर्तनी?",["शुद्ध","शुध","सुद्ध"]],["'पानी' का पर्यायवाची?",["जल","आग","हवा"]]],
+[["'राम ने खाना खाया' में क्रिया?",["खाया","राम","खाना"]],["'सुंदर' का विलोम?",["कुरूप","अच्छा","बड़ा"]]]])},
+"English":{n:3,gen:stat([
+[["Plural of cat?",["cats","cates","catt"]],["Opposite of hot?",["cold","warm","big"]]],
+[["She ___ to school daily.",["goes","go","going"]],["I ___ eating now.",["am","is","are"]]],
+[["Past tense of eat?",["ate","eated","eaten"]],["Yesterday I ___ a movie.",["watched","watch","watching"]]]])}
+};
+function home(){app.innerHTML='<h3>विषय चुनिए</h3>';
+for(const s in D){let b=document.createElement('button');b.textContent=s;b.onclick=()=>levels(s);app.appendChild(b)}}
+function levels(s){app.innerHTML='<h3>'+s+'</h3>';let u=P[s]||1;
+for(let i=1;i<=D[s].n;i++){let b=document.createElement('button');
+b.textContent=(i<=u?'लेवल ':'🔒 लेवल ')+i;b.disabled=i>u;b.onclick=()=>quiz(s,i);app.appendChild(b)}
+let h=document.createElement('button');h.textContent='वापस';h.onclick=home;app.appendChild(h)}
+function quiz(s,l){let qs=D[s].gen(l),i=0,sc=0;
+function show(){
+if(i>=qs.length){let ok=sc>=Math.ceil(qs.length*0.6);
+if(ok&&(P[s]||1)==l){P[s]=l+1;localStorage.p=JSON.stringify(P)}
+app.innerHTML='<h3>'+sc+'/'+qs.length+(ok?' शाबाश! अगला लेवल खुल गया':' फिर कोशिश करो')+'</h3>';
+let b=document.createElement('button');b.textContent='आगे';b.onclick=()=>levels(s);app.appendChild(b);return}
+let x=qs[i];app.innerHTML='<h3>'+x.q+'</h3>';
+sh(x.o).forEach(t=>{let b=document.createElement('button');b.textContent=t;
+b.onclick=()=>{if(t===x.a)sc++;i++;show()};app.appendChild(b)})}
+show()}
+home();
+</script></body></html>
