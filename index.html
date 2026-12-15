@@ -150,3 +150,75 @@ two('🔤 Learn English','अंग्रेज़ी सीखें',trLevel,'
 }
 home();
 </script>
+<script>
+const W=[["horse","घोड़ा"],["dog","कुत्ता"],["cat","बिल्ली"],["cow","गाय"],["bird","चिड़िया"],["fish","मछली"],["apple","सेब"],["mango","आम"],["banana","केला"],["book","किताब"],["pen","कलम"],["bag","बैग"],["table","मेज़"],["chair","कुर्सी"],["door","दरवाज़ा"],["window","खिड़की"],["car","गाड़ी"],["bus","बस"],["train","रेलगाड़ी"],["house","घर"],["tree","पेड़"],["flower","फूल"],["boy","लड़का"],["girl","लड़की"],["teacher","शिक्षक"],["doctor","डॉक्टर"],["school","स्कूल"],["ball","गेंद"],["clock","घड़ी"],["phone","फ़ोन"],["key","चाबी"],["shirt","कमीज़"],["shoe","जूता"],["egg","अंडा"],["orange","संतरा"],["umbrella","छाता"],["lion","शेर"],["elephant","हाथी"],["moon","चाँद"],["road","सड़क"]];
+const A=n=>(/^[aeiou]/.test(n[0])?'an ':'a ')+n[0];
+const TP=[
+n=>["I have "+A(n)+".","मेरे पास एक "+n[1]+" है।"],
+n=>["This is "+A(n)+".","यह एक "+n[1]+" है।"],
+n=>["I want "+A(n)+".","मुझे एक "+n[1]+" चाहिए।"],
+n=>["Where is the "+n[0]+"?",n[1]+" कहाँ है?"],
+n=>["I see the "+n[0]+".","मैं "+n[1]+" देखता हूँ।"],
+(n,m)=>["I have "+A(n)+" and "+A(m)+".","मेरे पास एक "+n[1]+" और एक "+m[1]+" है।"],
+(n,m)=>["The "+n[0]+" and the "+m[0]+" are here.",n[1]+" और "+m[1]+" यहाँ हैं।"]];
+function wset(L){if((L-1)%4==0||!S.ws){S.ws=sh(W.map((_,i)=>i)).slice(0,6);save()}return S.ws.map(i=>W[i])}
+
+function trLevel(){const L=S.tr||1,N=['Word meaning','Matching','Fill in the blank','Translation'];
+title('Learn English');
+const d=document.createElement('div');d.className='big';
+d.innerHTML='⭐ Level '+L+'<br><small>'+N[(L-1)%4]+'</small>';app.appendChild(d);
+btn('Start',()=>trPlay(L),'c2');btn('Back',home,'back')}
+
+function trDone(L,g,t){const ok=g>=Math.ceil(t*0.6);if(ok){S.tr=L+1;save()}
+title((ok?'🎉 Great! ':'😅 Try again! ')+g+'/'+t,100);
+btn(ok?'Next level ➜':'Try again',trLevel,ok?'c2':'c1')}
+
+function qrun(items,L){let i=0,g=0,lock=false;
+(function show(){lock=false;
+if(i>=items.length)return trDone(L,g,items.length);
+const x=items[i];title(x.q,i/items.length*100);
+if(x.h){const p=document.createElement('p');p.className='center';p.textContent=x.h;app.appendChild(p)}
+sh(x.o).forEach(t=>{const b=btn(t,()=>{if(lock)return;lock=true;
+if(t===x.a){g++;b.classList.add('ok')}else b.classList.add('bad');
+setTimeout(()=>{i++;show()},700)},'opt')})})()}
+
+function trPlay(L){const st=(L-1)%4,r=Math.floor((L-1)/4),ws=wset(L);
+if(st==0){const items=ws.map(n=>{const rev=r%2==1;
+const oth=sh(W.filter(w=>w!==n)).slice(0,3);
+return rev?{q:n[1],h:'इसे अंग्रेज़ी में क्या कहते हैं?',a:n[0],o:[n[0]].concat(oth.map(w=>w[0]))}
+:{q:n[0],h:'हिंदी में क्या कहते हैं?',a:n[1],o:[n[1]].concat(oth.map(w=>w[1]))}});
+return qrun(items,L)}
+if(st==2){const items=[];for(let k=0;k<5;k++){const n=ws[k%ws.length],t=TP[3+R(0,1)](n);
+const oth=sh(W.filter(w=>w!==n)).slice(0,3);
+items.push({q:t[0].replace(n[0],'____'),h:t[1],a:n[0],o:[n[0]].concat(oth.map(w=>w[0]))})}
+return qrun(items,L)}
+if(st==1){const ps=r>=2?ws:ws.slice(0,4),rt=sh(ps.map(n=>n[1]));let sel=null,mis=0,done=[];
+(function draw(){
+if(done.length==ps.length)return trDone(L,Math.max(0,ps.length-mis),ps.length);
+title('Match the pairs',done.length/ps.length*100);
+const row=document.createElement('div');row.className='grid';row.style.gridTemplateColumns='1fr 1fr';app.appendChild(row);
+const l=document.createElement('div'),rr=document.createElement('div');row.appendChild(l);row.appendChild(rr);
+ps.forEach(n=>{const m=done.includes(n[0]);
+const b=btn(n[0],()=>{sel=n;draw()},m?'ok':(sel===n?'c3':'opt'),l);b.disabled=m});
+rt.forEach(h=>{const m=done.some(e=>W.find(w=>w[0]==e)[1]==h);
+const b=btn(h,()=>{if(!sel)return;if(sel[1]===h)done.push(sel[0]);else mis++;sel=null;draw()},m?'ok':'opt',rr);b.disabled=m})})();
+return}
+const items=[];for(let k=0;k<3;k++){const a=ws[R(0,5)],b=ws[R(0,5)];
+items.push(TP[r>=1&&a!==b?R(0,6):R(0,4)](a,b))}
+let i=0,ok=0;
+(function show(){
+if(i>=items.length)return trDone(L,ok,items.length);
+const h=items[i][1],e=items[i][0].replace(/[.?]/g,''),w=e.split(' ');
+const tl=sh(w.concat(sh(['the','is','not','very','to']).slice(0,2)));let used=[];
+(function draw(){title(h,i/items.length*100);
+const d=document.createElement('div');d.className='big';
+d.textContent=used.map(j=>tl[j]).join(' ')||'...';app.appendChild(d);
+const box=document.createElement('div');box.className='center';app.appendChild(box);
+tl.forEach((t,j)=>{if(!used.includes(j))btn(t,()=>{used.push(j);draw()},'t',box)});
+btn('Clear',()=>{used=[];draw()},'c4');
+btn('Check',()=>{const right=used.map(j=>tl[j]).join(' ').toLowerCase()===e.toLowerCase();
+if(right)ok++;d.classList.add(right?'ok':'bad');
+d.textContent=(right?'✅ ':'❌ ')+e;
+setTimeout(()=>{i++;show()},1100)},'c2')})()})()}
+home();
+    </script>
