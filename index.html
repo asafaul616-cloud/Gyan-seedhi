@@ -1,23 +1,49 @@
 <!DOCTYPE html>
 <html lang="hi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ज्ञान सीढ़ी</title>
+<meta name="theme-color" content="#6a3de8">
+<title>Gyan Seedhi</title>
 <link rel="manifest" href="manifest.json">
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}</script>
-<style>body{font-family:sans-serif;max-width:480px;margin:auto;padding:16px}
-button{display:block;width:100%;padding:14px;margin:8px 0;font-size:18px;border-radius:8px;border:1px solid #888}
-.t{display:inline-block;width:auto;padding:10px 14px;margin:4px}</style>
-</head><body><h2>ज्ञान सीढ़ी</h2><div id="app"></div>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;background:#f1eefe;color:#222}
+.top{background:linear-gradient(135deg,#6a3de8,#ff6bb5);color:#fff;padding:26px 16px 22px;text-align:center;border-radius:0 0 28px 28px;box-shadow:0 6px 16px rgba(106,61,232,.3)}
+.top h1{margin:0;font-size:34px;letter-spacing:1px}
+.top p{margin:6px 0 0;opacity:.9}
+#app{max-width:480px;margin:auto;padding:18px}
+h3{font-size:22px;margin:10px 0 14px;text-align:center}
+button{display:block;width:100%;padding:16px;margin:10px 0;font-size:18px;font-weight:600;border:none;border-radius:16px;color:#fff;background:#6a3de8;box-shadow:0 4px 0 #4b27b5;cursor:pointer}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #4b27b5}
+.c1{background:#ff7a45;box-shadow:0 4px 0 #c9501f}
+.c2{background:#14b8a6;box-shadow:0 4px 0 #0c8579}
+.c3{background:#3b82f6;box-shadow:0 4px 0 #2159b8}
+.c4{background:#f59e0b;box-shadow:0 4px 0 #b97706}
+.c5{background:#ec4899;box-shadow:0 4px 0 #b02a70}
+.back{background:#9aa0b4;box-shadow:0 4px 0 #6f748a}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.grid button{margin:0;padding:20px 6px;font-size:20px}
+.opt{background:#fff;color:#222;border:2px solid #d9d2fb;box-shadow:0 4px 0 #d9d2fb}
+.ok{background:#22c55e!important;color:#fff!important;border-color:#16a34a!important}
+.bad{background:#ef4444!important;color:#fff!important;border-color:#b91c1c!important}
+.bar{height:12px;background:#ddd6fb;border-radius:8px;overflow:hidden;margin-bottom:8px}
+.bar div{height:100%;background:linear-gradient(90deg,#22c55e,#a3e635);transition:width .3s}
+.big{font-size:26px;text-align:center;background:#fff;border-radius:16px;padding:18px;margin:10px 0;min-height:64px}
+.t{display:inline-block;width:auto;padding:12px 16px;margin:5px;background:#fff;color:#222;border:2px solid #d9d2fb;box-shadow:0 3px 0 #d9d2fb}
+.center{text-align:center}
+</style></head><body>
+<div class="top"><h1>Gyan Seedhi</h1><p>सीखो, चढ़ो, आगे बढ़ो</p></div>
+<div id="app"></div>
 <script>
 const app=document.getElementById('app');
 const S=JSON.parse(localStorage.g||'{"lv":{},"seen":{},"tr":1}');
 const save=()=>localStorage.g=JSON.stringify(S);
 const sh=a=>a.slice().sort(()=>Math.random()-.5);
 const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
-function btn(t,f,cls){const b=document.createElement('button');b.textContent=t;b.onclick=f;if(cls)b.className=cls;app.appendChild(b);return b}
-function title(t){app.innerHTML='<h3>'+t+'</h3>'}
+const COL=['c1','c2','c3','c4','c5'];
+function btn(t,f,cls,parent){const b=document.createElement('button');b.textContent=t;b.onclick=f;if(cls)b.className=cls;(parent||app).appendChild(b);return b}
+function title(t,p){app.innerHTML=(p!=null?'<div class="bar"><div style="width:'+p+'%"></div></div>':'')+'<h3>'+t+'</h3>'}
 
-/* सवालों का भंडार: BANK[क्लास][विषय] = [ [सवाल, सही उत्तर, ग़लत1, ग़लत2], ... ] */
 const BANK={
 "9":{
 "विज्ञान":[
@@ -50,29 +76,36 @@ const pool=((BANK[c]||{})[s]||[]).filter(r=>!seen.includes(r[0]));
 return pool.length?sh(pool).slice(0,5).map(r=>({q:r[0],o:r.slice(1),a:r[1]})):null}
 
 function home(){title('क्या सीखना है?');
-btn('📚 क्लास क्विज़',classes);btn('🔤 अंग्रेज़ी अनुवाद',trLevel)}
-function classes(){title('क्लास चुनिए');
-for(let c=1;c<=12;c++)btn('क्लास '+c,()=>subjects(c));btn('वापस',home)}
-const SUBS=["गणित","हिंदी","अंग्रेज़ी","विज्ञान","सामाजिक विज्ञान"];
-function subjects(c){title('क्लास '+c);SUBS.forEach(s=>btn(s,()=>lvl(c,s)));btn('वापस',classes)}
+btn('📚 क्लास क्विज़',classes,'c3');btn('🔤 अंग्रेज़ी अनुवाद',trLevel,'c1')}
+function classes(){title('अपनी क्लास चुनिए');
+const g=document.createElement('div');g.className='grid';app.appendChild(g);
+for(let c=1;c<=12;c++)btn(String(c),()=>subjects(c),COL[c%5],g);
+btn('वापस',home,'back')}
+const SUBS=[["गणित","🔢"],["हिंदी","📖"],["अंग्रेज़ी","🔤"],["विज्ञान","🔬"],["सामाजिक विज्ञान","🌍"]];
+function subjects(c){title('क्लास '+c);
+SUBS.forEach((s,i)=>btn(s[1]+' '+s[0],()=>lvl(c,s[0]),COL[i]));
+btn('वापस',classes,'back')}
 function lvl(c,s){const L=S.lv[c+s]||1;
-title('क्लास '+c+' · '+s+' · लेवल '+L);
-btn('शुरू करो',()=>play(c,s,L));btn('वापस',()=>subjects(c))}
+title('क्लास '+c+' · '+s);
+const d=document.createElement('div');d.className='big';d.textContent='⭐ लेवल '+L;app.appendChild(d);
+btn('शुरू करो',()=>play(c,s,L),'c2');btn('वापस',()=>subjects(c),'back')}
 
 function play(c,s,L){
 const qs=getQs(c,s,L);
-if(!qs){title('इस विषय के नए सवाल अभी खत्म हो गए। जल्द नए आएँगे।');btn('वापस',()=>subjects(c));return}
-let i=0,sc=0;
+if(!qs){title('इस विषय के नए सवाल अभी खत्म हो गए। जल्द नए आएँगे।');btn('वापस',()=>subjects(c),'back');return}
+let i=0,sc=0,lock=false;
 function show(){
+lock=false;
 if(i>=qs.length){const ok=sc>=Math.ceil(qs.length*0.6);
 if(ok){qs.forEach(x=>S.seen[c+s].push(x.q));S.lv[c+s]=L+1;save()}
-title(sc+'/'+qs.length+(ok?' शाबाश! अगला लेवल खुल गया':' फिर कोशिश करो'));
-btn(ok?'अगला लेवल':'दोबारा',()=>lvl(c,s));return}
-const x=qs[i];title(x.q);
-sh(x.o).forEach(t=>btn(t,()=>{if(t===x.a)sc++;i++;show()}))}
+title((ok?'🎉 शाबाश! ':'😅 फिर कोशिश करो! ')+sc+'/'+qs.length,100);
+btn(ok?'अगला लेवल ➜':'दोबारा',()=>lvl(c,s),ok?'c2':'c1');return}
+const x=qs[i];title(x.q,i/qs.length*100);
+sh(x.o).forEach(t=>{const b=btn(t,()=>{if(lock)return;lock=true;
+if(t===x.a){sc++;b.classList.add('ok')}else b.classList.add('bad');
+setTimeout(()=>{i++;show()},700)},'opt')})}
 show()}
 
-/* अंग्रेज़ी अनुवाद: [हिंदी, अंग्रेज़ी] */
 const TR=[
 ["मैं स्कूल जाता हूँ","I go to school"],
 ["वह पानी पीती है","She drinks water"],
@@ -81,25 +114,39 @@ const TR=[
 ["वह एक डॉक्टर है","He is a doctor"],
 ["मुझे चाय पसंद है","I like tea"]];
 const EXTRA=["the","is","a","not","and","to","he","very"];
-function trLevel(){const L=S.tr||1;
-title('अंग्रेज़ी अनुवाद · लेवल '+L);btn('शुरू करो',()=>trPlay(L));btn('वापस',home)}
+function trLevel(){const L=S.tr||1;title('अंग्रेज़ी अनुवाद');
+const d=document.createElement('div');d.className='big';d.textContent='⭐ लेवल '+L;app.appendChild(d);
+btn('शुरू करो',()=>trPlay(L),'c2');btn('वापस',home,'back')}
 function trPlay(L){
 const items=TR.slice((L-1)*3,L*3);
-if(!items.length){title('नए वाक्य जल्द आएँगे।');btn('वापस',home);return}
+if(!items.length){title('नए वाक्य जल्द आएँगे।');btn('वापस',home,'back');return}
 let i=0,ok=0;
 function show(){
 if(i>=items.length){const p=ok>=2;if(p){S.tr=L+1;save()}
-title(ok+'/'+items.length+(p?' शाबाश!':' फिर कोशिश करो'));
-btn(p?'अगला लेवल':'दोबारा',trLevel);return}
+title((p?'🎉 शाबाश! ':'😅 फिर कोशिश करो! ')+ok+'/'+items.length,100);
+btn(p?'अगला लेवल ➜':'दोबारा',trLevel,p?'c2':'c1');return}
 const h=items[i][0],e=items[i][1],w=e.split(' ');
 const tiles=sh(w.concat(sh(EXTRA).slice(0,2)));let used=[];
-function draw(){title(h);
-const d=document.createElement('p');d.style.fontSize='22px';
+function draw(){title(h,i/items.length*100);
+const d=document.createElement('div');d.className='big';
 d.textContent=used.map(j=>tiles[j]).join(' ')||'...';app.appendChild(d);
-tiles.forEach((t,j)=>{if(!used.includes(j))btn(t,()=>{used.push(j);draw()},'t')});
-btn('हटाओ',()=>{used=[];draw()});
-btn('जाँचो',()=>{if(used.map(j=>tiles[j]).join(' ')===e)ok++;i++;show()})}
+const box=document.createElement('div');box.className='center';app.appendChild(box);
+tiles.forEach((t,j)=>{if(!used.includes(j))btn(t,()=>{used.push(j);draw()},'t',box)});
+btn('हटाओ',()=>{used=[];draw()},'c4');
+btn('जाँचो',()=>{const right=used.map(j=>tiles[j]).join(' ')===e;
+if(right)ok++;d.classList.add(right?'ok':'bad');
+d.textContent=right?'✅ '+e:'❌ '+e;
+setTimeout(()=>{i++;show()},1100)},'c2')}
 draw()}
 show()}
 home();
 </script></body></html>
+<script>
+function home(){
+app.innerHTML='<div class="big" style="background:linear-gradient(135deg,#fff,#ffe9f4)"><div style="font-size:46px">🪜</div><b>Welcome to Gyan Seedhi</b><br><span style="font-size:18px">ज्ञान सीढ़ी में आपका स्वागत है</span><br><small>Climb one step at a time</small><br><small>हर दिन एक सीढ़ी ऊपर चढ़ो</small></div>';
+const two=(en,hi,f,cls)=>{const b=btn('',f,cls);b.innerHTML=en+'<br><span style="font-size:15px;font-weight:400">'+hi+'</span>'};
+two('📚 Class Quiz','क्लास के हिसाब से क्विज़',classes,'c3');
+two('🔤 Learn English','अंग्रेज़ी सीखें',trLevel,'c1');
+}
+home();
+</script>
