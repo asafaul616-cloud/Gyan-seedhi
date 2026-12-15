@@ -222,3 +222,23 @@ d.textContent=(right?'✅ ':'❌ ')+e;
 setTimeout(()=>{i++;show()},1100)},'c2')})()})()}
 home();
     </script>
+<script>
+function classes(){title('Choose your class');
+const g=document.createElement('div');g.className='grid';app.appendChild(g);
+for(let c=1;c<=12;c++)btn('Class '+c,()=>subjects(c),COL[c%5],g);
+btn('Back',home,'back')}
+</script>
+<script>
+W.push(["sun","सूरज"],["star","तारा"],["river","नदी"],["mountain","पहाड़"],["milk","दूध"],["bread","रोटी"],["rice","चावल"],["water","पानी"],["tea","चाय"],["friend","दोस्त"],["mother","माँ"],["father","पिता"],["brother","भाई"],["sister","बहन"],["king","राजा"],["garden","बगीचा"],["market","बाज़ार"],["village","गाँव"],["city","शहर"],["letter","चिट्ठी"],["song","गाना"],["picture","तस्वीर"],["bed","बिस्तर"],["lamp","दीया"],["knife","चाकू"],["spoon","चम्मच"],["cap","टोपी"],["bicycle","साइकिल"],["boat","नाव"],["horse","घोड़ा"]);
+const V=[["eat","खा","खाना"],["drink","पी","पीना"],["read","पढ़","पढ़ना"],["write","लिख","लिखना"],["play","खेल","खेलना"],["sing","गा","गाना"],["run","दौड़","दौड़ना"],["sleep","सो","सोना"],["walk","चल","चलना"],["swim","तैर","तैरना"],["dance","नाच","नाचना"],["laugh","हँस","हँसना"]];
+const NM=[["Ravi","रवि"],["Sita","सीता"],["Amit","अमित"],["Priya","प्रिया"],["Rahul","राहुल"],["Neha","नेहा"]];
+const NT=[
+()=>{const v=V[R(0,11)];return["I like to "+v[0]+".","मुझे "+v[2]+" पसंद है।"]},
+()=>{const v=V[R(0,11)];return["I can "+v[0]+".","मैं "+v[1]+" सकता हूँ।"]},
+()=>{const v=V[R(0,11)],p=NM[R(0,5)];return[p[0]+" likes to "+v[0]+".",p[1]+" को "+v[2]+" पसंद है।"]},
+()=>{const v=V[R(0,11)];return["We want to "+v[0]+".","हम "+v[2]+" चाहते हैं।"]},
+(n)=>{const p=NM[R(0,5)];return[p[0]+" has "+A(n)+".",p[1]+" के पास एक "+n[1]+" है।"]},
+(n)=>{const p=NM[R(0,5)];return[p[0]+" sees the "+n[0]+".",p[1]+" "+n[1]+" देखता है।"]}];
+const OLD=TP.slice(0,3);
+for(let i=0;i<3;i++)TP[i]=(n,m)=>R(0,2)==0?NT[R(0,NT.length-1)](n,m):OLD[i](n,m);
+</script>
