@@ -279,4 +279,24 @@ W.push(["lizard","छिपकली"],["hawk","बाज़"],["swan","हं�
 ["bat","बल्ला"],["hockey","हॉकी"],["cricket","क्रिकेट"],["football","फ़ुटबॉल"],["net","जाल"],["trophy","ट्रॉफ़ी"],["tabla","तबला"],["harmonium","हारमोनियम"],["violin","वायलिन"],["trumpet","तुरही"],
 ["bubble","बुलबुला"],["balloon","गुब्बारा"],["feather","पंख"],["nest","घोंसला"],["cage","पिंजरा"],["web","जाला"],["horn","सींग"],["tail","पूँछ"],["shell","सीप"],["pearl","मोती"],["diamond","हीरा"],["coal","कोयला"],["ash","राख"],["brick","ईंट"],["glue","गोंद"],["thread","धागा"],["wool","ऊन"],["silk","रेशम"]);
 </script>
-
+<script>
+const st=document.createElement('style');
+st.textContent=`
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes gl{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
+.hero{background:linear-gradient(120deg,#6a3de8,#ff6bb5,#ffb703,#14b8a6);background-size:300% 300%;animation:gl 8s ease infinite;color:#fff;border-radius:26px;padding:26px 16px;text-align:center;box-shadow:0 10px 24px rgba(106,61,232,.35);margin-bottom:18px}
+.hero .ic{font-size:72px;animation:fl 2.4s ease-in-out infinite}
+.hero h2{margin:6px 0;font-size:28px}
+.hero p{margin:4px 0;opacity:.95}
+.pills{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.pills span{background:rgba(255,255,255,.25);padding:6px 12px;border-radius:20px;font-size:14px}
+`;
+document.head.appendChild(st);
+home=function(){
+app.innerHTML='<div class="hero"><div class="ic">🪜</div><h2>Welcome to Gyan Seedhi</h2><p>ज्ञान सीढ़ी में आपका स्वागत है</p><p>Climb one step at a time</p><p>हर दिन एक सीढ़ी ऊपर चढ़ो</p><div class="pills"><span>⭐ Levels</span><span>🧠 Quiz</span><span>🔤 English</span><span>🏆 Fun</span></div></div>';
+const two=(en,hi,f,cls)=>{const b=btn('',f,cls);b.innerHTML=en+'<br><span style="font-size:15px;font-weight:400">'+hi+'</span>'};
+two('📚 Class Quiz','क्लास के हिसाब से क्विज़',classes,'c3');
+two('🔤 Learn English','अंग्रेज़ी सीखें',trLevel,'c1');
+};
+home();
+</script>
