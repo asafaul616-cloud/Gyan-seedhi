@@ -300,3 +300,14 @@ two('🔤 Learn English','अंग्रेज़ी सीखें',trLevel,'
 };
 home();
 </script>
+<script>
+document.title='Seekho Star';
+document.querySelector('.top h1').textContent='Seekho Star';
+document.querySelector('.top p').textContent='सीखो, चमको, आगे बढ़ो';
+const oldHome=home;
+home=function(){oldHome();
+const h=document.querySelector('.hero h2');if(h)h.textContent='Welcome to Seekho Star';
+const p=document.querySelectorAll('.hero p');if(p[0])p[0].textContent='सीखो स्टार में आपका स्वागत है';
+const i=document.querySelector('.hero .ic');if(i)i.textContent='⭐'};
+home();
+</script>
