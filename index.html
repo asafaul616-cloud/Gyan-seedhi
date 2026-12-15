@@ -1,48 +1,105 @@
 <!DOCTYPE html>
 <html lang="hi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ज्ञान सीढ़ी</title><link rel="manifest" href="manifest.json">
-  <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}</script>
+<title>ज्ञान सीढ़ी</title>
+<link rel="manifest" href="manifest.json">
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}</script>
 <style>body{font-family:sans-serif;max-width:480px;margin:auto;padding:16px}
-button{display:block;width:100%;padding:14px;margin:8px 0;font-size:18px;border-radius:8px;border:1px solid #888}</style>
+button{display:block;width:100%;padding:14px;margin:8px 0;font-size:18px;border-radius:8px;border:1px solid #888}
+.t{display:inline-block;width:auto;padding:10px 14px;margin:4px}</style>
 </head><body><h2>ज्ञान सीढ़ी</h2><div id="app"></div>
 <script>
 const app=document.getElementById('app');
-let P=JSON.parse(localStorage.p||'{}');
+const S=JSON.parse(localStorage.g||'{"lv":{},"seen":{},"tr":1}');
+const save=()=>localStorage.g=JSON.stringify(S);
 const sh=a=>a.slice().sort(()=>Math.random()-.5);
-const R=n=>1+Math.floor(Math.random()*n);
-function mathGen(l){let r=[];for(let k=0;k<5;k++){let m=l*5,a=R(m),b=R(m),q,ans;
-if(l<=3){q=a+" + "+b;ans=a+b}
-else if(l<=6){if(a<b)[a,b]=[b,a];q=a+" − "+b;ans=a-b}
-else{a=R(l+3)+1;b=R(l+3)+1;q=a+" × "+b;ans=a*b}
-r.push({q:q+" = ?",o:[ans,ans+1,ans+2,ans-1].map(String),a:String(ans)})}return r}
-function stat(L){return l=>L[l-1].map(x=>({q:x[0],o:x[1],a:x[1][0]}))}
-const D={
-"गणित":{n:10,gen:mathGen},
-"हिंदी":{n:3,gen:stat([
-[["'सूरज' का पर्यायवाची?",["रवि","चाँद","तारा"]],["'दिन' का विलोम?",["रात","सुबह","शाम"]]],
-[["सही वर्तनी?",["शुद्ध","शुध","सुद्ध"]],["'पानी' का पर्यायवाची?",["जल","आग","हवा"]]],
-[["'राम ने खाना खाया' में क्रिया?",["खाया","राम","खाना"]],["'सुंदर' का विलोम?",["कुरूप","अच्छा","बड़ा"]]]])},
-"English":{n:3,gen:stat([
-[["Plural of cat?",["cats","cates","catt"]],["Opposite of hot?",["cold","warm","big"]]],
-[["She ___ to school daily.",["goes","go","going"]],["I ___ eating now.",["am","is","are"]]],
-[["Past tense of eat?",["ate","eated","eaten"]],["Yesterday I ___ a movie.",["watched","watch","watching"]]]])}
-};
-function home(){app.innerHTML='<h3>विषय चुनिए</h3>';
-for(const s in D){let b=document.createElement('button');b.textContent=s;b.onclick=()=>levels(s);app.appendChild(b)}}
-function levels(s){app.innerHTML='<h3>'+s+'</h3>';let u=P[s]||1;
-for(let i=1;i<=D[s].n;i++){let b=document.createElement('button');
-b.textContent=(i<=u?'लेवल ':'🔒 लेवल ')+i;b.disabled=i>u;b.onclick=()=>quiz(s,i);app.appendChild(b)}
-let h=document.createElement('button');h.textContent='वापस';h.onclick=home;app.appendChild(h)}
-function quiz(s,l){let qs=D[s].gen(l),i=0,sc=0;
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+function btn(t,f,cls){const b=document.createElement('button');b.textContent=t;b.onclick=f;if(cls)b.className=cls;app.appendChild(b);return b}
+function title(t){app.innerHTML='<h3>'+t+'</h3>'}
+
+/* सवालों का भंडार: BANK[क्लास][विषय] = [ [सवाल, सही उत्तर, ग़लत1, ग़लत2], ... ] */
+const BANK={
+"9":{
+"विज्ञान":[
+["पदार्थ की सामान्य अवस्थाएँ कितनी हैं?","तीन","पाँच","एक"],
+["जल का क्वथनांक कितना है?","100 °C","50 °C","0 °C"],
+["ध्वनि किस माध्यम में नहीं चलती?","निर्वात","जल","वायु"]],
+"हिंदी":[
+["'सूरज' का पर्यायवाची?","रवि","चाँद","तारा"],
+["'दिन' का विलोम?","रात","सुबह","शाम"]]
+}};
+
+function mathQ(c,L){
+const k=c<=2?0:c<=4?1:c<=6?2:c<=8?3:4,m=5+L*3+c*2;
+let a=R(1,m),b=R(1,m),q,ans;
+if(k==0){if(R(0,1)){q=a+" + "+b+" = ?";ans=a+b}else{if(a<b)[a,b]=[b,a];q=a+" − "+b+" = ?";ans=a-b}}
+else if(k==1){a=R(2,5+L+c);b=R(2,9+L);q=a+" × "+b+" = ?";ans=a*b}
+else if(k==2){b=R(2,9+L);ans=R(2,10+L*2);a=b*ans;q=a+" ÷ "+b+" = ?"}
+else if(k==3){a=R(2,9+L);b=R(2,12+L);let d=R(1,m);q=a+" × "+b+" + "+d+" = ?";ans=a*b+d}
+else{a=R(2,9);ans=R(1,10+L);b=R(1,20+L*2);q=a+"x + "+b+" = "+(a*ans+b)+" तो x = ?"}
+let s=new Set([ans]);while(s.size<4)s.add(ans+R(-6,6));
+return{q:q,o:[...s].map(String),a:String(ans)}}
+
+function getQs(c,s,L){
+const sk=c+s;S.seen[sk]=S.seen[sk]||[];const seen=S.seen[sk];let out=[];
+if(s=="गणित"){let t=0;
+while(out.length<5&&t<200){t++;const x=mathQ(c,L);
+if(!seen.includes(x.q)&&!out.some(y=>y.q==x.q))out.push(x)}
+return out.length?out:null}
+const pool=((BANK[c]||{})[s]||[]).filter(r=>!seen.includes(r[0]));
+return pool.length?sh(pool).slice(0,5).map(r=>({q:r[0],o:r.slice(1),a:r[1]})):null}
+
+function home(){title('क्या सीखना है?');
+btn('📚 क्लास क्विज़',classes);btn('🔤 अंग्रेज़ी अनुवाद',trLevel)}
+function classes(){title('क्लास चुनिए');
+for(let c=1;c<=12;c++)btn('क्लास '+c,()=>subjects(c));btn('वापस',home)}
+const SUBS=["गणित","हिंदी","अंग्रेज़ी","विज्ञान","सामाजिक विज्ञान"];
+function subjects(c){title('क्लास '+c);SUBS.forEach(s=>btn(s,()=>lvl(c,s)));btn('वापस',classes)}
+function lvl(c,s){const L=S.lv[c+s]||1;
+title('क्लास '+c+' · '+s+' · लेवल '+L);
+btn('शुरू करो',()=>play(c,s,L));btn('वापस',()=>subjects(c))}
+
+function play(c,s,L){
+const qs=getQs(c,s,L);
+if(!qs){title('इस विषय के नए सवाल अभी खत्म हो गए। जल्द नए आएँगे।');btn('वापस',()=>subjects(c));return}
+let i=0,sc=0;
 function show(){
-if(i>=qs.length){let ok=sc>=Math.ceil(qs.length*0.6);
-if(ok&&(P[s]||1)==l){P[s]=l+1;localStorage.p=JSON.stringify(P)}
-app.innerHTML='<h3>'+sc+'/'+qs.length+(ok?' शाबाश! अगला लेवल खुल गया':' फिर कोशिश करो')+'</h3>';
-let b=document.createElement('button');b.textContent='आगे';b.onclick=()=>levels(s);app.appendChild(b);return}
-let x=qs[i];app.innerHTML='<h3>'+x.q+'</h3>';
-sh(x.o).forEach(t=>{let b=document.createElement('button');b.textContent=t;
-b.onclick=()=>{if(t===x.a)sc++;i++;show()};app.appendChild(b)})}
+if(i>=qs.length){const ok=sc>=Math.ceil(qs.length*0.6);
+if(ok){qs.forEach(x=>S.seen[c+s].push(x.q));S.lv[c+s]=L+1;save()}
+title(sc+'/'+qs.length+(ok?' शाबाश! अगला लेवल खुल गया':' फिर कोशिश करो'));
+btn(ok?'अगला लेवल':'दोबारा',()=>lvl(c,s));return}
+const x=qs[i];title(x.q);
+sh(x.o).forEach(t=>btn(t,()=>{if(t===x.a)sc++;i++;show()}))}
+show()}
+
+/* अंग्रेज़ी अनुवाद: [हिंदी, अंग्रेज़ी] */
+const TR=[
+["मैं स्कूल जाता हूँ","I go to school"],
+["वह पानी पीती है","She drinks water"],
+["हम खेल रहे हैं","We are playing"],
+["यह मेरी किताब है","This is my book"],
+["वह एक डॉक्टर है","He is a doctor"],
+["मुझे चाय पसंद है","I like tea"]];
+const EXTRA=["the","is","a","not","and","to","he","very"];
+function trLevel(){const L=S.tr||1;
+title('अंग्रेज़ी अनुवाद · लेवल '+L);btn('शुरू करो',()=>trPlay(L));btn('वापस',home)}
+function trPlay(L){
+const items=TR.slice((L-1)*3,L*3);
+if(!items.length){title('नए वाक्य जल्द आएँगे।');btn('वापस',home);return}
+let i=0,ok=0;
+function show(){
+if(i>=items.length){const p=ok>=2;if(p){S.tr=L+1;save()}
+title(ok+'/'+items.length+(p?' शाबाश!':' फिर कोशिश करो'));
+btn(p?'अगला लेवल':'दोबारा',trLevel);return}
+const h=items[i][0],e=items[i][1],w=e.split(' ');
+const tiles=sh(w.concat(sh(EXTRA).slice(0,2)));let used=[];
+function draw(){title(h);
+const d=document.createElement('p');d.style.fontSize='22px';
+d.textContent=used.map(j=>tiles[j]).join(' ')||'...';app.appendChild(d);
+tiles.forEach((t,j)=>{if(!used.includes(j))btn(t,()=>{used.push(j);draw()},'t')});
+btn('हटाओ',()=>{used=[];draw()});
+btn('जाँचो',()=>{if(used.map(j=>tiles[j]).join(' ')===e)ok++;i++;show()})}
+draw()}
 show()}
 home();
 </script></body></html>
