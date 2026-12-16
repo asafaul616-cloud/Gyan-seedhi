@@ -468,3 +468,476 @@ const T=[
 [11,()=>{const a=R(3,9+L),b=R(3,9+L),d=R(1,a*b-1);return[a+" × "+b+" − "+d+" = ?",a*b-d]}],
 [13,()=>{const dn=[2,4,5,10][R(0,3)],m=R(2,12+L);return["संख्या "+(dn*m)+" का 1/"+dn+" भाग कितना?",m]}],
 [14,()=>{const l=R(3,9+L),b=R(2,8+L);return["लंबाई "+l+" और चौड़ाई "+b+" वाले आयत का परिमाप?",2*(l+b)]}],
+<script>
+mathQ=function(c,L){
+const n=5+L*3,g=c<=2?0:c<=4?1:c<=6?2:c<=8?3:c<=10?4:5;
+const f=x=>x<=1?1:x*f(x-1);
+const G=[
+[()=>{const a=R(1,n+4),b=R(1,n+4);return[a+" + "+b+" = ?",a+b]},
+()=>{let a=R(2,n+6),b=R(1,n+4);if(b>a){const z=a;a=b;b=z}return[a+" − "+b+" = ?",a-b]},
+()=>{const a=R(1,n+4),x=R(1,n);return[a+" + ? = "+(a+x),x]},
+()=>{const d=R(1,5),s=R(1,10);return["गिनती: "+s+", "+(s+d)+", "+(s+2*d)+", ... अगली संख्या?",s+3*d]}],
+[()=>{const a=R(2,9+L),b=R(2,9+L);return[a+" × "+b+" = ?",a*b]},
+()=>{const b=R(2,9+L),x=R(2,10+L);return[(b*x)+" ÷ "+b+" = ?",x]},
+()=>{const a=R(2,9),b=R(2,9+L);return["एक डिब्बे में "+a+" पेंसिल हैं। "+b+" डिब्बों में कुल कितनी?",a*b]},
+()=>{const a=R(3,9+L*2);return[a+" भुजा वाले वर्ग का परिमाप?",4*a]},
+()=>{const a=R(100,300+L*50),b=R(100,300+L*50);return[a+" + "+b+" = ?",a+b]}],
+[()=>{const dn=[2,4,5,10][R(0,3)],m=R(2,12+L);return["संख्या "+(dn*m)+" का 1/"+dn+" भाग?",m]},
+()=>{const l=R(3,9+L),b=R(2,8+L);return["लंबाई "+l+" और चौड़ाई "+b+" वाले आयत का क्षेत्रफल?",l*b]},
+()=>{const p=[10,20,25,50][R(0,3)],m=R(2,12+L);return[(100/p*m)+" का "+p+"% = ?",m]},
+()=>{const h=R(2,6),A=R(2,9+L)*h,B=R(2,9+L)*h;return["म.स.प. ("+A+", "+B+") = ?",gcd(A,B)]},
+()=>{const a=R(2,12+L),b=R(a+1,a+15+L);return["−"+a+" + "+b+" = ?",b-a]},
+()=>{const m=R(5,20+L*2),a=m-R(1,4),b=m+R(0,4);return[a+", "+b+" और "+(3*m-a-b)+" का औसत?",m]}],
+[()=>{const a=R(2,9),x=R(1,9+L),b=R(1,20+L);return[a+"x + "+b+" = "+(a*x+b)+" तो x = ?",x]},
+()=>{const x=R(2,12+L);return["√"+(x*x)+" = ?",x]},
+()=>{const x=R(2,5+Math.floor(L/3));return[x+"³ = ?",x*x*x]},
+()=>{const P=R(1,9)*1000,r=R(2,10),t=R(2,5);return["₹"+P+" पर "+r+"% वार्षिक दर से "+t+" साल का साधारण ब्याज?",P*r*t/100]},
+()=>{const a=R(2,4),k=R(2,5);return[a+"^"+k+" = ?",Math.pow(a,k)]},
+()=>{const a=R(2,9),b=R(2,9+L);return[a+" : "+b+" = "+(a*3)+" : ?",b*3]}],
+[()=>{const a=R(1,6),b=R(1,6);return["a = "+a+", b = "+b+" तो (a + b)² = ?",(a+b)*(a+b)]},
+()=>{const p=R(1,8+L),q=R(p+1,10+L);return["x² − "+(p+q)+"x + "+(p*q)+" = 0 का बड़ा मूल?",q]},
+()=>{const a=R(1,9),d=R(1,6),k=R(8,15+L);return["समांतर श्रेणी "+a+", "+(a+d)+", "+(a+2*d)+", ... का "+k+"वाँ पद?",a+(k-1)*d]},
+()=>{const k=R(1,9+L);return["(sin 30°) × "+(2*k)+" = ?",k]},
+()=>{const k=R(1,9+L);return["(0,0) और ("+3*k+","+4*k+") के बीच की दूरी?",5*k]},
+()=>{const r=7*R(1,3+Math.floor(L/3));return[r+" त्रिज्या वाले वृत्त का क्षेत्रफल (π = 22/7)?",22*r*r/7]}],
+[()=>{const k=R(2,5+Math.floor(L/2)),a=R(1,4);return["f(x) = x^"+k+" तो x = "+a+" पर f'(x) = ?",k*Math.pow(a,k-1)]},
+()=>{const k=R(1,4),a=R(1,4+Math.floor(L/3));return["∫ 0 से "+a+" तक "+(k+1)+"x^"+k+" dx = ?",Math.pow(a,k+1)]},
+()=>{const m=R(4,8+L),r=R(2,3);return[m+"P"+r+" = ?",f(m)/f(m-r)]},
+()=>{const m=R(5,9+L),r=R(2,3);return[m+"C"+r+" = ?",f(m)/(f(r)*f(m-r))]},
+()=>{const a=R(1,6),b=R(1,6),d=R(1,6),e=R(1,6);return["मैट्रिक्स [["+a+","+b+"],["+d+","+e+"]] का सारणिक?",a*e-b*d]},
+()=>{const k=R(2,9+L);return["log₂(2^"+k+") = ?",k]},
+()=>{const a=R(2,9+L);return["x → "+a+" पर (x² − "+(a*a)+")/(x − "+a+") की सीमा?",2*a]}]
+];
+const r=G[g][R(0,G[g].length-1)](),ans=r[1],k=Math.max(3,Math.round(Math.abs(ans)*0.15));
+const o=new Set([ans]);let t=0;
+while(o.size<4&&t++<100){const v=ans+R(-k,k);if(v>=0||ans<0)o.add(v)}
+while(o.size<4)o.add(ans+o.size*2);
+return{q:r[0],o:[...o].map(String),a:String(ans)}};
+</script>
+<script>
+mathQ=function(c,L){
+const n=5+L*3,f=x=>x<=1?1:x*f(x-1);
+const g=c<=2?0:c<=4?1:c<=6?2:c<=8?3:c<=10?4:5;
+const G=[
+[
+()=>{const a=R(1,n+4),b=R(1,n+4);return[a+" + "+b+" = ?",a+b]},
+()=>{let a=R(2,n+6),b=R(1,n+4);if(b>a){const z=a;a=b;b=z}return[a+" − "+b+" = ?",a-b]},
+()=>{const a=R(1,n+4),x=R(1,n);return[a+" + ? = "+(a+x),x]},
+()=>{const d=R(1,5),s=R(1,10);return["गिनती: "+s+", "+(s+d)+", "+(s+2*d)+", ... अगली संख्या?",s+3*d]}
+],
+[
+()=>{const a=R(2,9),b=R(2,9+L);return[a+" × "+b+" = ?",a*b]},
+()=>{const b=R(2,9),x=R(2,9+L);return[(b*x)+" ÷ "+b+" = ?",x]},
+()=>{const a=R(2,9),b=R(2,9+L);return["एक डिब्बे में "+a+" पेंसिल हैं। "+b+" डिब्बों में कुल कितनी?",a*b]},
+()=>{const s=R(2,9+L);return[s+" सेमी भुजा वाले वर्ग का परिमाप?",4*s]},
+()=>{const a=R(10,99+L*20),b=R(10,99+L*20);return[a+" + "+b+" = ?",a+b]}
+],
+[
+()=>{const d=[2,4,5,10][R(0,3)],m=R(2,12+L);return["संख्या "+(d*m)+" का 1/"+d+" भाग?",m]},
+()=>{const l=R(3,9+L),b=R(2,8+L);return["लंबाई "+l+" और चौड़ाई "+b+" वाले आयत का परिमाप?",2*(l+b)]},
+()=>{const l=R(3,9+L),b=R(2,8+L);return["लंबाई "+l+" और चौड़ाई "+b+" वाले आयत का क्षेत्रफल?",l*b]},
+()=>{const p=[10,20,25,50][R(0,3)],m=R(2,12+L);return[(100/p*m)+" का "+p+"% = ?",m]},
+()=>{const h=R(2,6),A=R(2,9+L)*h,B=R(2,9+L)*h;return["म.स.प. ("+A+", "+B+") = ?",gcd(A,B)]},
+()=>{const a=R(2,20+L),b=R(2,20+L);return["−"+a+" + "+(a+b)+" = ?",b]}
+],
+[
+()=>{const a=R(2,9),x=R(1,9+L),b=R(1,20+L*2);return[a+"x + "+b+" = "+(a*x+b)+" तो x = ?",x]},
+()=>{const x=R(2,12+L);return["√"+(x*x)+" = ?",x]},
+()=>{const x=R(2,5+Math.floor(L/3));return[x+"³ = ?",x*x*x]},
+()=>{const P=R(1,9)*1000,r=R(2,10),t=R(2,5);return["₹"+P+" पर "+r+"% वार्षिक दर से "+t+" साल का साधारण ब्याज?",P*r*t/100]},
+()=>{const m=R(5,20+L*2),a=m-R(1,4),b=m+R(0,4),d=3*m-a-b;return[a+", "+b+" और "+d+" का औसत?",m]},
+()=>{const k=R(2,9),a=R(2,9+L);return[k+":"+(k+1)+" के अनुपात में "+(k+1)*a+" का छोटा भाग?",k*a]},
+()=>{const k=R(3,9+L);return["2^"+k+" = ?",Math.pow(2,k)]}
+],
+[
+()=>{const p=R(1,8+L),q=R(p+1,10+L);return["x² − "+(p+q)+"x + "+(p*q)+" = 0 का बड़ा मूल?",q]},
+()=>{const a=R(1,9),d=R(2,6+L),k=R(8,20+L);return["समांतर श्रेणी "+a+", "+(a+d)+", "+(a+2*d)+", ... का "+k+"वाँ पद?",a+(k-1)*d]},
+()=>{const a=R(1,9),b=R(1,9);return["a = "+a+", b = "+b+" तो a² + 2ab + b² = ?",(a+b)*(a+b)]},
+()=>{const k=R(1,9+L);return["बिंदु (0, 0) और ("+(3*k)+", "+(4*k)+") के बीच की दूरी?",5*k]},
+()=>{const k=R(1,9+L);return["(sin 30°) × "+(2*k)+" = ?",k]},
+()=>{const r=7*R(1,3+Math.floor(L/3));return["त्रिज्या "+r+" वाले वृत्त का क्षेत्रफल (π = 22/7)?",22*r*r/7]}
+],
+[
+()=>{const k=R(2,5+Math.floor(L/3)),a=R(1,5);return["f(x) = x^"+k+" का x = "+a+" पर अवकलज?",k*Math.pow(a,k-1)]},
+()=>{const k=R(2,5),a=R(1,4+Math.floor(L/3));return["∫ 0 से "+a+" तक "+k+"x^"+(k-1)+" dx = ?",Math.pow(a,k)]},
+()=>{const m=R(4,7+Math.floor(L/3)),r=R(2,3);return["P("+m+", "+r+") = ?",f(m)/f(m-r)]},
+()=>{const m=R(4,8+Math.floor(L/3)),r=R(2,3);return["C("+m+", "+r+") = ?",f(m)/(f(r)*f(m-r))]},
+()=>{const a=R(1,6),b=R(1,6),d=R(1,6),e=R(1,6);return["2×2 सारणिक |"+a+" "+b+"; "+d+" "+e+"| का मान?",a*e-b*d]},
+()=>{const k=R(2,8+L);return["log₂(2^"+k+") = ?",k]},
+()=>{const a=R(2,9+L);return["x → "+a+" पर (x² − "+(a*a)+")/(x − "+a+") की सीमा?",2*a]}
+]
+];
+const t=G[g][R(0,G[g].length-1)],r=t(),ans=r[1],k=Math.max(2,Math.round(Math.abs(ans)*0.15));
+const o=new Set([ans]);let z=0;
+while(o.size<4&&z++<80){const v=ans+R(-k,k);if(v>=0||ans<0)o.add(v)}
+while(o.size<4)o.add(ans+o.size+1);
+return{q:r[0],o:[...o].map(String),a:String(ans)}};
+                                                   </script>
+<script>
+const SEN={"गणित":"Maths","हिंदी":"Hindi","अंग्रेज़ी":"English","विज्ञान":"Science","सामाजिक विज्ञान":"Social Science"};
+subjects=function(c){tab(0);title('Class '+c);
+SUBS.forEach((s,i)=>{const b=btn('',()=>lvl(c,s[0]),COL[i]);
+b.innerHTML=s[1]+' '+SEN[s[0]]+'<br><span style="font-size:15px;font-weight:400">'+s[0]+'</span>'});
+btn('Back',classes,'back')};
+</script>   
+<script>
+const getVol=()=>parseFloat(localStorage.vol||'0.7');
+speak=function(m){if(localStorage.mute==1||!window.speechSynthesis)return;
+try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(m);u.lang='hi-IN';u.volume=getVol();speechSynthesis.speak(u)}catch(e){}};
+pop=function(v){if(localStorage.mute==1)return;
+try{const ac=new (window.AudioContext||window.webkitAudioContext)(),n=Math.floor(ac.sampleRate*0.15),b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);
+for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,4);
+const s=ac.createBufferSource();s.buffer=b;const gn=ac.createGain();gn.gain.value=v*getVol()/0.7;s.connect(gn);gn.connect(ac.destination);s.start()}catch(e){}};
+const setOld2=settings;
+settings=function(){setOld2();
+const r=mk('<div style="flex:1"><b>Volume</b><small>Slow or loud</small><input type="range" min="0.1" max="1" step="0.1" value="'+getVol()+'" style="width:100%;margin-top:8px"></div><div>🔊</div>','row');
+const sl=r.querySelector('input');
+sl.oninput=()=>{localStorage.vol=sl.value};
+sl.onchange=()=>{speak('यह आवाज़ की जाँच है')};
+};
+</script>
+<script>
+const AB='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const MQ=(q,a,w,h)=>({q:q,a:a,o:[a].concat(w),h:h||''});
+const BK=arr=>arr.map(r=>MQ(r[0],r[1],[r[2],r[3]],r[4]));
+const PAIRS=(P,fq,h)=>P.map(p=>{const w=sh(P.filter(z=>z[1]!==p[1]&&z[1]!==p[0])).slice(0,2).map(z=>z[1]);return MQ(fq(p),p[1],w,h)});
+
+const ALPHA=()=>{const r=[],L=AB.split('');
+for(let i=0;i<25;i++)r.push(MQ('Which letter comes after '+AB[i]+'?',AB[i+1],sh(L.filter(x=>x!==AB[i]&&x!==AB[i+1])).slice(0,2),'वर्णमाला'));
+for(let i=1;i<26;i++)r.push(MQ('Which letter comes before '+AB[i]+'?',AB[i-1],sh(L.filter(x=>x!==AB[i]&&x!==AB[i-1])).slice(0,2),'वर्णमाला'));
+return r};
+
+const PL=[["cat","cats"],["box","boxes"],["child","children"],["man","men"],["baby","babies"],["leaf","leaves"],["tooth","teeth"],["foot","feet"],["mouse","mice"],["bus","buses"],["city","cities"],["knife","knives"],["woman","women"],["sheep","sheep"],["potato","potatoes"],["day","days"],["fox","foxes"],["wolf","wolves"],["dish","dishes"],["boy","boys"],["watch","watches"],["goose","geese"],["story","stories"],["monkey","monkeys"]];
+const OPP=[["hot","cold"],["big","small"],["happy","sad"],["fast","slow"],["up","down"],["day","night"],["old","new"],["hard","soft"],["light","dark"],["rich","poor"],["early","late"],["empty","full"],["strong","weak"],["clean","dirty"],["open","close"],["thick","thin"],["wet","dry"],["tall","short"],["cheap","expensive"],["true","false"],["love","hate"],["win","lose"],["start","finish"],["accept","refuse"],["ancient","modern"],["increase","decrease"],["victory","defeat"],["arrive","depart"],["include","exclude"]];
+const OPP2=OPP.concat(OPP.map(p=>[p[1],p[0]]));
+const SYN=[["big","large"],["small","tiny"],["happy","glad"],["quick","fast"],["begin","start"],["end","finish"],["smart","clever"],["angry","furious"],["tired","exhausted"],["buy","purchase"],["help","assist"],["shout","yell"],["choose","select"],["difficult","hard"],["silent","quiet"],["beautiful","pretty"],["brave","courageous"],["error","mistake"],["huge","enormous"],["rich","wealthy"],["tell","inform"],["fix","repair"],["trip","journey"],["scared","afraid"],["near","close"]];
+const SYN2=SYN.concat(SYN.map(p=>[p[1],p[0]]));
+
+const VB=[["go","went","gone"],["eat","ate","eaten"],["see","saw","seen"],["take","took","taken"],["give","gave","given"],["come","came","come"],["write","wrote","written"],["run","ran","run"],["buy","bought","bought"],["bring","brought","brought"],["think","thought","thought"],["teach","taught","taught"],["catch","caught","caught"],["sit","sat","sat"],["sing","sang","sung"],["drink","drank","drunk"],["swim","swam","swum"],["fly","flew","flown"],["know","knew","known"],["speak","spoke","spoken"],["break","broke","broken"],["choose","chose","chosen"],["forget","forgot","forgotten"],["drive","drove","driven"],["begin","began","begun"],["win","won","won"],["sleep","slept","slept"],["leave","left","left"],["meet","met","met"],["feel","felt","felt"],["do","did","done"],["make","made","made"],["say","said","said"],["tell","told","told"],["find","found","found"],["fall","fell","fallen"],["wear","wore","worn"],["grow","grew","grown"],["draw","drew","drawn"],["ride","rode","ridden"],["steal","stole","stolen"]];
+const pastQ=()=>VB.map(v=>{const c=[...new Set([v[2],v[0]+'ed',v[1]+'ed'])].filter(x=>x!==v[1]);return MQ("Past tense of '"+v[0]+"'?",v[1],c.slice(0,2),'भूतकाल का रूप')});
+const ppQ=()=>VB.map(v=>{const c=[...new Set([v[1],v[0]+'ed',v[2]+'ed'])].filter(x=>x!==v[2]);return MQ("have / has ___  ("+v[0]+")",v[2],c.slice(0,2),'पूर्ण काल का रूप')});
+
+const B0=[["___ apple a day keeps the doctor away.","An","A","The"],["I ___ a student.","am","is","are"],["She ___ my sister.","is","am","are"],["They ___ happy.","are","is","am"],["___ elephant is big.","An","A","Many"],["This is ___ umbrella.","an","a","two"],["He ___ not here.","is","are","am"],["We ___ friends.","are","is","am"],["___ sun rises in the east.","The","A","An"],["It ___ a cat.","is","are","am"],["I ___ ten years old.","am","is","are"],["___ you ready?","Are","Is","Am"]];
+const B2=[["Raj is my friend. ___ is kind.","He","She","They"],["Meena is my sister. ___ is tall.","She","He","They"],["Give the book to ___.","me","I","my"],["This is ___ bag.","my","me","I"],["The book is ___ the table.","on","in","of"],["He was born ___ 2010.","in","on","at"],["The meeting is ___ Monday.","on","in","at"],["I wake up ___ 6 o'clock.","at","in","on"],["She is afraid ___ dogs.","of","from","with"],["He is good ___ maths.","at","in","on"],["This gift is for ___.","us","we","our"],["___ book is this?","Whose","Who","Whom"],["Those boys are ___ friends.","their","them","they"],["The cat jumped ___ the wall.","over","in","at"]];
+const B3=[["He ___ to school every day.","goes","go","going"],["They ___ football now.","are playing","plays","play"],["She ___ tea daily.","drinks","drink","drinking"],["I ___ not like onions.","do","does","am"],["___ he play cricket?","Does","Do","Is"],["Look! The baby ___.","is crying","cries","cry"],["Water ___ at 100 degrees.","boils","boil","is boil"],["My mother ___ in the kitchen right now.","is cooking","cooks","cook"],["The sun ___ in the east.","rises","rise","rising"],["We ___ English at school.","study","studies","studying"],["He ___ not working today.","is","does","do"],["Birds ___ in the sky.","fly","flies","flying"]];
+const B4=[["I ___ to the market yesterday.","went","go","gone"],["She ___ a letter last night.","wrote","write","written"],["They ___ football yesterday.","played","play","plays"],["Did he ___ the door?","open","opened","opens"],["We ___ not see him.","did","do","does"],["Last year, I ___ in Mumbai.","lived","live","living"],["He ___ his homework two hours ago.","finished","finish","finishes"],["The train ___ late yesterday.","was","were","is"],["___ you watch TV last night?","Did","Do","Are"],["I ___ my keys yesterday.","lost","lose","losing"],["They ___ happy at the party.","were","was","are"],["She ___ up at 6 this morning.","woke","wake","woken"]];
+const B5=[["I ___ call you tomorrow.","will","did","was"],["It looks cloudy. It ___ rain.","is going to","did","was"],["You ___ obey your parents.","should","can","may"],["___ I come in, sir?","May","Did","Were"],["She ___ swim very well.","can","must","shall"],["We ___ wear a helmet while riding.","must","may","might"],["He ___ come tomorrow, maybe.","might","must","shall"],["___ we go for a walk?","Shall","Did","Does"],["I ___ help you if you ask.","will","did","have"],["He ___ not able to come yesterday.","was","will","shall"],["Tomorrow I ___ visit my aunt.","will","did","have"],["You ___ not park here.","must","are","did"]];
+const B6=[["I ___ finished my homework.","have","has","is"],["She ___ lived here since 2015.","has","have","is"],["They ___ already left.","have","has","is"],["He had gone before I ___.","arrived","arrive","arrives"],["Have you ever ___ to Delhi?","been","was","be"],["The train ___ left when we reached.","had","has","have"],["We have known each other ___ ten years.","for","since","from"],["I have lived here ___ 2010.","since","for","from"],["By next year, I ___ finished college.","will have","have","had"],["He ___ been working here for two hours.","has","have","is"]];
+const B7=[["If it rains, I ___ stay at home.","will","would","had"],["If I were a bird, I ___ fly.","would","will","did"],["If she had studied, she ___ passed.","would have","will have","would"],["The letter ___ written by Ravi.","was","did","has"],["English ___ spoken all over the world.","is","are","do"],["The thief was ___ by the police.","caught","catch","catching"],["He said, 'I am tired.' He said that he ___ tired.","was","is","am"],["She said, 'I will come.' She said that she ___ come.","would","will","shall"],["They built this bridge. This bridge ___ built by them.","was","is","has"],["Unless you ___ hard, you will fail.","work","don't work","will work"],["I wish I ___ a doctor.","were","am","will be"]];
+const B8=[["You like tea, ___?","don't you","do you","aren't you"],["She isn't coming, ___?","is she","isn't she","does she"],["'Give up' means:","stop trying","start","win"],["'Look after' means:","take care of","search","ignore"],["'Turn down' means:","reject","accept","open"],["'Put off' means:","postpone","wear","put on top"],["'Piece of cake' means:","very easy","very sweet","very hard"],["'Break the ice' means:","start a conversation","break something","feel cold"],["'Once in a blue moon' means:","very rarely","every night","very often"],["'Spill the beans' means:","reveal a secret","cook food","waste food"],["'Hit the sack' means:","go to sleep","beat someone","buy a bag"],["'Under the weather' means:","feeling ill","outside","in the rain"],["'Reluctant' means:","unwilling","eager","careful"],["'Ancient' means:","very old","new","modern"],["'Abundant' means:","plentiful","rare","tiny"],["'Fragile' means:","easily broken","strong","heavy"],["'Generous' means:","giving freely","selfish","angry"],["'Rapid' means:","fast","slow","quiet"],["One who writes books:","author","teacher","doctor"],["One who treats animals:","vet","pilot","tailor"]];
+
+const ST=[
+{n:'Alphabet & Basics',h:'वर्णमाला और बुनियादी',f:()=>ALPHA().concat(BK(B0),BK(B0))},
+{n:'Plurals & Opposites',h:'बहुवचन और विलोम',f:()=>PAIRS(PL,p=>"Plural of '"+p[0]+"'?",'बहुवचन').concat(PAIRS(OPP2,p=>"Opposite of '"+p[0]+"'?",'विलोम'))},
+{n:'Pronouns & Prepositions',h:'सर्वनाम और संबंधबोधक',f:()=>BK(B2)},
+{n:'Present Tense',h:'वर्तमान काल',f:()=>BK(B3)},
+{n:'Past Tense',h:'भूतकाल',f:()=>pastQ().concat(BK(B4))},
+{n:'Future & Modals',h:'भविष्य और मोडल',f:()=>BK(B5)},
+{n:'Perfect Tenses',h:'पूर्ण काल',f:()=>ppQ().concat(BK(B6))},
+{n:'If, Passive & Reported',h:'शर्त, कर्मवाच्य, अप्रत्यक्ष कथन',f:()=>BK(B7)},
+{n:'Advanced English',h:'उन्नत अंग्रेज़ी',f:()=>PAIRS(SYN2,p=>"Synonym of '"+p[0]+"'?",'समानार्थी').concat(BK(B8))}
+];
+const stIdx=L=>L<=18?Math.floor((L-1)/2):3+((L*5)%6);
+
+function gq(si){S.es=S.es||{};let seen=S.es[si]=S.es[si]||[];
+const all=ST[si].f();let pool=all.filter(x=>!seen.includes(x.q));
+if(pool.length<5){S.es[si]=seen=[];pool=all}
+const pick=sh(pool).slice(0,5);pick.forEach(x=>seen.push(x.q));save();return pick}
+
+trLevel=function(){tab(0);const L=S.tr||1,si=stIdx(L);title('Learn English');
+const d=document.createElement('div');d.className='big';
+d.innerHTML='⭐ Level '+L+'<br><small>'+(L%5==0?'Word Power · शब्द ज्ञान':ST[si].n+' · '+ST[si].h)+'</small>';
+app.appendChild(d);btn('Start',()=>trPlay(L),'c2');btn('Back',home,'back')};
+
+const trPlayOld=trPlay;
+trPlay=function(L){if(L%5==0)return trPlayOld(L);qrun(gq(stIdx(L)),L)};
+</script>
+<script>
+const IMP9=[
+["बिंदु (3, −2) किस चतुर्थांश में है?","चौथे चतुर्थांश में","पहले चतुर्थांश में","दूसरे चतुर्थांश में"],
+["x-अक्ष पर स्थित बिंदु का y निर्देशांक कितना होता है?","0","1","x के बराबर"],
+["मूल बिंदु के निर्देशांक क्या हैं?","(0, 0)","(1, 1)","(0, 1)"],
+["(4, 0) और (−2, 0) के बीच की दूरी?","6","2","8"],
+["(−3, 5) को x-अक्ष में प्रतिबिंबित करने पर कौन सा बिंदु मिलेगा?","(−3, −5)","(3, 5)","(5, −3)"],
+["बिंदुओं (2, 4) और (6, 8) का मध्य बिंदु?","(4, 6)","(8, 12)","(2, 2)"],
+["रैखिक बहुपद 2x + 6 का शून्यक क्या है?","−3","3","6"],
+["बहुपद p(x) = 3x − 9 का शून्यक?","3","−3","9"],
+["p(x) = 4x + 5 हो, तो p(2) = ?","13","9","10"],
+["रैखिक बहुपद की घात कितनी होती है?","1","2","0"],
+["5x − 15 का ग्राफ x-अक्ष को कहाँ काटता है?","x = 3","x = −3","x = 5"],
+["√2 किस प्रकार की संख्या है?","अपरिमेय","परिमेय","पूर्ण संख्या"],
+["0.333... को भिन्न के रूप में लिखें।","1/3","3/10","33/100"],
+["इनमें से कौन सी संख्या अपरिमेय है?","√3","√9","√16"],
+["2³ × 2⁴ = ?","2⁷","2¹²","4⁷"],
+["(√5)² = ?","5","25","√5"],
+["√3 (लगभग 1.73) और √5 (लगभग 2.24) के बीच एक परिमेय संख्या?","2","1.5","3"],
+["8 का घनमूल कितना है?","2","4","3"],
+["(a + b)² = ?","a² + 2ab + b²","a² + b²","a² − 2ab + b²"],
+["(x + 3)(x − 3) = ?","x² − 9","x² + 9","x² − 6"],
+["(x − 2)² = ?","x² − 4x + 4","x² − 4","x² + 4x + 4"],
+["यदि a + b = 5 और ab = 6 हो, तो a² + b² = ?","13","11","25"],
+["पहचान से 101² का मान?","10201","10001","10101"],
+["x² − 16 के गुणनखंड?","(x + 4)(x − 4)","(x − 4)²","(x + 8)(x − 2)"],
+["पहचान से 99 × 101 = ?","9999","9899","10001"],
+["वृत्त की सबसे लंबी जीवा क्या कहलाती है?","व्यास","त्रिज्या","चाप"],
+["त्रिज्या 7 सेमी है, तो व्यास कितना?","14 सेमी","7 सेमी","21 सेमी"],
+["अर्धवृत्त में बना कोण कितने अंश का होता है?","90°","180°","60°"],
+["एक ही चाप द्वारा केंद्र पर बना कोण, परिधि पर बने कोण का कितना गुना होता है?","दोगुना","आधा","बराबर"],
+["केंद्र से जीवा पर डाला गया लंब जीवा को क्या करता है?","दो बराबर भागों में बाँटता है","तीन भागों में बाँटता है","कुछ नहीं करता"],
+["वृत्त की परिधि का सूत्र?","2πr","πr²","πr"],
+["चक्रीय चतुर्भुज के सम्मुख कोणों का योग?","180°","90°","360°"],
+["लंबाई 8 और चौड़ाई 5 वाले आयत का क्षेत्रफल?","40","26","13"],
+["भुजा 6 सेमी वाले वर्ग का परिमाप?","24 सेमी","36 सेमी","12 सेमी"],
+["आधार 10 और ऊँचाई 6 वाले त्रिभुज का क्षेत्रफल?","30","60","16"],
+["भुजाएँ 3, 4, 5 वाले त्रिभुज का क्षेत्रफल (हीरोन सूत्र से)?","6","12","7.5"],
+["समांतर चतुर्भुज का क्षेत्रफल, आधार 9 और ऊँचाई 4?","36","13","18"],
+["त्रिज्या 7 वाले वृत्त का क्षेत्रफल (π = 22/7)?","154","44","49"],
+["एक सिक्का उछालने पर चित आने की प्रायिकता?","1/2","1","1/4"],
+["एक पासे पर 6 आने की प्रायिकता?","1/6","1/3","6"],
+["असंभव घटना की प्रायिकता कितनी होती है?","0","1","1/2"],
+["किसी घटना की प्रायिकता किन दो संख्याओं के बीच होती है?","0 और 1","−1 और 1","0 और 100"],
+["पासा फेंकने पर सम संख्या आने की प्रायिकता?","1/2","1/3","1/6"],
+["थैले में 3 लाल और 2 नीली गेंदें हैं। लाल गेंद निकलने की प्रायिकता?","3/5","2/5","1/2"],
+["अनुक्रम 3, 6, 9, 12, ... का अगला पद?","15","14","18"],
+["2, 4, 8, 16, ... का अगला पद?","32","24","20"],
+["समांतर श्रेणी 5, 8, 11, ... का सार्वअंतर?","3","5","2"],
+["समांतर श्रेणी 2, 5, 8, ... का 10वाँ पद?","29","26","32"],
+["गुणोत्तर श्रेणी 3, 6, 12, ... का सार्व अनुपात?","2","3","4"],
+["1, 4, 9, 16, ... का अगला पद?","25","20","24"],
+["पहली 10 प्राकृत संख्याओं का योग?","55","45","100"],
+["कथन 'यदि x सम है, तो x² सम है' का विलोम?","यदि x² सम है, तो x सम है","यदि x विषम है, तो x² विषम है","यदि x सम नहीं है, तो x² सम नहीं है"],
+["किसी दावे को गलत सिद्ध करने वाला एक उदाहरण क्या कहलाता है?","प्रत्युदाहरण","प्रमेय","स्वयंसिद्ध"],
+["'हर अभाज्य संख्या विषम होती है' गलत है, क्योंकि—","2 अभाज्य है पर सम है","3 अभाज्य नहीं है","9 अभाज्य है"],
+["'यदि बारिश हो रही है, तो सड़क गीली है' का विलोम?","यदि सड़क गीली है, तो बारिश हो रही है","यदि बारिश नहीं है, तो सड़क सूखी है","सड़क गीली नहीं है"],
+["'4 से विभाज्य है, तो सम है' का विलोम सत्य है या असत्य?","असत्य, जैसे 6","सत्य","कह नहीं सकते"],
+["संख्याओं 2, 4, 6, 8 का माध्य?","5","4","6"],
+["आँकड़ों 1, 3, 3, 5, 9 की माध्यिका?","3","5","4"],
+["आँकड़ों 2, 3, 3, 5, 7, 3, 9 का बहुलक?","3","5","7"],
+["10 लोगों का औसत 40 और 30 लोगों का औसत 20 है। सबका औसत?","25","30","28"],
+["5 संख्याओं का औसत 12 है, तो उनका योग?","60","17","7"],
+["परिसर (range) किसे कहते हैं?","सबसे बड़ा − सबसे छोटा मान","माध्य − माध्यिका","बहुलक × 2"],
+["एल्गोरिदम क्या है?","किसी काम के क्रमबद्ध चरण","एक कंप्यूटर","एक गणित सूत्र"],
+["एल्गोरिदम में 'यदि' वाला चरण किसलिए होता है?","शर्त जाँचने के लिए","काम दोहराने के लिए","उत्तर छापने के लिए"],
+["किसी चरण को बार-बार दोहराना क्या कहलाता है?","लूप","शर्त","आउटपुट"],
+["एल्गोरिदम से जो परिणाम मिलता है, उसे क्या कहते हैं?","आउटपुट","इनपुट","लूप"],
+["1 से n तक का योग निकालने वाले एल्गोरिदम में योग की शुरुआती कीमत?","0","1","n"],
+["चतुर्भुज के चारों कोणों का योग?","360°","180°","270°"],
+["समांतर चतुर्भुज की सम्मुख भुजाएँ कैसी होती हैं?","बराबर और समांतर","असमान","एक-दूसरे पर लंब"],
+["समांतर चतुर्भुज के विकर्ण एक-दूसरे को क्या करते हैं?","समद्विभाजित करते हैं","हमेशा लंबवत काटते हैं","हमेशा बराबर होते हैं"],
+["समचतुर्भुज के विकर्ण किस कोण पर मिलते हैं?","90°","60°","45°"],
+["त्रिभुज की दो भुजाओं के मध्य बिंदु जोड़ने वाला रेखाखंड तीसरी भुजा का कितना होता है?","आधा","दोगुना","एक-तिहाई"],
+["त्रिभुज की तीनों माध्यिकाएँ जहाँ मिलती हैं, उस बिंदु को क्या कहते हैं?","केंद्रक","अंतःकेंद्र","लंबकेंद्र"],
+["केंद्रक माध्यिका को शीर्ष से किस अनुपात में बाँटता है?","2 : 1","1 : 1","3 : 1"],
+["समीकरण x + y = 5 का एक हल?","(2, 3)","(1, 1)","(5, 5)"],
+["x − y = 1 का हल कौन सा है?","(4, 3)","(1, 4)","(3, 4)"],
+["दो चरों वाले रैखिक समीकरण का आलेख कैसा होता है?","सरल रेखा","वृत्त","परवलय"],
+["2x + 3y = 12 में x = 0 रखने पर y = ?","4","6","3"],
+["2x + 3y = 12 में y = 0 रखने पर x = ?","6","4","12"],
+["y = 3x का आलेख किस बिंदु से गुज़रता है?","(0, 0)","(1, 1)","(3, 1)"],
+["दो चरों वाले रैखिक समीकरण के कितने हल होते हैं?","अनंत","एक","दो"],
+["x = 4 का आलेख किस अक्ष के समांतर होता है?","y-अक्ष","x-अक्ष","किसी के नहीं"],
+["घन की भुजा 4 सेमी है, तो आयतन?","64","16","48"],
+["भुजा 3 वाले घन का संपूर्ण पृष्ठीय क्षेत्रफल?","54","27","36"],
+["लंबाई 5, चौड़ाई 4, ऊँचाई 3 वाले घनाभ का आयतन?","60","47","12"],
+["बेलन का आयतन?","πr²h","2πrh","πr²"],
+["गोले का आयतन?","(4/3)πr³","4πr²","πr³"],
+["गोले का पृष्ठीय क्षेत्रफल?","4πr²","2πr²","(4/3)πr³"],
+["शंकु का आयतन?","(1/3)πr²h","πr²h","πrl"],
+["अर्धगोले का वक्र पृष्ठीय क्षेत्रफल?","2πr²","4πr²","3πr²"]
+];
+const getQsOld9=getQs;
+getQs=function(c,s,L){
+if(c==9&&s=="गणित"){const sk=c+s;S.seen[sk]=S.seen[sk]||[];
+const pool=IMP9.filter(r=>!S.seen[sk].includes(r[0]));
+if(pool.length)return pool.slice(0,5).map(r=>({q:r[0],o:r.slice(1),a:r[1]}))}
+return getQsOld9(c,s,L)};
+ </script>
+ <script>
+const IMP9=[
+["बिंदु (3, −2) किस चतुर्थांश में है?","चौथे चतुर्थांश में","पहले चतुर्थांश में","दूसरे चतुर्थांश में"],
+["x-अक्ष पर स्थित बिंदु का y निर्देशांक कितना होता है?","0","1","x के बराबर"],
+["मूल बिंदु के निर्देशांक क्या हैं?","(0, 0)","(1, 1)","(0, 1)"],
+["बिंदुओं (4, 0) और (−2, 0) के बीच की दूरी?","6","2","8"],
+["(−3, 5) का x-अक्ष में प्रतिबिंब कौन सा बिंदु है?","(−3, −5)","(3, 5)","(5, −3)"],
+["बिंदुओं (2, 4) और (6, 8) का मध्य बिंदु?","(4, 6)","(8, 12)","(2, 2)"],
+
+["रैखिक बहुपद 2x + 6 का शून्यक क्या है?","−3","3","6"],
+["बहुपद 3x − 9 का शून्यक?","3","−3","9"],
+["p(x) = 4x + 5 हो, तो p(2) = ?","13","9","10"],
+["रैखिक बहुपद की घात कितनी होती है?","1","2","0"],
+["5x − 15 का आलेख x-अक्ष को कहाँ काटता है?","x = 3","x = −3","x = 5"],
+
+["√2 किस प्रकार की संख्या है?","अपरिमेय","परिमेय","पूर्ण संख्या"],
+["0.333... को भिन्न में लिखिए।","1/3","3/10","33/100"],
+["इनमें से कौन सी संख्या अपरिमेय है?","√3","√9","√16"],
+["2³ × 2⁴ = ?","2⁷","2¹²","4⁷"],
+["(√5)² = ?","5","25","√5"],
+["√3 (लगभग 1.73) और √5 (लगभग 2.24) के बीच एक परिमेय संख्या?","2","1.5","3"],
+["8 का घनमूल कितना है?","2","4","3"],
+
+["(a + b)² = ?","a² + 2ab + b²","a² + b²","a² − 2ab + b²"],
+["(x + 3)(x − 3) = ?","x² − 9","x² + 9","x² − 6"],
+["(x − 2)² = ?","x² − 4x + 4","x² − 4","x² + 4x + 4"],
+["a + b = 5 और ab = 6 हो, तो a² + b² = ?","13","11","25"],
+["101² का मान पहचान से?","10201","10001","10101"],
+["x² − 16 के गुणनखंड?","(x + 4)(x − 4)","(x − 4)²","(x + 8)(x − 2)"],
+["99 × 101 = ?","9999","9899","10001"],
+
+["वृत्त की सबसे लंबी जीवा क्या कहलाती है?","व्यास","त्रिज्या","चाप"],
+["त्रिज्या 7 सेमी हो, तो व्यास कितना?","14 सेमी","7 सेमी","21 सेमी"],
+["अर्धवृत्त में बना कोण कितने अंश का होता है?","90°","180°","60°"],
+["एक ही चाप से केंद्र पर बना कोण, परिधि पर बने कोण का कितना गुना होता है?","दोगुना","आधा","बराबर"],
+["केंद्र से जीवा पर डाला गया लंब जीवा को क्या करता है?","दो बराबर भागों में बाँटता है","तीन भागों में बाँटता है","कुछ नहीं करता"],
+["वृत्त की परिधि का सूत्र?","2πr","πr²","πr"],
+["चक्रीय चतुर्भुज के सम्मुख कोणों का योग?","180°","90°","360°"],
+
+["लंबाई 8 और चौड़ाई 5 वाले आयत का क्षेत्रफल?","40","26","13"],
+["भुजा 6 सेमी वाले वर्ग का परिमाप?","24 सेमी","36 सेमी","12 सेमी"],
+["आधार 10 और ऊँचाई 6 वाले त्रिभुज का क्षेत्रफल?","30","60","16"],
+["भुजाएँ 3, 4, 5 वाले त्रिभुज का क्षेत्रफल?","6","12","7.5"],
+["आधार 9 और ऊँचाई 4 वाले समांतर चतुर्भुज का क्षेत्रफल?","36","13","18"],
+["त्रिज्या 7 वाले वृत्त का क्षेत्रफल (π = 22/7)?","154","44","49"],
+
+["सिक्का उछालने पर चित आने की प्रायिकता?","1/2","1","1/4"],
+["पासे पर 6 आने की प्रायिकता?","1/6","1/3","6"],
+["असंभव घटना की प्रायिकता कितनी होती है?","0","1","1/2"],
+["प्रायिकता किन दो संख्याओं के बीच होती है?","0 और 1","−1 और 1","0 और 100"],
+["पासा फेंकने पर सम संख्या आने की प्रायिकता?","1/2","1/3","1/6"],
+["थैले में 3 लाल और 2 नीली गेंदें हैं। लाल निकलने की प्रायिकता?","3/5","2/5","1/2"],
+
+["अनुक्रम 3, 6, 9, 12, ... का अगला पद?","15","14","18"],
+["2, 4, 8, 16, ... का अगला पद?","32","24","20"],
+["समांतर श्रेणी 5, 8, 11, ... का सार्वांतर?","3","5","2"],
+["समांतर श्रेणी 2, 5, 8, ... का 10वाँ पद?","29","26","32"],
+["गुणोत्तर श्रेणी 3, 6, 12, ... का सार्व अनुपात?","2","3","4"],
+["1, 4, 9, 16, ... का अगला पद?","25","20","24"],
+["पहली 10 प्राकृत संख्याओं का योग?","55","45","100"],
+
+["'यदि x सम है, तो x² सम है' का विलोम?","यदि x² सम है, तो x सम है","यदि x विषम है, तो x² विषम है","यदि x सम नहीं, तो x² सम नहीं"],
+["किसी दावे को गलत सिद्ध करने वाला एक उदाहरण क्या कहलाता है?","प्रत्युदाहरण","प्रमेय","स्वयंसिद्ध"],
+["'हर अभाज्य संख्या विषम है' गलत क्यों है?","क्योंकि 2 अभाज्य है पर सम","क्योंकि 3 अभाज्य नहीं है","क्योंकि 9 अभाज्य है"],
+["'यदि बारिश हो रही है तो सड़क गीली है' का विलोम?","यदि सड़क गीली है तो बारिश हो रही है","यदि बारिश नहीं तो सड़क सूखी","सड़क गीली नहीं है"],
+["'4 से विभाज्य संख्या सम होती है' का विलोम सत्य है या असत्य?","असत्य, जैसे 6","सत्य","कह नहीं सकते"],
+
+["2, 4, 6, 8 का माध्य?","5","4","6"],
+["3, 5, 7 का माध्य?","5","7","3"],
+["1, 3, 3, 5, 9 की माध्यिका?","3","5","4"],
+["2, 3, 3, 5, 7, 3, 9 का बहुलक?","3","5","7"],
+["10 लोगों का औसत 40 और 30 लोगों का औसत 20 है। कुल औसत?","25","30","28"],
+["5 संख्याओं का औसत 12 है, तो उनका योग?","60","17","7"],
+["परिसर (range) किसे कहते हैं?","सबसे बड़ा − सबसे छोटा मान","माध्य − माध्यिका","बहुलक × 2"],
+
+["एल्गोरिदम क्या है?","काम करने के क्रमबद्ध चरण","एक कंप्यूटर","एक गणित सूत्र"],
+["एल्गोरिदम में 'if' चरण किसके लिए है?","शर्त जाँचने के लिए","दोहराने के लिए","रुकने के लिए"],
+["किसी चरण को बार-बार दोहराना क्या कहलाता है?","लूप","शर्त","आउटपुट"],
+["दो संख्याओं में बड़ी ढूँढने का पहला चरण?","दोनों संख्याएँ लेना","परिणाम बताना","लूप चलाना"],
+["एल्गोरिदम से मिलने वाला परिणाम क्या कहलाता है?","आउटपुट","इनपुट","लूप"],
+["1 से n तक का योग निकालने के लिए योग की शुरुआती कीमत?","0","1","n"],
+
+["चतुर्भुज के चारों कोणों का योग?","360°","180°","270°"],
+["समांतर चतुर्भुज की सम्मुख भुजाएँ कैसी होती हैं?","बराबर और समांतर","असमान","लंबवत"],
+["समांतर चतुर्भुज के विकर्ण एक-दूसरे को क्या करते हैं?","समद्विभाजित करते हैं","लंबवत काटते हैं","बराबर होते हैं"],
+["किसके विकर्ण बराबर होते हैं और एक-दूसरे को समद्विभाजित करते हैं?","आयत","समचतुर्भुज","समलंब"],
+["समचतुर्भुज के विकर्ण किस कोण पर मिलते हैं?","90°","60°","45°"],
+["त्रिभुज की दो भुजाओं के मध्य बिंदु जोड़ने वाला रेखाखंड तीसरी भुजा का कितना होता है?","आधा","दोगुना","एक-तिहाई"],
+["त्रिभुज की तीनों माध्यिकाएँ जहाँ मिलती हैं, उसे क्या कहते हैं?","केंद्रक","अंतःकेंद्र","लंबकेंद्र"],
+["केंद्रक माध्यिका को शीर्ष से किस अनुपात में बाँटता है?","2 : 1","1 : 1","3 : 1"],
+
+["x + y = 5 का एक हल?","(2, 3)","(1, 1)","(5, 5)"],
+["x − y = 1 का हल कौन सा है?","(4, 3)","(1, 4)","(3, 4)"],
+["दो चरों वाले रैखिक समीकरण का आलेख कैसा होता है?","सरल रेखा","वृत्त","परवलय"],
+["2x + 3y = 12 में x = 0 रखने पर y = ?","4","6","3"],
+["2x + 3y = 12 में y = 0 रखने पर x = ?","6","4","12"],
+["y = 3x का आलेख किस बिंदु से गुज़रता है?","(0, 0)","(1, 1)","(3, 1)"],
+["दो चरों वाले रैखिक समीकरण के कितने हल होते हैं?","अनंत","एक","दो"],
+["x = 4 का आलेख किस अक्ष के समांतर होता है?","y-अक्ष","x-अक्ष","किसी के नहीं"],
+
+["घन की भुजा 4 सेमी हो, तो आयतन?","64","16","48"],
+["भुजा 3 वाले घन का संपूर्ण पृष्ठीय क्षेत्रफल?","54","27","36"],
+["घनाभ का आयतन?","l × b × h","2(l + b)h","l + b + h"],
+["बेलन का आयतन?","πr²h","2πrh","πr²"],
+["गोले का आयतन?","(4/3)πr³","4πr²","πr³"],
+["गोले का पृष्ठीय क्षेत्रफल?","4πr²","2πr²","(4/3)πr³"],
+["शंकु का आयतन?","(1/3)πr²h","πr²h","πrl"],
+["अर्धगोले का वक्र पृष्ठीय क्षेत्रफल?","2πr²","4πr²","3πr²"],
+["लंबाई 5, चौड़ाई 4, ऊँचाई 3 वाले घनाभ का आयतन?","60","47","12"]
+];
+const getQsOld=getQs;
+getQs=function(c,s,L){
+if(c==9&&s=="गणित"){const sk=c+s;S.seen[sk]=S.seen[sk]||[];
+const pool=IMP9.filter(r=>!S.seen[sk].includes(r[0]));
+if(pool.length)return pool.slice(0,5).map(r=>({q:r[0],o:r.slice(1),a:r[1]}))}
+return getQsOld(c,s,L)};
+ </script>
+<script>
+SUBS.splice(0,SUBS.length,["गणित","🔢"],["Maths","🔢"],["विज्ञान","🔬"],["Science","🔬"],["सामाजिक विज्ञान","🌍"],["Social Science","🌍"],["हिंदी","📖"],["English","🔤"]);
+subjects=function(c){tab(0);title('Class '+c);
+SUBS.forEach((s,i)=>btn(s[1]+' '+s[0],()=>lvl(c,s[0]),COL[i%5]));
+btn('Back',classes,'back')};
+const TX=[
+[/^गिनती: (.*) अगली संख्या\?$/,'Pattern: $1 next number?'],
+[/^एक डिब्बे में (\d+) पेंसिल हैं। (\d+) डिब्बों में कुल कितनी\?$/,'A box has $1 pencils. How many pencils in $2 boxes?'],
+[/^(\d+) सेमी भुजा वाले वर्ग का परिमाप\?$/,'Perimeter of a square with side $1 cm?'],
+[/^संख्या (\d+) का 1\/(\d+) भाग\?$/,'1/$2 of the number $1?'],
+[/^लंबाई (\d+) और चौड़ाई (\d+) वाले आयत का परिमाप\?$/,'Perimeter of a rectangle with length $1 and breadth $2?'],
+[/^लंबाई (\d+) और चौड़ाई (\d+) वाले आयत का क्षेत्रफल\?$/,'Area of a rectangle with length $1 and breadth $2?'],
+[/^(\d+) का (\d+)% = \?$/,'$2% of $1 = ?'],
+[/^म\.स\.प\. \((.*)\) = \?$/,'HCF ($1) = ?'],
+[/^(.*) तो (.*) = \?$/,'If $1, then $2 = ?'],
+[/^₹(\d+) पर (\d+)% वार्षिक दर से (\d+) साल का साधारण ब्याज\?$/,'Simple interest on ₹$1 at $2% per year for $3 years?'],
+[/^(.*) और (.*) का औसत\?$/,'Average of $1 and $2?'],
+[/^(\d+:\d+) के अनुपात में (\d+) का छोटा भाग\?$/,'Smaller part of $2 divided in the ratio $1?'],
+[/^(.*) का बड़ा मूल\?$/,'Larger root of $1?'],
+[/^समांतर श्रेणी (.*) का (\d+)वाँ पद\?$/,'Term number $2 of the AP $1?'],
+[/^बिंदु (\(0, 0\)) और (\(.*\)) के बीच की दूरी\?$/,'Distance between $1 and $2?'],
+[/^त्रिज्या (\d+) वाले वृत्त का क्षेत्रफल \(π = 22\/7\)\?$/,'Area of a circle of radius $1 (π = 22/7)?'],
+[/^(f\(x\) = x\^\d+) का x = (\d+) पर अवकलज\?$/,'Derivative of $1 at x = $2?'],
+[/^∫ 0 से (\d+) तक (.*) dx = \?$/,'∫ from 0 to $1 of $2 dx = ?'],
+ <script>
+BANK["9"]["विज्ञान"]=[
+["कोशिका की खोज किसने की?","रॉबर्ट हुक","न्यूटन","डार्विन"],
+["कोशिका का पावर हाउस किसे कहते हैं?","माइटोकॉन्ड्रिया","राइबोसोम","केंद्रक"],
+["कोशिका का नियंत्रण केंद्र कौन सा है?","केंद्रक","कोशिका भित्ति","रसधानी"],
+["पादप कोशिका की भित्ति किससे बनी होती है?","सेल्युलोज़","प्रोटीन","वसा"],
+["प्रकाश संश्लेषण किस कोशिकांग में होता है?","क्लोरोप्लास्ट","लाइसोसोम","गॉल्जी उपकरण"],
+["प्रोटीन संश्लेषण कहाँ होता है?","राइबोसोम","रसधानी","केंद्रिका"],
+["कौन सा कोशिकांग केवल पादप कोशिका में होता है?","क्लोरोप्लास्ट","माइटोकॉन्ड्रिया","केंद्रक"],
+["जीवों की संरचनात्मक और क्रियात्मक इकाई क्या है?","कोशिका","ऊतक","अंग"],
+["कोशिका झिल्ली का मुख्य कार्य क्या है?","पदार्थों के आने-जाने को नियंत्रित करना","भोजन बनाना","ऊर्जा बनाना"],
+["पादपों में भोजन का स्थानांतरण किससे होता है?","फ्लोएम","जाइलम","पैरेन्काइमा"],
+["पादपों में जल का परिवहन किससे होता है?","जाइलम","फ्लोएम","कॉलेन्काइमा"],
+["रक्त किस प्रकार का ऊतक है?","संयोजी ऊतक","पेशी ऊतक","तंत्रिका ऊतक"],
+["तंत्रिका ऊतक की इकाई क्या कहलाती है?","न्यूरॉन","नेफ्रॉन","ऐल्वियोलस"],   
+ <script>
+BANK["9"]["सामाजिक विज्ञान"]=[
+["फ्रांसीसी क्रांति किस वर्ष शुरू हुई?","1789","1857","1917"],
+["बास्तील के किले पर हमला कब हुआ?","14 जुलाई 1789","15 अगस्त 1947","26 जनवरी 1950"],
+["स्वतंत्रता, समानता और बंधुत्व का नारा किस क्रांति से जुड़ा है?","फ्रांसीसी क्रांति","रूसी क्रांति","औद्योगिक क्रांति"],
+["रूसी क्रांति किस वर्ष हुई?","1917","1789","1947"],
+["रूसी क्रांति के नेता कौन थे?","लेनिन","हिटलर","नेपोलियन"],
+["नाज़ी जर्मनी का तानाशाह कौन था?","हिटलर","मुसोलिनी","स्टालिन"],
+["भारत का पहला स्वतंत्रता संग्राम किस वर्ष हुआ?","1857","1757","1919"],
+["क्षेत्रफल में भारत का विश्व में कौन सा स्थान है?","सातवाँ","पहला","दसवाँ"],
+["भारत की मानक याम्योत्तर कौन सी है?","82°30' पूर्व","90° पूर्व","0°"],
+    <script>
+const SG=(en)=>{const T=[
+()=>{const v=R(10,90),t=R(2,9);return[en?'A car covers '+v*t+' km in '+t+' hours. Its speed in km/h?':'एक कार '+t+' घंटे में '+v*t+' किमी चलती है। उसकी चाल (किमी/घंटा)?',v]},
+()=>{const v=R(2,30),t=R(2,12);return[en?'A body moves at '+v+' m/s for '+t+' s. Distance covered in metres?':'एक वस्तु '+v+' मी/से की चाल से '+t+' सेकंड चलती है। तय की गई दूरी (मीटर)?',v*t]},
+()=>{const a=R(2,9),t=R(2,10);return[en?'A body starts from rest and reaches '+a*t+' m/s in '+t+' s. Acceleration in m/s²?':'विराम से चलकर वस्तु '+t+' सेकंड में '+a*t+' मी/से वेग पाती है। त्वरण (मी/से²)?',a]},
+()=>{const m=R(2,20),a=R(2,9);return[en?'Force needed to give a '+m+' kg mass an acceleration of '+a+' m/s² (in N)?':m+' किग्रा द्रव्यमान को '+a+' मी/से² का त्वरण देने वाला बल (न्यूटन में)?',m*a]},
+()=>{const r=R(2,9),V=R(2,12);return[en?'Mass '+r*V+' g and volume '+V+' cm³. Density in g/cm³?':'द्रव्यमान '+r*V+' ग्राम और आयतन '+V+' सेमी³ हो, तो घनत्व (ग्राम/सेमी³)?',r]},
+()=>{const f=R(2,20),l=R(2,9);return[en?'A wave has frequency '+f+' Hz and wavelength '+l+' m. Its speed in m/s?':'एक तरंग की आवृत्ति '+f+' हर्ट्ज़ और तरंगदैर्ध्य '+l+' मीटर है। उसकी चाल (मी/से)?',f*l]},
+()=>{const m=R(2,15),v=R(2,12);return[en?'Momentum of a '+m+' kg body moving at '+v+' m/s (in kg·m/s)?':m+' किग्रा की वस्तु '+v+' मी/से से चल रही है। उसका संवेग (किग्रा·मी/से)?',m*v]},
+()=>{const F=R(2,20),s=R(2,12);return[en?'Work done by a force of '+F+' N over '+s+' m (in J)?':'बल '+F+' न्यूटन से वस्तु को '+s+' मीटर हटाने पर किया गया कार्य (जूल)?',F*s]},
+()=>{const m=R(2,15);return[en?'Weight of a '+m+' kg body (take g = 10 m/s²) in N?':m+' किग्रा की वस्तु का भार (g = 10 मी/से² लें) न्यूटन में?',m*10]}
+];return T[R(0,T.length-1)]()};
+const getQs3=getQs;
+getQs=function(c,s,L){
+const en=s=="Science";
+if(c==9&&(s=="विज्ञान"||en)){
+const sk=c+s;S.seen[sk]=S.seen[sk]||[];const seen=S.seen[sk];
+const pool=(BANK["9"][s]||[]).filter(r=>!seen.includes(r[0]));
+if(pool.length)return sh(pool).slice(0,5).map(r=>({q:r[0],o:r.slice(1),a:r[1]}));
+const out=[];let t=0;
+while(out.length<5&&t<300){t++;const r=SG(en),ans=r[1],k=Math.max(2,Math.round(ans*0.2));
+                           
