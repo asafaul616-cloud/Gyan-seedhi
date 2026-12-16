@@ -452,3 +452,19 @@ const vs=document.getElementById('vs');
 vs.oninput=function(){localStorage.vol=this.value};
 vs.onchange=function(){localStorage.vol=this.value;speak('यह आवाज़ का टेस्ट है');pop(.12)}};
     </script>        
+<script>
+const gcd=(x,y)=>y?gcd(y,x%y):x;
+mathQ=function(c,L){
+const s=c*2+L,n=6+L*3+c*2;
+const T=[
+[0,()=>{const a=R(1,n),b=R(1,n);return[a+" + "+b+" = ?",a+b]}],
+[0,()=>{let a=R(1,n),b=R(1,n);if(a<b){const z=a;a=b;b=z}return[a+" − "+b+" = ?",a-b]}],
+[1,()=>{const a=R(1,n),x=R(1,n);return[a+" + ? = "+(a+x),x]}],
+[4,()=>{const a=R(2,6+L),b=R(2,9+L);return[a+" × "+b+" = ?",a*b]}],
+[5,()=>{const a=R(2,5+L);return["गिनती: "+a+", "+2*a+", "+3*a+", ... अगली संख्या?",4*a]}],
+[7,()=>{const b=R(2,9+L),x=R(2,10+L);return[(b*x)+" ÷ "+b+" = ?",x]}],
+[8,()=>{const a=R(2,9),b=R(2,9+L);return["एक डिब्बे में "+a+" पेंसिल हैं। "+b+" डिब्बों में कुल कितनी?",a*b]}],
+[10,()=>{const a=R(2,9+L),b=R(2,9+L),d=R(1,n);return[a+" × "+b+" + "+d+" = ?",a*b+d]}],
+[11,()=>{const a=R(3,9+L),b=R(3,9+L),d=R(1,a*b-1);return[a+" × "+b+" − "+d+" = ?",a*b-d]}],
+[13,()=>{const dn=[2,4,5,10][R(0,3)],m=R(2,12+L);return["संख्या "+(dn*m)+" का 1/"+dn+" भाग कितना?",m]}],
+[14,()=>{const l=R(3,9+L),b=R(2,8+L);return["लंबाई "+l+" और चौड़ाई "+b+" वाले आयत का परिमाप?",2*(l+b)]}],
