@@ -411,3 +411,44 @@ community=function(){tab(1);title('Community');
 ['⭐','Rate App','Open the store rating page.',()=>go(LK.play),'#dff0f5']]
 .forEach(a=>mk('<div class="em" style="background:'+a[4]+'">'+a[0]+'</div><div><b>'+a[1]+'</b><small>'+a[2]+'</small></div>','row',a[3]))};
     </script>
+<script>
+function speak(m){if(localStorage.mute==1||!window.speechSynthesis)return;
+try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(m);u.lang='hi-IN';u.volume=.9;speechSynthesis.speak(u)}catch(e){}}
+function pop(v){if(localStorage.mute==1)return;
+try{const ac=new (window.AudioContext||window.webkitAudioContext)(),n=Math.floor(ac.sampleRate*0.15),b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);
+for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,4);
+const s=ac.createBufferSource();s.buffer=b;const gn=ac.createGain();gn.gain.value=v;s.connect(gn);gn.connect(ac.destination);s.start()}catch(e){}}
+function burst(x,y){for(let k=0;k<30;k++){const d=document.createElement('div');
+d.style.cssText='position:fixed;z-index:99;width:8px;height:8px;border-radius:50%;pointer-events:none;left:'+x+'px;top:'+y+'px;background:hsl('+Math.floor(Math.random()*360)+',90%,55%);transition:transform .9s ease-out,opacity .9s';
+document.body.appendChild(d);
+const a=Math.random()*6.28,r=60+Math.random()*90;
+requestAnimationFrame(()=>{d.style.transform='translate('+Math.cos(a)*r+'px,'+Math.sin(a)*r+'px)';d.style.opacity='0'});
+setTimeout(()=>d.remove(),1000)}}
+function crackers(){[0,350,700].forEach(t=>setTimeout(()=>{
+burst(innerWidth*(0.25+Math.random()*0.5),innerHeight*(0.2+Math.random()*0.3));pop(.12)},t))}
+function celebrate(g,t){const r=g/t;let m;
+if(g==t){m='वाह! पूरे के पूरे नंबर आए। एक्सीलेंट!';crackers()}
+else if(r>=0.8)m=t+' में से '+g+' नंबर आए, बहुत बढ़िया!';
+else if(r>=0.6)m=t+' में से '+g+' नंबर आए, वेरी गुड!';
+else m=t+' में से '+g+' नंबर आए। आपने सही जवाब कम दिए हैं, दोबारा कोशिश करें।';
+speak(m)}
+const titleOld=title;
+title=function(t,p){titleOld(t,p);
+if(p===100){const m=String(t).match(/(\d+)\/(\d+)/);if(m)celebrate(+m[1],+m[2])}};
+const setOld=settings;
+settings=function(){setOld();
+mk('<div style="flex:1"><b>Sound</b><small>Voice feedback and cracker sound</small></div><div class="tg'+(localStorage.mute==1?'':' on')+'"><i></i></div>','row',()=>{localStorage.mute=localStorage.mute==1?0:1;settings()})};
+        </script>
+<script>
+const volGet=()=>parseFloat(localStorage.vol||'0.7');
+speak=function(m){if(localStorage.mute==1||!window.speechSynthesis)return;
+try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(m);u.lang='hi-IN';u.volume=volGet();speechSynthesis.speak(u)}catch(e){}};
+const popOld=pop;
+pop=function(v){popOld(v*volGet()/0.7)};
+const setOld2=settings;
+settings=function(){setOld2();
+mk('<div style="flex:1"><b>Volume</b><small>🔈 धीमी &nbsp;·&nbsp; तेज़ 🔊</small><input id="vs" type="range" min="0.1" max="1" step="0.1" value="'+volGet()+'" style="width:100%;margin-top:8px"></div>','row');
+const vs=document.getElementById('vs');
+vs.oninput=function(){localStorage.vol=this.value};
+vs.onchange=function(){localStorage.vol=this.value;speak('यह आवाज़ का टेस्ट है');pop(.12)}};
+    </script>        
