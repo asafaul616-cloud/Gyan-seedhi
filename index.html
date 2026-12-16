@@ -311,3 +311,28 @@ const p=document.querySelectorAll('.hero p');if(p[0])p[0].textContent='सीख
 const i=document.querySelector('.hero .ic');if(i)i.textContent='⭐'};
 home();
 </script>
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Icon</title></head>
+<body style="font-family:sans-serif;text-align:center">
+<h3>Seekho Star Icon</h3>
+<canvas id="c" width="512" height="512" style="width:256px;border:1px solid #ccc"></canvas>
+<p><a id="d1" style="font-size:20px">512 डाउनलोड</a></p>
+<p><a id="d2" style="font-size:20px">192 डाउनलोड</a></p>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');
+let g=x.createLinearGradient(0,0,512,512);
+g.addColorStop(0,'#1d4ed8');g.addColorStop(1,'#06b6d4');
+x.fillStyle=g;x.fillRect(0,0,512,512);
+x.fillStyle='#fff';x.beginPath();x.roundRect(60,60,392,392,60);x.fill();
+function star(cx,cy,R,r){x.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,k=i%2?r:R;x.lineTo(cx+k*Math.cos(a),cy+k*Math.sin(a))}x.closePath()}
+star(256,205,100,45);x.fillStyle='#fbbf24';x.fill();x.lineWidth=8;x.strokeStyle='#f59e0b';x.stroke();
+x.fillStyle='#1d4ed8';x.textAlign='center';
+x.font='bold 56px sans-serif';x.fillText('Seekho Star',256,360);
+x.fillStyle='#333';x.font='bold 28px sans-serif';x.fillText('LEARNING APP',256,410);
+function mk(id,s,n){const t=document.createElement('canvas');t.width=t.height=s;
+t.getContext('2d').drawImage(c,0,0,s,s);
+const a=document.getElementById(id);a.href=t.toDataURL('image/png');a.download=n}
+mk('d1',512,'android-chrome-512x512.png');
+mk('d2',192,'android-chrome-192x192.png');
+</script></body></html>
