@@ -1,0 +1,19 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="font-family:sans-serif;text-align:center">
+<canvas id="c" width="512" height="512" style="width:300px;border:1px solid #ccc"></canvas>
+<p><button onclick="dl(512)">Download 512</button></p>
+<p><button onclick="dl(192)">Download 192</button></p>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');
+let g=x.createLinearGradient(0,0,512,512);g.addColorStop(0,'#1e3a8a');g.addColorStop(1,'#3b82f6');
+x.fillStyle=g;x.fillRect(0,0,512,512);
+function rr(a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+x.shadowColor='rgba(0,0,0,.4)';x.shadowBlur=30;x.fillStyle='#fff';rr(70,70,372,372,70);x.fill();x.shadowBlur=0;
+x.fillStyle='#fbbf24';x.beginPath();
+for(let i=0;i<10;i++){const r=i%2?55:120,a=-Math.PI/2+i*Math.PI/5;x.lineTo(256+r*Math.cos(a),220+r*Math.sin(a))}
+x.closePath();x.fill();
+x.textAlign='center';x.fillStyle='#1e3a8a';x.font='bold 54px sans-serif';x.fillText('Seekho Star',256,355);
+x.fillStyle='#333';x.font='bold 26px sans-serif';x.fillText('LEARNING APP',256,405);
+function dl(s){const t=document.createElement('canvas');t.width=t.height=s;t.getContext('2d').drawImage(c,0,0,s,s);
+const a=document.createElement('a');a.href=t.toDataURL('image/png');a.download='android-chrome-'+s+'x'+s+'.png';a.click()}
+</script></body></html>
