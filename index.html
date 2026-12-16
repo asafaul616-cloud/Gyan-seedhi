@@ -311,3 +311,103 @@ const p=document.querySelectorAll('.hero p');if(p[0])p[0].textContent='सीख
 const i=document.querySelector('.hero .ic');if(i)i.textContent='⭐'};
 home();
 </script>
+<script>
+const LK={wa:'',site:location.origin+location.pathname.replace(/[^\/]*$/,''),play:'https://play.google.com/store/apps/details?id=com.gyanseedhi.app'};
+const nst=document.createElement('style');
+nst.textContent=`
+#app{padding-bottom:120px}
+.hero2{background:linear-gradient(135deg,#ddd6fe,#fde2cf,#d1fae5);border-radius:0 0 30px 30px;padding:20px 18px 26px;margin:-18px -18px 18px;position:relative}
+.logo{width:64px;height:64px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:34px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.hbtns{position:absolute;right:16px;top:20px;display:flex;gap:8px}
+.hbtns span{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.65);display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cat{border-radius:22px;padding:14px;min-height:150px;color:#1b2340;cursor:pointer}
+.cat .em{background:rgba(255,255,255,.55);border-radius:16px;text-align:center;font-size:52px;padding:10px 0}
+.cat b{display:block;margin-top:10px;font-size:17px}
+.ccard{background:#fffaf3;border:1px solid #eadff7;border-radius:20px;padding:16px 8px;text-align:center;cursor:pointer}
+.ccard .em{width:84px;height:84px;border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-size:46px}
+.row{display:flex;align-items:center;gap:14px;background:#fffaf3;border:1px solid #eadff7;border-radius:20px;padding:14px;margin:10px 0;cursor:pointer}
+.row .em{width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;flex:none}
+.row small{display:block;color:#667;margin-top:2px}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;width:min(460px,94%);background:#fff;border-radius:28px;box-shadow:0 6px 24px rgba(0,0,0,.2);display:flex;padding:8px;gap:4px;z-index:9}
+nav div{flex:1;text-align:center;padding:8px 0;border-radius:20px;font-size:13px;color:#556;cursor:pointer}
+nav div span{display:block;font-size:22px}
+nav div.on{background:#ffe3c4;color:#e8780a;font-weight:700}
+.tg{width:52px;height:30px;border-radius:16px;background:#cbd0dc;position:relative;flex:none}
+.tg i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
+.tg.on{background:#4a5d9c}.tg.on i{left:25px}
+body.dark{background:#12121c;color:#eee}
+body.dark .opt,body.dark .big,body.dark .t,body.dark .ccard,body.dark .row,body.dark nav{background:#1f1f2e;color:#eee;border-color:#33334a}
+body.dark .hero2{background:linear-gradient(135deg,#2a2650,#3b2a3a)}
+body.dark nav div{color:#bbb}body.dark .row small{color:#aab}
+`;
+document.head.appendChild(nst);
+if(localStorage.dk==1)document.body.classList.add('dark');
+document.querySelector('.top').style.display='none';
+
+function mk(html,cls,f,par){const d=document.createElement('div');d.className=cls;d.innerHTML=html;if(f)d.onclick=f;(par||app).appendChild(d);return d}
+const navb=document.createElement('nav');
+navb.innerHTML='<div id="n0"><span>🏠</span>Home</div><div id="n1"><span>👥</span>Community</div><div id="n2"><span>⚙️</span>Settings</div>';
+document.body.appendChild(navb);
+document.getElementById('n0').onclick=()=>home();
+document.getElementById('n1').onclick=()=>community();
+document.getElementById('n2').onclick=()=>settings();
+function tab(k){[0,1,2].forEach(j=>document.getElementById('n'+j).classList.toggle('on',j==k))}
+function greet(){const h=new Date().getHours();return h<12?'Good Morning':h<17?'Good Afternoon':'Good Evening'}
+function go(u){if(!u){alert('Coming soon');return}window.open(u,'_blank')}
+function share(){if(navigator.share)navigator.share({title:'Seekho Star',text:'Learn with Seekho Star!',url:LK.site});else{if(navigator.clipboard)navigator.clipboard.writeText(LK.site);alert('Link copied')}}
+function toggleDark(){document.body.classList.toggle('dark');localStorage.dk=document.body.classList.contains('dark')?1:0}
+async function upd(){alert('Updating...');if(navigator.serviceWorker){for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister()}
+if(window.caches){for(const k of await caches.keys())await caches.delete(k)}location.reload()}
+
+home=function(){tab(0);
+app.innerHTML='<div class="hero2"><div class="logo">⭐</div><div class="hbtns"><span id="hs">📤</span><span id="hd">🌙</span></div><h2 style="margin:16px 0 4px;font-size:28px">'+greet()+' Student!</h2><div style="color:#556">What would you like to learn today?</div></div><h3 style="text-align:left">Explore Categories</h3><div class="cgrid" id="cg"></div>';
+document.getElementById('hs').onclick=share;
+document.getElementById('hd').onclick=()=>{toggleDark()};
+const cg=document.getElementById('cg');
+[['📚','Class Quiz','#bcd4ff',classes],['🔤','Learn English','#a9b4f5',trLevel],['📊','My Progress','#b6ede7',progress],['🕘','Recently Played','#c9e6ff',recent]]
+.forEach(a=>{mk('<div class="em">'+a[0]+'</div><b>'+a[1]+'</b>','cat',a[3],cg).style.background=a[2]})};
+
+classes=function(){tab(0);title('Class 1 - 12');
+const g=document.createElement('div');g.className='cgrid';app.appendChild(g);
+const E=['🧸','🎈','🪁','🚲','🎨','🔭','🧪','🌍','🧮','🚀','🏆','🎓'],B=['#eadcf7','#dfeae5','#ffeedd','#f1edf7','#e6e1f5','#dff0f5'];
+for(let c=1;c<=12;c++)mk('<div class="em" style="background:'+B[c%6]+'">'+E[c-1]+'</div><b>Class '+c+'</b>','ccard',()=>subjects(c),g)};
+
+const lvlOld=lvl;
+lvl=function(c,s){S.recent=(S.recent||[]).filter(r=>!(r[0]==c&&r[1]==s));S.recent.unshift([c,s]);S.recent=S.recent.slice(0,6);save();lvlOld(c,s)};
+
+function recent(){tab(0);title('Recently Played');const r=S.recent||[];
+if(!r.length)mk('Nothing yet. Play a quiz first!','row');
+r.forEach(a=>mk('<div class="em" style="background:#dff0f5">🕘</div><div><b>Class '+a[0]+' · '+a[1]+'</b></div>','row',()=>lvl(a[0],a[1])));
+btn('Back',home,'back')}
+
+function progress(){tab(0);title('My Progress');let n=0;
+Object.keys(S.lv).forEach(k=>{const m=k.match(/^(\d+)(.*)$/);if(m){n++;mk('<div class="em" style="background:#b6ede7">⭐</div><div><b>Class '+m[1]+' · '+m[2]+'</b><small>Level '+S.lv[k]+'</small></div>','row')}});
+mk('<div class="em" style="background:#e6e1f5">🔤</div><div><b>English</b><small>Level '+(S.tr||1)+'</small></div>','row');
+if(!n)mk('Play a class quiz to see progress here.','row');
+btn('Back',home,'back')}
+
+function community(){tab(1);title('Community');
+[['💬','WhatsApp Channel','Get updates and learning announcements.',()=>go(LK.wa),'#eadcf7'],
+['🌐','Website','Open Seekho Star online.',()=>go(LK.site),'#dfeae5'],
+['📤','Share App','Send app link to friends or family.',share,'#ffeedd'],
+['⭐','Rate App','Open the store rating page.',()=>go(LK.play),'#dff0f5']]
+.forEach(a=>mk('<div class="em" style="background:'+a[4]+'">'+a[0]+'</div><div><b>'+a[1]+'</b><small>'+a[2]+'</small></div>','row',a[3]))}
+
+function settings(){tab(2);title('Settings');
+app.insertAdjacentHTML('beforeend','<h4>App Settings</h4>');
+mk('<div style="flex:1"><b>Dark Mode</b><small>Use dark theme throughout the app</small></div><div class="tg'+(document.body.classList.contains('dark')?' on':'')+'"><i></i></div>','row',()=>{toggleDark();settings()});
+mk('<div style="flex:1"><b>Check for Updates</b><small>Get the newest version</small></div><div>🔄</div>','row',upd);
+mk('<div style="flex:1"><b>Share to Friends</b><small>Invite friends to try this app</small></div><div>📤</div>','row',share);
+mk('<div style="flex:1"><b>App Info</b><small>View app version and details</small></div><div>ℹ️</div>','row',()=>alert('Seekho Star\nVersion 1.0'));
+mk('<div style="flex:1"><b>Reset Progress</b><small>Start everything again</small></div><div>🗑️</div>','row',()=>{if(confirm('Reset all progress?')){localStorage.removeItem('g');location.reload()}})}
+
+home();
+    </script>
+    <script>
+community=function(){tab(1);title('Community');
+[['🌐','Website','Open Seekho Star online.',()=>go(LK.site),'#dfeae5'],
+['📤','Share App','Send app link to friends or family.',share,'#ffeedd'],
+['⭐','Rate App','Open the store rating page.',()=>go(LK.play),'#dff0f5']]
+.forEach(a=>mk('<div class="em" style="background:'+a[4]+'">'+a[0]+'</div><div><b>'+a[1]+'</b><small>'+a[2]+'</small></div>','row',a[3]))};
+    </script>
