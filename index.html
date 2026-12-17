@@ -870,74 +870,115 @@ if(pool.length)return pool.slice(0,5).map(r=>({q:r[0],o:r.slice(1),a:r[1]}))}
 return getQsOld(c,s,L)};
  </script>
 <script>
-SUBS.splice(0,SUBS.length,["गणित","🔢"],["Maths","🔢"],["विज्ञान","🔬"],["Science","🔬"],["सामाजिक विज्ञान","🌍"],["Social Science","🌍"],["हिंदी","📖"],["English","🔤"]);
-subjects=function(c){tab(0);title('Class '+c);
-SUBS.forEach((s,i)=>btn(s[1]+' '+s[0],()=>lvl(c,s[0]),COL[i%5]));
-btn('Back',classes,'back')};
-const TX=[
-[/^गिनती: (.*) अगली संख्या\?$/,'Pattern: $1 next number?'],
-[/^एक डिब्बे में (\d+) पेंसिल हैं। (\d+) डिब्बों में कुल कितनी\?$/,'A box has $1 pencils. How many pencils in $2 boxes?'],
-[/^(\d+) सेमी भुजा वाले वर्ग का परिमाप\?$/,'Perimeter of a square with side $1 cm?'],
-[/^संख्या (\d+) का 1\/(\d+) भाग\?$/,'1/$2 of the number $1?'],
-[/^लंबाई (\d+) और चौड़ाई (\d+) वाले आयत का परिमाप\?$/,'Perimeter of a rectangle with length $1 and breadth $2?'],
-[/^लंबाई (\d+) और चौड़ाई (\d+) वाले आयत का क्षेत्रफल\?$/,'Area of a rectangle with length $1 and breadth $2?'],
-[/^(\d+) का (\d+)% = \?$/,'$2% of $1 = ?'],
-[/^म\.स\.प\. \((.*)\) = \?$/,'HCF ($1) = ?'],
-[/^(.*) तो (.*) = \?$/,'If $1, then $2 = ?'],
-[/^₹(\d+) पर (\d+)% वार्षिक दर से (\d+) साल का साधारण ब्याज\?$/,'Simple interest on ₹$1 at $2% per year for $3 years?'],
-[/^(.*) और (.*) का औसत\?$/,'Average of $1 and $2?'],
-[/^(\d+:\d+) के अनुपात में (\d+) का छोटा भाग\?$/,'Smaller part of $2 divided in the ratio $1?'],
-[/^(.*) का बड़ा मूल\?$/,'Larger root of $1?'],
-[/^समांतर श्रेणी (.*) का (\d+)वाँ पद\?$/,'Term number $2 of the AP $1?'],
-[/^बिंदु (\(0, 0\)) और (\(.*\)) के बीच की दूरी\?$/,'Distance between $1 and $2?'],
-[/^त्रिज्या (\d+) वाले वृत्त का क्षेत्रफल \(π = 22\/7\)\?$/,'Area of a circle of radius $1 (π = 22/7)?'],
-[/^(f\(x\) = x\^\d+) का x = (\d+) पर अवकलज\?$/,'Derivative of $1 at x = $2?'],
-[/^∫ 0 से (\d+) तक (.*) dx = \?$/,'∫ from 0 to $1 of $2 dx = ?'],
- <script>
-BANK["9"]["विज्ञान"]=[
-["कोशिका की खोज किसने की?","रॉबर्ट हुक","न्यूटन","डार्विन"],
-["कोशिका का पावर हाउस किसे कहते हैं?","माइटोकॉन्ड्रिया","राइबोसोम","केंद्रक"],
-["कोशिका का नियंत्रण केंद्र कौन सा है?","केंद्रक","कोशिका भित्ति","रसधानी"],
-["पादप कोशिका की भित्ति किससे बनी होती है?","सेल्युलोज़","प्रोटीन","वसा"],
-["प्रकाश संश्लेषण किस कोशिकांग में होता है?","क्लोरोप्लास्ट","लाइसोसोम","गॉल्जी उपकरण"],
-["प्रोटीन संश्लेषण कहाँ होता है?","राइबोसोम","रसधानी","केंद्रिका"],
-["कौन सा कोशिकांग केवल पादप कोशिका में होता है?","क्लोरोप्लास्ट","माइटोकॉन्ड्रिया","केंद्रक"],
-["जीवों की संरचनात्मक और क्रियात्मक इकाई क्या है?","कोशिका","ऊतक","अंग"],
-["कोशिका झिल्ली का मुख्य कार्य क्या है?","पदार्थों के आने-जाने को नियंत्रित करना","भोजन बनाना","ऊर्जा बनाना"],
-["पादपों में भोजन का स्थानांतरण किससे होता है?","फ्लोएम","जाइलम","पैरेन्काइमा"],
-["पादपों में जल का परिवहन किससे होता है?","जाइलम","फ्लोएम","कॉलेन्काइमा"],
-["रक्त किस प्रकार का ऊतक है?","संयोजी ऊतक","पेशी ऊतक","तंत्रिका ऊतक"],
-["तंत्रिका ऊतक की इकाई क्या कहलाती है?","न्यूरॉन","नेफ्रॉन","ऐल्वियोलस"],   
- <script>
-BANK["9"]["सामाजिक विज्ञान"]=[
-["फ्रांसीसी क्रांति किस वर्ष शुरू हुई?","1789","1857","1917"],
-["बास्तील के किले पर हमला कब हुआ?","14 जुलाई 1789","15 अगस्त 1947","26 जनवरी 1950"],
-["स्वतंत्रता, समानता और बंधुत्व का नारा किस क्रांति से जुड़ा है?","फ्रांसीसी क्रांति","रूसी क्रांति","औद्योगिक क्रांति"],
-["रूसी क्रांति किस वर्ष हुई?","1917","1789","1947"],
-["रूसी क्रांति के नेता कौन थे?","लेनिन","हिटलर","नेपोलियन"],
-["नाज़ी जर्मनी का तानाशाह कौन था?","हिटलर","मुसोलिनी","स्टालिन"],
-["भारत का पहला स्वतंत्रता संग्राम किस वर्ष हुआ?","1857","1757","1919"],
-["क्षेत्रफल में भारत का विश्व में कौन सा स्थान है?","सातवाँ","पहला","दसवाँ"],
-["भारत की मानक याम्योत्तर कौन सी है?","82°30' पूर्व","90° पूर्व","0°"],
-    <script>
-const SG=(en)=>{const T=[
-()=>{const v=R(10,90),t=R(2,9);return[en?'A car covers '+v*t+' km in '+t+' hours. Its speed in km/h?':'एक कार '+t+' घंटे में '+v*t+' किमी चलती है। उसकी चाल (किमी/घंटा)?',v]},
-()=>{const v=R(2,30),t=R(2,12);return[en?'A body moves at '+v+' m/s for '+t+' s. Distance covered in metres?':'एक वस्तु '+v+' मी/से की चाल से '+t+' सेकंड चलती है। तय की गई दूरी (मीटर)?',v*t]},
-()=>{const a=R(2,9),t=R(2,10);return[en?'A body starts from rest and reaches '+a*t+' m/s in '+t+' s. Acceleration in m/s²?':'विराम से चलकर वस्तु '+t+' सेकंड में '+a*t+' मी/से वेग पाती है। त्वरण (मी/से²)?',a]},
-()=>{const m=R(2,20),a=R(2,9);return[en?'Force needed to give a '+m+' kg mass an acceleration of '+a+' m/s² (in N)?':m+' किग्रा द्रव्यमान को '+a+' मी/से² का त्वरण देने वाला बल (न्यूटन में)?',m*a]},
-()=>{const r=R(2,9),V=R(2,12);return[en?'Mass '+r*V+' g and volume '+V+' cm³. Density in g/cm³?':'द्रव्यमान '+r*V+' ग्राम और आयतन '+V+' सेमी³ हो, तो घनत्व (ग्राम/सेमी³)?',r]},
-()=>{const f=R(2,20),l=R(2,9);return[en?'A wave has frequency '+f+' Hz and wavelength '+l+' m. Its speed in m/s?':'एक तरंग की आवृत्ति '+f+' हर्ट्ज़ और तरंगदैर्ध्य '+l+' मीटर है। उसकी चाल (मी/से)?',f*l]},
-()=>{const m=R(2,15),v=R(2,12);return[en?'Momentum of a '+m+' kg body moving at '+v+' m/s (in kg·m/s)?':m+' किग्रा की वस्तु '+v+' मी/से से चल रही है। उसका संवेग (किग्रा·मी/से)?',m*v]},
-()=>{const F=R(2,20),s=R(2,12);return[en?'Work done by a force of '+F+' N over '+s+' m (in J)?':'बल '+F+' न्यूटन से वस्तु को '+s+' मीटर हटाने पर किया गया कार्य (जूल)?',F*s]},
-()=>{const m=R(2,15);return[en?'Weight of a '+m+' kg body (take g = 10 m/s²) in N?':m+' किग्रा की वस्तु का भार (g = 10 मी/से² लें) न्यूटन में?',m*10]}
-];return T[R(0,T.length-1)]()};
-const getQs3=getQs;
-getQs=function(c,s,L){
-const en=s=="Science";
-if(c==9&&(s=="विज्ञान"||en)){
-const sk=c+s;S.seen[sk]=S.seen[sk]||[];const seen=S.seen[sk];
-const pool=(BANK["9"][s]||[]).filter(r=>!seen.includes(r[0]));
-if(pool.length)return sh(pool).slice(0,5).map(r=>({q:r[0],o:r.slice(1),a:r[1]}));
-const out=[];let t=0;
-while(out.length<5&&t<300){t++;const r=SG(en),ans=r[1],k=Math.max(2,Math.round(ans*0.2));
-                           
+const g2=(x,y)=>y?g2(y,x%y):x;
+function mathBi(c,L,en){
+const t=(h,e)=>en?e:h,N=5+L*3,f=x=>x<=1?1:x*f(x-1);
+const g=c<=2?0:c<=4?1:c<=6?2:c<=8?3:c<=10?4:5;
+const G=[
+[
+()=>{const a=R(1,N+4),b=R(1,N+4);return[a+" + "+b+" = ?",a+b]},
+()=>{let a=R(2,N+6),b=R(1,N+4);if(b>a){const z=a;a=b;b=z}return[a+" − "+b+" = ?",a-b]},
+()=>{const a=R(1,N+4),x=R(1,N);return[a+" + ? = "+(a+x),x]},
+()=>{const d=R(1,5),s=R(1,10);return[t("गिनती: ","Pattern: ")+s+", "+(s+d)+", "+(s+2*d)+", ... "+t("अगली संख्या?","next number?"),s+3*d]}
+],
+[
+()=>{const a=R(2,9),b=R(2,9+L);return[a+" × "+b+" = ?",a*b]},
+()=>{const b=R(2,9),x=R(2,9+L);return[(b*x)+" ÷ "+b+" = ?",x]},
+()=>{const a=R(2,9),b=R(2,9+L);return[t("एक डिब्बे में "+a+" पेंसिल हैं। "+b+" डिब्बों में कुल कितनी?","A box has "+a+" pencils. How many pencils are there in "+b+" boxes?"),a*b]},
+()=>{const s=R(2,9+L);return[t(s+" सेमी भुजा वाले वर्ग का परिमाप?","Perimeter of a square with side "+s+" cm?"),4*s]},
+()=>{const a=R(10,99+L*20),b=R(10,99+L*20);return[a+" + "+b+" = ?",a+b]}
+],
+[
+()=>{const d=[2,4,5,10][R(0,3)],m=R(2,12+L);return[t("संख्या "+(d*m)+" का 1/"+d+" भाग?","1/"+d+" of the number "+(d*m)+"?"),m]},
+()=>{const l=R(3,9+L),b=R(2,8+L);return[t("लंबाई "+l+" और चौड़ाई "+b+" वाले आयत का परिमाप?","Perimeter of a rectangle with length "+l+" and breadth "+b+"?"),2*(l+b)]},
+()=>{const l=R(3,9+L),b=R(2,8+L);return[t("लंबाई "+l+" और चौड़ाई "+b+" वाले आयत का क्षेत्रफल?","Area of a rectangle with length "+l+" and breadth "+b+"?"),l*b]},
+()=>{const p=[10,20,25,50][R(0,3)],m=R(2,12+L),w=100/p*m;return[t(w+" का "+p+"% = ?",p+"% of "+w+" = ?"),m]},
+()=>{const h=R(2,6),A=R(2,9+L)*h,B=R(2,9+L)*h;return[t("म.स.प. ("+A+", "+B+") = ?","HCF ("+A+", "+B+") = ?"),g2(A,B)]},
+()=>{const a=R(2,20+L),b=R(2,20+L);return["−"+a+" + "+(a+b)+" = ?",b]}
+],
+[
+()=>{const a=R(2,9),x=R(1,9+L),b=R(1,20+L*2),e=a+"x + "+b+" = "+(a*x+b);return[t(e+" तो x = ?","If "+e+", then x = ?"),x]},
+()=>{const x=R(2,12+L);return["√"+(x*x)+" = ?",x]},
+()=>{const x=R(2,5+Math.floor(L/3));return[x+"³ = ?",x*x*x]},
+()=>{const P=R(1,9)*1000,r=R(2,10),y=R(2,5);return[t("₹"+P+" पर "+r+"% वार्षिक दर से "+y+" साल का साधारण ब्याज?","Simple interest on ₹"+P+" at "+r+"% per year for "+y+" years?"),P*r*y/100]},
+()=>{const m=R(5,20+L*2),a=m-R(1,4),b=m+R(0,4),d=3*m-a-b;return[t(a+", "+b+" और "+d+" का औसत?","Average of "+a+", "+b+" and "+d+"?"),m]},
+()=>{const k=R(2,9),a=R(2,9+L);return[t((2*k+1)*a+" को "+k+":"+(k+1)+" के अनुपात में बाँटने पर छोटा भाग?","Smaller part when "+(2*k+1)*a+" is divided in the ratio "+k+":"+(k+1)+"?"),k*a]},
+()=>{const k=R(3,9+L);return["2^"+k+" = ?",Math.pow(2,k)]}
+],
+[
+()=>{const p=R(1,8+L),q=R(p+1,10+L),e="x² − "+(p+q)+"x + "+(p*q)+" = 0";return[t(e+" का बड़ा मूल?","Larger root of "+e+"?"),q]},
+()=>{const a=R(1,9),d=R(2,6+L),k=R(8,20+L),s=a+", "+(a+d)+", "+(a+2*d)+", ...";return[t("समांतर श्रेणी "+s+" का "+k+"वाँ पद?","Term number "+k+" of the AP "+s+"?"),a+(k-1)*d]},
+()=>{const a=R(1,9),b=R(1,9);return[t("a = "+a+", b = "+b+" तो a² + 2ab + b² = ?","If a = "+a+" and b = "+b+", then a² + 2ab + b² = ?"),(a+b)*(a+b)]},
+()=>{const k=R(1,9+L);return[t("बिंदु (0, 0) और ("+3*k+", "+4*k+") के बीच की दूरी?","Distance between (0, 0) and ("+3*k+", "+4*k+")?"),5*k]},
+()=>{const k=R(1,9+L);return["(sin 30°) × "+2*k+" = ?",k]},
+()=>{const r=7*R(1,3+Math.floor(L/3));return[t("त्रिज्या "+r+" वाले वृत्त का क्षेत्रफल (π = 22/7)?","Area of a circle of radius "+r+" (π = 22/7)?"),22*r*r/7]}
+],
+[
+()=>{const k=R(2,5+Math.floor(L/3)),a=R(1,5);return[t("f(x) = x^"+k+" का x = "+a+" पर अवकलज?","Derivative of f(x) = x^"+k+" at x = "+a+"?"),k*Math.pow(a,k-1)]},
+()=>{const k=R(2,5),a=R(1,4+Math.floor(L/3));return[t("∫ 0 से "+a+" तक "+k+"x^"+(k-1)+" dx = ?","∫ from 0 to "+a+" of "+k+"x^"+(k-1)+" dx = ?"),Math.pow(a,k)]},
+  <script>
+const g2=(x,y)=>y?g2(y,x%y):x;
+function mathBi(c,L,en){
+const t=(h,e)=>en?e:h,N=5+L*3,f=x=>x<=1?1:x*f(x-1);
+const g=c<=2?0:c<=4?1:c<=6?2:c<=8?3:c<=10?4:5;
+const G=[
+[
+()=>{const a=R(1,N+4),b=R(1,N+4);return[a+" + "+b+" = ?",a+b]},
+()=>{let a=R(2,N+6),b=R(1,N+4);if(b>a){const z=a;a=b;b=z}return[a+" − "+b+" = ?",a-b]},
+()=>{const a=R(1,N+4),x=R(1,N);return[a+" + ? = "+(a+x),x]},
+()=>{const d=R(1,5),s=R(1,10);return[t("गिनती: ","Pattern: ")+s+", "+(s+d)+", "+(s+2*d)+", ... "+t("अगली संख्या?","next number?"),s+3*d]}
+],
+[
+()=>{const a=R(2,9),b=R(2,9+L);return[a+" × "+b+" = ?",a*b]},
+()=>{const b=R(2,9),x=R(2,9+L);return[(b*x)+" ÷ "+b+" = ?",x]},
+()=>{const a=R(2,9),b=R(2,9+L);return[t("एक डिब्बे में "+a+" पेंसिल हैं। "+b+" डिब्बों में कुल कितनी?","A box has "+a+" pencils. How many pencils are there in "+b+" boxes?"),a*b]},
+()=>{const s=R(2,9+L);return[t(s+" सेमी भुजा वाले वर्ग का परिमाप?","Perimeter of a square with side "+s+" cm?"),4*s]},
+()=>{const a=R(10,99+L*20),b=R(10,99+L*20);return[a+" + "+b+" = ?",a+b]}
+],
+[
+()=>{const d=[2,4,5,10][R(0,3)],m=R(2,12+L);return[t("संख्या "+(d*m)+" का 1/"+d+" भाग?","1/"+d+" of the number "+(d*m)+"?"),m]},
+()=>{const l=R(3,9+L),b=R(2,8+L);return[t("लंबाई "+l+" और चौड़ाई "+b+" वाले आयत का परिमाप?","Perimeter of a rectangle with length "+l+" and breadth "+b+"?"),2*(l+b)]},
+()=>{const l=R(3,9+L),b=R(2,8+L);return[t("लंबाई "+l+" और चौड़ाई "+b+" वाले आयत का क्षेत्रफल?","Area of a rectangle with length "+l+" and breadth "+b+"?"),l*b]},
+()=>{const p=[10,20,25,50][R(0,3)],m=R(2,12+L),w=100/p*m;return[t(w+" का "+p+"% = ?",p+"% of "+w+" = ?"),m]},
+()=>{const h=R(2,6),A=R(2,9+L)*h,B=R(2,9+L)*h;return[t("म.स.प. ("+A+", "+B+") = ?","HCF ("+A+", "+B+") = ?"),g2(A,B)]},
+()=>{const a=R(2,20+L),b=R(2,20+L);return["−"+a+" + "+(a+b)+" = ?",b]}
+],
+[
+()=>{const a=R(2,9),x=R(1,9+L),b=R(1,20+L*2),e=a+"x + "+b+" = "+(a*x+b);return[t(e+" तो x = ?","If "+e+", then x = ?"),x]},
+()=>{const x=R(2,12+L);return["√"+(x*x)+" = ?",x]},
+()=>{const x=R(2,5+Math.floor(L/3));return[x+"³ = ?",x*x*x]},
+()=>{const P=R(1,9)*1000,r=R(2,10),y=R(2,5);return[t("₹"+P+" पर "+r+"% वार्षिक दर से "+y+" साल का साधारण ब्याज?","Simple interest on ₹"+P+" at "+r+"% per year for "+y+" years?"),P*r*y/100]},
+()=>{const m=R(5,20+L*2),a=m-R(1,4),b=m+R(0,4),d=3*m-a-b;return[t(a+", "+b+" और "+d+" का औसत?","Average of "+a+", "+b+" and "+d+"?"),m]},
+()=>{const k=R(2,9),a=R(2,9+L);return[t((2*k+1)*a+" को "+k+":"+(k+1)+" के अनुपात में बाँटने पर छोटा भाग?","Smaller part when "+(2*k+1)*a+" is divided in the ratio "+k+":"+(k+1)+"?"),k*a]},
+()=>{const k=R(3,9+L);return["2^"+k+" = ?",Math.pow(2,k)]}
+],
+[
+()=>{const p=R(1,8+L),q=R(p+1,10+L),e="x² − "+(p+q)+"x + "+(p*q)+" = 0";return[t(e+" का बड़ा मूल?","Larger root of "+e+"?"),q]},
+()=>{const a=R(1,9),d=R(2,6+L),k=R(8,20+L),s=a+", "+(a+d)+", "+(a+2*d)+", ...";return[t("समांतर श्रेणी "+s+" का "+k+"वाँ पद?","Term number "+k+" of the AP "+s+"?"),a+(k-1)*d]},
+  <script>
+function genF(cats,c,en,seen,n){
+const cs=cats.filter(x=>x.m<=c),out=[];let z=0;
+if(!cs.length)return out;
+while(out.length<n&&z++<500){
+const ct=cs[R(0,cs.length-1)],r=ct.rows[R(0,ct.rows.length-1)];
+let q,ai;
+if(ct.fo){q=en?r[1]:r[0];ai=en?3:2}
+else{const fw=R(0,1)==0;q=fw?(en?ct.e1(r[1]):ct.h1(r[0])):(en?ct.e2(r[3]):ct.h2(r[2]));ai=fw?(en?3:2):(en?1:0)}
+if(seen.includes(q)||out.some(y=>y.q==q))continue;
+const a=r[ai],pool=ct.rows.filter(x=>x[ai]!==a&&(!ct.fo||x[4]===r[4]));
+const w=[...new Set(sh(pool).map(x=>x[ai]))].slice(0,3);
+if(w.length<3)continue;
+out.push({q:q,o:[a].concat(w),a:a})}
+return out}
+const E=[["हाइड्रोजन","Hydrogen","H",1],["हीलियम","Helium","He",2],["लिथियम","Lithium","Li",3],["कार्बन","Carbon","C",6],["नाइट्रोजन","Nitrogen","N",7],["ऑक्सीजन","Oxygen","O",8],["सोडियम","Sodium","Na",11],["मैग्नीशियम","Magnesium","Mg",12],["एल्यूमीनियम","Aluminium","Al",13],["सिलिकॉन","Silicon","Si",14],["फॉस्फोरस","Phosphorus","P",15],["सल्फर","Sulphur","S",16],["क्लोरीन","Chlorine","Cl",17],["पोटैशियम","Potassium","K",19],["कैल्शियम","Calcium","Ca",20],["लोहा","Iron","Fe",26],["ताँबा","Copper","Cu",29],["ज़िंक","Zinc","Zn",30],["चाँदी","Silver","Ag",47],["सोना","Gold","Au",79],["पारा","Mercury","Hg",80],["सीसा","Lead","Pb",82]];
+const SCI=[
+{m:3,h1:k=>k+" का मुख्य कार्य क्या है?",e1:k=>"What is the main function of the "+k+"?",h2:v=>"'"+v+"' — यह किस अंग का कार्य है?",e2:v=>"Which organ: "+v+"?",rows:[
+["हृदय","heart","रक्त को पंप करता है","pumps blood"],["फेफड़े","lungs","साँस में गैसों का आदान-प्रदान करते हैं","exchange gases during breathing"],["गुर्दे","kidneys","रक्त को छानकर मूत्र बनाते हैं","filter blood to make urine"],["यकृत","liver","पित्त रस बनाता है","makes bile"],["मस्तिष्क","brain","शरीर के कार्यों को नियंत्रित करता है","controls the body's functions"],["आमाशय","stomach","भोजन का पाचन करता है","digests food"],["छोटी आँत","small intestine","पचे भोजन का अवशोषण करती है","absorbs digested food"],["दाँत","teeth","भोजन को चबाते हैं","chew food"],["आँख","eye","देखने में सहायता करती है","helps in seeing"],["त्वचा","skin","शरीर की रक्षा करती है","protects the body"]]},
+{m:5,h1:k=>k+" की कमी से क्या होता है?",e1:k=>"Deficiency of "+k+" causes?",h2:v=>v+" किसकी कमी से होता है?",e2:v=>v+" is caused by the deficiency of?",rows:[
+["विटामिन A","vitamin A","रतौंधी","night blindness"],["विटामिन B₁","vitamin B1","बेरीबेरी","beriberi"],["विटामिन C","vitamin C","स्कर्वी","scurvy"],["विटामिन D","vitamin D","रिकेट्स","rickets"],["विटामिन K","vitamin K","रक्त का देर से जमना","delayed blood clotting"],["आयोडीन","iodine","घेंघा","goitre"],["आयरन","iron","एनीमिया (रक्ताल्पता)","anaemia"],["कैल्शियम","calcium","हड्डियों की कमज़ोरी","weak bones"]]},
+{m:5,h1:k=>k+" का कार्य क्या है?",e1:k=>"What is the function of the "+k+"?",h2:v=>"'"+v+"' — यह किसका कार्य है?",e2:v=>"Which part: "+v+"?",rows:[
+["जड़","root","जल और खनिज का अवशोषण","absorbing water and minerals"],["तना","stem","जल और भोजन का परिवहन","transport of water and food"],["पत्ती","leaf","प्रकाश संश्लेषण से भोजन बनाना","making food by photosynthesis"],["फूल","flower","प्रजनन","reproduction"],["माइटोकॉन्ड्रिया","mitochondria","कोशिका के लिए ऊर्जा बनाना","producing energy for the cell"],["राइबोसोम","ribosome","प्रोटीन बनाना","making proteins"],["केंद्रक","nucleus","कोशिका को नियंत्रित करना","controlling the cell"],["कोशिका झिल्ली","cell membrane","पदार्थों का आना-जाना नियंत्रित करना","controlling entry and exit of substances"],["लाइसोसोम","lysosome","अपशिष्ट पदार्थों का पाचन","digesting waste material"]]},
+{m:6,h1:k=>k+" का रासायनिक प्रतीक क्या है?",e1:k=>"What is the chemical symbol of "+k+"?",h2:v=>"प्रतीक "+v+" किस तत्व का है?",e2:v=>v+" is the symbol of which element?",rows:E.map(x=>[x[0],x[1],x[2],x[2]])},
+{m:6,h1:k=>k+" का रासायनिक सूत्र क्या है?",e1:k=>"What is the chemical formula of "+k+"?",h2:v=>"सूत्र "+v+" किसका है?",e2:v=>"The formula "+v+" belongs to?",rows:[
+["जल","water","H₂O","H₂O"],["कार्बन डाइऑक्साइड","carbon dioxide","CO₂","CO₂"],["साधारण नमक","common salt","NaCl","NaCl"],["मीथेन","methane","CH₄","CH₄"],["अमोनिया","ammonia","NH₃","NH₃"],["ऑक्सीजन गैस","oxygen gas","O₂","O₂"],["सल्फ्यूरिक अम्ल","sulphuric acid","H₂SO₄","H₂SO₄"],["हाइड्रोक्लोरिक अम्ल","hydrochloric acid","HCl","HCl"],["सोडियम हाइड्रॉक्साइड","sodium hydroxide","NaOH","NaOH"],["बेकिंग सोडा","baking soda","NaHCO₃","NaHCO₃"]]},
+{m:7,h1:k=>k+" किसके लिए प्रसिद्ध हैं?",e1:k=>"What is "+k+" known for?",h2:v=>"'"+v+"' — यह किसका योगदान है?",e2:v=>"Who is known for: "+v+"?",rows:  
