@@ -1147,3 +1147,67 @@ btn('🌙 उर्दू',()=>lvl("भाषा","उर्दू"),'c4');
 btn('🕉️ संस्कृत',()=>lvl("भाषा","संस्कृत"),'c5');
 btn('वापस',home,'back')};
 </script>
+<script>
+const ENH=[
+[1,"What is the English word for 'सेब'?","'सेब' को अंग्रेज़ी में क्या कहते हैं?","Apple","Mango","Banana","Grapes"],
+[1,"What is the English word for 'पानी'?","'पानी' को अंग्रेज़ी में क्या कहते हैं?","Water","Milk","Tea","Juice"],
+[1,"I ___ a boy.","मैं एक लड़का हूँ।","am","is","are","be"],
+[1,"This is ___ orange.","यह एक संतरा है।","an","a","the","two"],
+[1,"Plural of 'book'?","'book' का बहुवचन?","books","bookes","bookies","book's"],
+[1,"Opposite of 'big'?","'big' का उल्टा?","small","tall","long","fat"],
+[2,"She ___ to school every day.","वह रोज़ स्कूल जाती है।","goes","go","going","gone"],
+[2,"We ___ playing cricket now.","हम अभी क्रिकेट खेल रहे हैं।","are","is","am","was"],
+[2,"The cat is ___ the table.","बिल्ली मेज़ के नीचे है।","under","on top","above","over"],
+[2,"What is your name? Reply:","आपका नाम क्या है? जवाब दें:","My name is Raj.","I am fine.","Thank you.","Good night."],
+[2,"Plural of 'child'?","'child' का बहुवचन?","children","childs","childes","childrens"],
+[3,"I ___ my homework yesterday.","मैंने कल अपना होमवर्क किया।","did","do","does","done"],
+[3,"Past tense of 'buy'?","'buy' का भूतकाल?","bought","buyed","boughten","buying"],
+[3,"He is ___ than his brother.","वह अपने भाई से लंबा है।","taller","more tall","tallest","tall"],
+[3,"There ___ many books on the shelf.","शेल्फ़ पर कई किताबें हैं।","are","is","am","was"],
+[3,"What does 'brave' mean?","'brave' का मतलब क्या है?","बहादुर","डरपोक","आलसी","चालाक"],
+[4,"I have ___ finished my work.","मैं अपना काम पहले ही पूरा कर चुका हूँ।","already","yesterday","tomorrow","ago"],
+[4,"If it rains, I ___ stay at home.","अगर बारिश हुई, तो मैं घर पर रहूँगा।","will","would","had","did"],
+[4,"He has lived here ___ 2015.","वह 2015 से यहाँ रह रहा है।","since","for","from","ago"],
+[4,"The letter was ___ by Ravi.","चिट्ठी रवि ने लिखी थी।","written","wrote","write","writing"],
+[4,"Synonym of 'quick'?","'quick' का समानार्थी?","fast","slow","late","weak"],
+[5,"If I were a bird, I ___ fly.","अगर मैं पक्षी होता, तो उड़ता।","would","will","can","did"],
+[5,"Neither of them ___ present.","उनमें से कोई भी मौजूद नहीं था।","was","were","are","be"],
+[5,"What does 'benevolent' mean?","'benevolent' का मतलब क्या है?","दयालु","क्रूर","चालाक","आलसी"],
+[5,"What does 'meticulous' mean?","'meticulous' का मतलब क्या है?","बहुत सावधान","लापरवाह","तेज़","कमज़ोर"],
+[5,"He suggested that she ___ early.","उसने सुझाव दिया कि वह जल्दी निकले।","leave","leaves","left","leaving"]
+];
+const PREH2=getQs;
+getQs=function(c,s,L){
+if(c!="भाषा"||s!="अंग्रेज़ी")return PREH2(c,s,L);
+const sk=c+s;S.seen[sk]=S.seen[sk]||[];
+const seen=S.seen[sk],mx=Math.min(5,Math.ceil(L/2)+1),mn=Math.max(1,mx-2);
+const pool=ENH.filter(r=>r[0]>=mn&&r[0]<=mx),out=[];let z=0;
+while(out.length<5&&z++<300){
+const r=pool[R(0,pool.length-1)],q=r[1]+'<br><small style="font-size:15px;font-weight:400">'+r[2]+'</small>';
+if(seen.includes(q)||out.some(y=>y.q==q))continue;
+out.push({q:q,o:r.slice(3),a:r[3]})}
+return out.length?out:PREH2(c,s,L)};
+ </script>
+ <script>
+var LNG={
+"तमिल":[[1,"வணக்கம்","नमस्ते"],[1,"நன்றி","धन्यवाद"],[1,"தண்ணீர்","पानी"],[1,"வீடு","घर"],[1,"புத்தகம்","किताब"],[2,"பள்ளி","स्कूल"],[2,"அம்மா","माँ"],[2,"அப்பா","पिता"],[2,"பூ","फूल"],[2,"மரம்","पेड़"],[3,"நாய்","कुत्ता"],[3,"பூனை","बिल्ली"],[3,"பால்","दूध"],[3,"சோறு","चावल"],[3,"நண்பன்","दोस्त"],[4,"நீலம்","नीला"],[4,"சிவப்பு","लाल"],[4,"சூரியன்","सूरज"],[4,"நிலா","चाँद"],[5,"ஒன்று","एक"],[5,"இரண்டு","दो"],[5,"மூன்று","तीन"],[5,"நான்கு","चार"],[5,"ஐந்து","पाँच"]],
+"उर्दू":[[1,"کتاب","किताब"],[1,"پانی","पानी"],[1,"گھر","घर"],[1,"دوست","दोस्त"],[2,"درخت","पेड़"],[2,"پھول","फूल"],[2,"اسکول","स्कूल"],[2,"استاد","शिक्षक"],[3,"پہاڑ","पहाड़"],[3,"سورج","सूरज"],[3,"چاند","चाँद"],[3,"دودھ","दूध"],[4,"جانا","जाना"],[4,"پڑھنا","पढ़ना"],[4,"لکھنا","लिखना"],[4,"کھانا","खाना"],[5,"اتوار","रविवार"],[5,"پیر","सोमवार"],[5,"منگل","मंगलवार"]],
+"संस्कृत":[[1,"बालकः","लड़का"],[1,"बालिका","लड़की"],[1,"पुस्तकम्","किताब"],[1,"जलम्","पानी"],[1,"गृहम्","घर"],[2,"वृक्षः","पेड़"],[2,"पुष्पम्","फूल"],[2,"मत्स्यः","मछली"],[2,"विद्यालयः","स्कूल"],[3,"गुरुः","शिक्षक"],[3,"पर्वतः","पहाड़"],[3,"सूर्यः","सूरज"],[3,"चन्द्रः","चाँद"],[4,"गच्छति","जाता है"],[4,"पठति","पढ़ता है"],[4,"लिखति","लिखता है"],[4,"खादति","खाता है"],[5,"रविवासरः","रविवार"],[5,"सोमवासरः","सोमवार"],[5,"मङ्गलवासरः","मंगलवार"]]
+};
+var LNGprev=getQs;
+getQs=function(c,s,L){
+if(c!="भाषा"||!LNG[s])return LNGprev(c,s,L);
+var sk=c+s;S.seen[sk]=S.seen[sk]||[];
+var D=LNG[s];
+for(var t=0;t<2;t++){
+var seen=S.seen[sk],pool=D.filter(function(w){return w[0]<=L+2}),out=[],z=0;
+while(out.length<5&&z++<300){
+var w=pool[R(0,pool.length-1)];
+var q='"'+w[1]+'" का हिंदी अर्थ क्या है?';
+if(seen.includes(q)||out.some(function(y){return y.q==q}))continue;
+var oth=sh(D.filter(function(x){return x[2]!==w[2]})).slice(0,3).map(function(x){return x[2]});
+out.push({q:q,o:[w[2]].concat(oth),a:w[2]})}
+if(out.length)return out;
+S.seen[sk]=[]}
+return null};
+    </script>
