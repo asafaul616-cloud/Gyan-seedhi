@@ -1211,3 +1211,14 @@ if(out.length)return out;
 S.seen[sk]=[]}
 return null};
     </script>
+<script>
+const PLAYX=play;
+play=function(c,s,L){
+try{PLAYX(c,s,L)}catch(e){
+title('गड़बड़ी मिली');
+const d=document.createElement('div');d.className='big';
+d.textContent=String(e.message);app.appendChild(d);
+btn('वापस',()=>trLevel(),'back')}};
+</script>
+</body>
+</html>
