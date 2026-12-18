@@ -1051,3 +1051,24 @@ btn('🕉️ संस्कृत',()=>lvl("भाषा","संस्कृ�
 btn('वापस',home,'back')};
 home();
 </script>
+<script>
+classes=function(){title('अपनी क्लास चुनिए');
+const g=document.createElement('div');g.className='grid';
+g.style.gridTemplateColumns='repeat(2,1fr)';app.appendChild(g);
+const E=['🧸','🎨','🐘','🌳','🚀','🔭','🧪','🧬','🌍','🎓'];
+for(let c=1;c<=10;c++){
+const b=btn('',()=>subjects(c),COL[c%5],g);
+b.style.padding='18px 6px';
+b.innerHTML='<div style="font-size:46px">'+E[c-1]+'</div><div style="font-size:18px">Class '+c+'</div>'}
+btn('वापस',home,'back')};
+</script>
+<script>
+trLevel=function(){title('कौन सी भाषा सीखनी है?');
+btn('🔤 अंग्रेज़ी',()=>TRL0(),'c1');
+btn('📗 हिंदी',()=>lvl("भाषा","हिंदी"),'c3');
+btn('🌴 तमिल',()=>lvl("भाषा","तमिल"),'c2');
+btn('🌙 उर्दू',()=>lvl("भाषा","उर्दू"),'c4');
+btn('🕉️ संस्कृत',()=>lvl("भाषा","संस्कृत"),'c5');
+btn('वापस',home,'back')};
+home();
+</script>
