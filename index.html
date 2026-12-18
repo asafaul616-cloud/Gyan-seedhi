@@ -895,3 +895,81 @@ if(seen.includes(q)||out.some(y=>y.q==q))continue;
 out.push({q:q,o:[w[2]].concat(oth.map(x=>x[2])),a:w[2]})}
 return out.length?out:PREA(c,s,L)};
 </script>
+<script>
+function mathBi(c,L,en){
+const t=(h,e)=>en?e:h,n=5+L*3;
+const G=[
+[()=>{const a=R(1,n),b=R(1,n);return[a+" + "+b+" = ?",a+b]},()=>{let a=R(2,n),b=R(1,n);if(b>a){const z=a;a=b;b=z}return[a+" − "+b+" = ?",a-b]}],
+[()=>{const a=R(2,9),b=R(2,9+L);return[a+" × "+b+" = ?",a*b]},()=>{const b=R(2,9),x=R(2,9+L);return[(b*x)+" ÷ "+b+" = ?",x]},()=>{const s=R(2,9+L);return[t(s+" सेमी भुजा वाले वर्ग का परिमाप?","Perimeter of a square of side "+s+" cm?"),4*s]}],
+[()=>{const a=R(2,9),x=R(1,9+L),b=R(1,20);return[a+"x + "+b+" = "+(a*x+b)+", x = ?",x]},()=>{const x=R(2,12+L);return["√"+(x*x)+" = ?",x]},()=>{const p=[10,20,25,50][R(0,3)],m=R(2,12)*20;return[t(m+" का "+p+"% = ?",p+"% of "+m+" = ?"),p*m/100]}],
+[()=>{const p=R(1,8+L),q=R(p+1,10+L);return[t("x² − "+(p+q)+"x + "+(p*q)+" = 0 का बड़ा मूल?","Larger root of x² − "+(p+q)+"x + "+(p*q)+" = 0?"),q]},()=>{const a=R(1,9),d=R(2,6+L),k=R(8,20+L);return[t("समांतर श्रेणी "+a+", "+(a+d)+", "+(a+2*d)+" ... का "+k+"वाँ पद?","AP "+a+", "+(a+d)+", "+(a+2*d)+" ... : term number "+k+"?"),a+(k-1)*d]},()=>{const r=7*R(1,3+Math.floor(L/3));return[t("त्रिज्या "+r+" वाले वृत्त का क्षेत्रफल (π = 22/7)?","Area of circle of radius "+r+" (π = 22/7)?"),22*r*r/7]}]
+];
+const g=G[c<=2?0:c<=5?1:c<=8?2:3];
+const r=g[R(0,g.length-1)](),ans=r[1];
+const k=Math.max(2,Math.round(ans*0.2)),o=new Set([ans]);let u=0;
+while(o.size<4&&u++<60){const v=ans+R(-k,k);if(v>0)o.add(v)}
+while(o.size<4)o.add(ans+o.size+1);
+return{q:r[0],o:[...o].map(String),a:String(ans)}}
+const PREM=getQs;
+getQs=function(c,s,L){
+if(s!="Maths"&&s!="गणित")return PREM(c,s,L);
+const en=s=="Maths",sk=c+s;S.seen[sk]=S.seen[sk]||[];const seen=S.seen[sk];
+const out=[];let z=0;
+while(out.length<5&&z++<200){const r=mathBi(c,L,en);
+if(seen.includes(r.q)||out.some(y=>y.q==r.q))continue;out.push(r)}
+return out.length?out:PREM(c,s,L)};
+</script>
+<script>
+const SCQ=[
+[1,"हम किस अंग से देखते हैं?","Which organ do we see with?","आँख","Eyes"],
+[1,"हम किस अंग से सुनते हैं?","Which organ do we hear with?","कान","Ears"],
+[1,"हम किस अंग से स्वाद लेते हैं?","Which organ do we taste with?","जीभ","Tongue"],
+[2,"पौधे का कौन सा भाग भोजन बनाता है?","Which part of a plant makes food?","पत्ती","Leaf"],
+[2,"सूर्य किस दिशा में उगता है?","In which direction does the Sun rise?","पूर्व","East"],
+[2,"सूर्य किस दिशा में डूबता है?","In which direction does the Sun set?","पश्चिम","West"],
+[3,"सौरमंडल के केंद्र में क्या है?","What is at the centre of the solar system?","सूर्य","Sun"],
+[3,"सबसे बड़ा ग्रह कौन सा है?","Which is the largest planet?","बृहस्पति","Jupiter"],
+[3,"लाल ग्रह किसे कहते हैं?","Which planet is called the Red Planet?","मंगल","Mars"],
+[4,"पौधे भोजन किस क्रिया से बनाते हैं?","By which process do plants make food?","प्रकाश संश्लेषण","Photosynthesis"],
+<script>
+const SSQ=[
+[1,"भारत की राजधानी क्या है?","What is the capital of India?","दिल्ली","Delhi","c"],
+[2,"उत्तर प्रदेश की राजधानी?","Capital of Uttar Pradesh?","लखनऊ","Lucknow","c"],
+[2,"बिहार की राजधानी?","Capital of Bihar?","पटना","Patna","c"],
+[3,"राजस्थान की राजधानी?","Capital of Rajasthan?","जयपुर","Jaipur","c"],
+[3,"महाराष्ट्र की राजधानी?","Capital of Maharashtra?","मुंबई","Mumbai","c"],
+[3,"पश्चिम बंगाल की राजधानी?","Capital of West Bengal?","कोलकाता","Kolkata","c"],
+[4,"तमिलनाडु की राजधानी?","Capital of Tamil Nadu?","चेन्नई","Chennai","c"],
+[4,"केरल की राजधानी?","Capital of Kerala?","तिरुवनंतपुरम","Thiruvananthapuram","c"],
+[4,"कर्नाटक की राजधानी?","Capital of Karnataka?","बेंगलुरु","Bengaluru","c"],
+[5,"भारत का राष्ट्रपिता किसे कहते हैं?","Who is called the Father of the Nation?","महात्मा गांधी","Mahatma Gandhi","p"],
+[5,"भारत के पहले प्रधानमंत्री कौन थे?","Who was India's first Prime Minister?","जवाहरलाल नेहरू","Jawaharlal Nehru","p"],
+[5,"संविधान निर्माता किसे कहते हैं?","Who is called the architect of the Constitution?","डॉ. भीमराव अंबेडकर","Dr B. R. Ambedkar","p"],
+[6,"भारत कब आज़ाद हुआ?","In which year did India become independent?","1947","1947","y"],
+[6,"संविधान कब लागू हुआ?","In which year did the Constitution come into force?","1950","1950","y"],
+[6,"प्लासी की लड़ाई कब हुई?","When was the Battle of Plassey?","1757","1757","y"],
+[7,"पानीपत की पहली लड़ाई कब हुई?","When was the First Battle of Panipat?","1526","1526","y"],
+[7,"ताजमहल किसने बनवाया?","Who built the Taj Mahal?","शाहजहाँ","Shah Jahan","p"],
+[7,"मुग़ल साम्राज्य की नींव किसने रखी?","Who founded the Mughal Empire?","बाबर","Babur","p"],
+[8,"1857 का विद्रोह किस वर्ष हुआ?","In which year was the revolt of 1857?","1857","1857","y"],
+[8,"भारत का सबसे लंबा नदी तंत्र कौन सा है?","Which is India's longest river?","गंगा","Ganga","g"],
+[8,"भारत की सबसे ऊँची चोटी कौन सी है?","India's highest peak?","कंचनजंगा","Kanchenjunga","g"],
+[9,"फ्रांसीसी क्रांति कब शुरू हुई?","When did the French Revolution begin?","1789","1789","y"],
+[9,"रूसी क्रांति कब हुई?","When was the Russian Revolution?","1917","1917","y"],
+[9,"भारत में कितने राज्य हैं?","How many states are in India?","28","28","g"],
+[10,"असहयोग आंदोलन कब शुरू हुआ?","When did the Non-Cooperation Movement begin?","1920","1920","y"],
+[10,"दांडी यात्रा कब हुई?","When was the Dandi March?","1930","1930","y"],
+[10,"भारत छोड़ो आंदोलन कब शुरू हुआ?","When did the Quit India Movement begin?","1942","1942","y"],
+[11,"संविधान सभा के अध्यक्ष कौन थे?","Who was president of the Constituent Assembly?","डॉ. राजेंद्र प्रसाद","Dr Rajendra Prasad","p"],
+[12,"प्रथम पंचवर्षीय योजना कब शुरू हुई?","When did the First Five Year Plan begin?","1951","1951","y"]
+];
+const PREH=getQs;
+getQs=function(c,s,L){
+if(s!="Social Science"&&s!="सामाजिक विज्ञान")return PREH(c,s,L);
+const en=s=="Social Science",qi=en?2:1,ai=en?4:3,sk=c+s;
+S.seen[sk]=S.seen[sk]||[];const seen=S.seen[sk];
+const hi=Math.min(c,2+Math.floor(L/2)+Math.floor(c/3)),lo=Math.max(1,hi-4);
+let pool=SSQ.filter(r=>r[0]>=lo&&r[0]<=hi);
+if(pool.length<6)pool=SSQ.filter(r=>r[0]<=c);
+const all=SSQ.filter(r=>r[0]<=c+3),out=[];let z=0;
+while(out.length<5&&z++<300){
