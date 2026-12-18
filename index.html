@@ -1090,54 +1090,6 @@ return PRESUBZ(c)};
 </script>
 <script>
 const EN1=[
-[1,"'Apple' का हिंदी अर्थ?","सेब","आम","केला","अंगूर"],
-[1,"'Book' का हिंदी अर्थ?","किताब","कलम","मेज़","कुर्सी"],
-[1,"'Water' का हिंदी अर्थ?","पानी","दूध","चाय","रस"],
-[1,"'Mother' का हिंदी अर्थ?","माँ","पिता","बहन","भाई"],
-[1,"I ___ a boy.","am","is","are","be"],
-[1,"She ___ a girl.","is","am","are","be"],
-[1,"They ___ my friends.","are","is","am","was"],
-[1,"One cat, two ___.","cats","cat","cates","catss"],
-[2,"'Big' का उलटा?","small","tall","long","fat"],
-[2,"'Hot' का उलटा?","cold","warm","cool","wet"],
-[2,"He ___ to school every day.","goes","go","going","gone"],
-[2,"I have ___ apple.","an","a","the","two"],
-[2,"One child, two ___.","children","childs","childes","childrens"],
-[2,"'Happy' का मतलब?","खुश","दुखी","गुस्सा","थका"],
-[3,"I ___ my homework yesterday.","did","do","does","done"],
-[3,"'Go' का past tense?","went","goed","gone","going"],
-[3,"She is ___ than me.","taller","more tall","tallest","tall"],
-[3,"The book is ___ the table.","on","in","at","by"],
-[3,"I will ___ you tomorrow.","call","called","calling","calls"],
-[3,"'Brave' का मतलब?","बहादुर","डरपोक","आलसी","चालाक"],
-[4,"I have ___ finished my work.","already","yesterday","tomorrow","ago"],
-[4,"If it rains, I ___ stay home.","will","would","had","did"],
-[4,"He has been living here ___ 2015.","since","for","from","ago"],
-[4,"The letter was ___ by Ravi.","written","wrote","write","writing"],
-[4,"'Synonym' of 'quick'?","fast","slow","late","weak"],
-[4,"She asked me where I ___.","lived","live","living","lives"],
-[5,"'Ambiguous' का मतलब?","अस्पष्ट","साफ़","मज़बूत","नया"],
-[5,"If I were a bird, I ___ fly.","would","will","can","did"],
-[5,"Neither of them ___ present.","was","were","are","be"],
-[5,"'Benevolent' का मतलब?","दयालु","क्रूर","चालाक","आलसी"],
-[5,"He suggested that she ___ early.","leave","leaves","left","leaving"],
-[5,"'Meticulous' का मतलब?","बहुत सावधान","लापरवाह","तेज़","कमज़ोर"]
-];
-const PREE=getQs;
-getQs=function(c,s,L){
-if(c!="भाषा"||s!="अंग्रेज़ी")return PREE(c,s,L);
-const sk=c+s;S.seen[sk]=S.seen[sk]||[];
-for(let t=0;t<2;t++){
-const seen=S.seen[sk],mx=Math.min(5,1+Math.floor((L-1)/2)),mn=Math.max(1,mx-1);
-let pool=EN1.filter(r=>r[0]>=mn&&r[0]<=mx&&!seen.includes(r[1]));
-const out=sh(pool).slice(0,5).map(r=>({q:r[1],o:r.slice(2),a:r[2]}));
-if(out.length)return out;
-S.seen[sk]=[]}
-return null};
-trLevel=function(){title('कौन सी भाषा सीखनी है?');
-btn('🔤 अंग्रेज़ी',()=>lvl("भाषा","अंग्रेज़ी"),'c1');
-btn('🌴 तमिल',()=>lvl("भाषा","तमिल"),'c2');
-<script>
 const EN=[
 [1,"Which letter comes after C?","D","B","E","F"],
 [1,"Which is a vowel?","E","B","K","T"],
@@ -1189,12 +1141,6 @@ out.push({q:q,o:r.slice(2),a:r[2]})}
 if(out.length)return out;
 S.seen[sk]=[]}
 return null};
-trLevel=function(){title('कौन सी भाषा सीखनी है?');
-btn('🔤 अंग्रेज़ी',()=>lvl("भाषा","अंग्रेज़ी"),'c1');
-btn('🌴 तमिल',()=>lvl("भाषा","तमिल"),'c2');
-btn('🌙 उर्दू',()=>lvl("भाषा","उर्दू"),'c4');
-btn('🕉️ संस्कृत',()=>lvl("भाषा","संस्कृत"),'c5');                  
-<script>
 trLevel=function(){title('कौन सी भाषा सीखनी है?');
 btn('🔤 अंग्रेज़ी',()=>lvl("भाषा","अंग्रेज़ी"),'c1');
 btn('🌴 तमिल',()=>lvl("भाषा","तमिल"),'c2');
