@@ -1031,3 +1031,9 @@ const PRES2=subjects;
 subjects=function(c){if(c=="भाषा")return langMenu();return PRES2(c)};
 home();
 </script>
+<script>
+classes=function(){title('अपनी क्लास चुनिए');
+const g=document.createElement('div');g.className='grid';app.appendChild(g);
+for(let c=1;c<=10;c++)btn(String(c),()=>subjects(c),COL[c%5],g);
+btn('वापस',home,'back')};
+</script>
