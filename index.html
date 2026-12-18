@@ -79,7 +79,7 @@ function home(){title('क्या सीखना है?');
 btn('📚 क्लास क्विज़',classes,'c3');btn('🔤 अंग्रेज़ी अनुवाद',trLevel,'c1')}
 function classes(){title('अपनी क्लास चुनिए');
 const g=document.createElement('div');g.className='grid';app.appendChild(g);
-for(let c=1;c<=12;c++)btn(String(c),()=>subjects(c),COL[c%5],g);
+for(let c=1;c<=10;c++)btn(String(c),()=>subjects(c),COL[c%5],g);
 btn('वापस',home,'back')}
 const SUBS=[["गणित","🔢"],["हिंदी","📖"],["अंग्रेज़ी","🔤"],["विज्ञान","🔬"],["सामाजिक विज्ञान","🌍"]];
 function subjects(c){title('क्लास '+c);
@@ -997,3 +997,37 @@ let pool=SSQ.filter(r=>r[0]>=lo&&r[0]<=hi);
 if(pool.length<6)pool=SSQ.filter(r=>r[0]<=c);
 const all=SSQ.filter(r=>r[0]<=c+3),out=[];let z=0;
 while(out.length<5&&z++<300){
+<script>
+const TA=[[1,"வணக்கம்","नमस्ते"],[1,"நன்றி","धन्यवाद"],[1,"தண்ணீர்","पानी"],[1,"வீடு","घर"],[1,"புத்தகம்","किताब"],[2,"பள்ளி","स्कूल"],[2,"அம்மா","माँ"],[2,"அப்பா","पिता"],[2,"பூ","फूल"],[2,"மரம்","पेड़"],[3,"நாய்","कुत्ता"],[3,"பூனை","बिल्ली"],[3,"பால்","दूध"],[3,"சோறு","चावल"],[3,"நண்பன்","दोस्त"],[4,"நீலம்","नीला"],[4,"சிவப்பு","लाल"],[4,"சூரியன்","सूरज"],[4,"நிலா","चाँद"],[5,"ஒன்று","एक"],[5,"இரண்டு","दो"],[5,"மூன்று","तीन"],[5,"நான்கு","चार"],[5,"ஐந்து","पाँच"]];
+const HI=[[1,"पानी","Water"],[1,"घर","House"],[1,"किताब","Book"],[1,"माँ","Mother"],[2,"पिता","Father"],[2,"दोस्त","Friend"],[2,"स्कूल","School"],[2,"फूल","Flower"],[3,"सूरज","Sun"],[3,"चाँद","Moon"],[3,"पेड़","Tree"],[3,"दूध","Milk"],[4,"नदी","River"],[4,"पहाड़","Mountain"],[4,"आसमान","Sky"],[4,"रोटी","Bread"],[5,"मेहनत","Hard work"],[5,"सच","Truth"],[5,"साहस","Courage"],[5,"ज्ञान","Knowledge"]];
+const PREL=getQs;
+getQs=function(c,s,L){
+if(c!="भाषा")return PREL(c,s,L);
+const D=s=="तमिल"?TA:s=="उर्दू"?UR:s=="हिंदी"?HI:SK;
+const hi=s=="हिंदी";
+const sk=c+s;S.seen[sk]=S.seen[sk]||[];
+for(let t=0;t<2;t++){
+const seen=S.seen[sk],pool=D.filter(w=>w[0]<=L+1),out=[];let z=0;
+while(out.length<5&&z++<300){
+const w=pool[R(0,pool.length-1)];
+const q='"'+w[1]+'" '+(hi?'का अंग्रेज़ी अर्थ क्या है?':'का हिंदी अर्थ क्या है?');
+if(seen.includes(q)||out.some(y=>y.q==q))continue;
+const oth=sh(pool.filter(x=>x!==w)).slice(0,3);
+if(oth.length<3)continue;
+out.push({q:q,o:[w[2]].concat(oth.map(x=>x[2])),a:w[2]})}
+if(out.length)return out;
+S.seen[sk]=[]}
+return null};
+const TRL0=trLevel;
+function langMenu(){title('कौन सी भाषा सीखनी है?');
+btn('🔤 अंग्रेज़ी',()=>TRL0(),'c1');
+btn('📗 हिंदी',()=>lvl("भाषा","हिंदी"),'c3');
+btn('🌴 तमिल',()=>lvl("भाषा","तमिल"),'c2');
+btn('🌙 उर्दू',()=>lvl("भाषा","उर्दू"),'c4');
+btn('🕉️ संस्कृत',()=>lvl("भाषा","संस्कृत"),'c5');
+btn('वापस',home,'back')}
+trLevel=langMenu;
+const PRES2=subjects;
+subjects=function(c){if(c=="भाषा")return langMenu();return PRES2(c)};
+home();
+</script>
