@@ -1072,3 +1072,14 @@ btn('🕉️ संस्कृत',()=>lvl("भाषा","संस्कृ�
 btn('वापस',home,'back')};
 home();
 </script>
+<script>
+const PRELV=lvl;
+lvl=function(c,s){
+if(c!="भाषा")return PRELV(c,s);
+const L=S.lv[c+s]||1;
+title(s+' सीखो');
+const d=document.createElement('div');d.className='big';
+d.textContent='⭐ लेवल '+L;app.appendChild(d);
+btn('शुरू करो',()=>play(c,s,L),'c2');
+btn('वापस',()=>trLevel(),'back')};
+</script>
