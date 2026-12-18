@@ -1083,3 +1083,9 @@ d.textContent='⭐ लेवल '+L;app.appendChild(d);
 btn('शुरू करो',()=>play(c,s,L),'c2');
 btn('वापस',()=>trLevel(),'back')};
 </script>
+<script>
+const PRESUBZ=subjects;
+subjects=function(c){
+if(c=="भाषा")return trLevel();
+return PRESUBZ(c)};
+</script>
