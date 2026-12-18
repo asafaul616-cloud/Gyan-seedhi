@@ -1037,3 +1037,20 @@ const g=document.createElement('div');g.className='grid';app.appendChild(g);
 for(let c=1;c<=10;c++)btn(String(c),()=>subjects(c),COL[c%5],g);
 btn('वापस',home,'back')};
 </script>
+<script>
+classes=function(){title('अपनी क्लास चुनिए');
+const g=document.createElement('div');g.className='grid';app.appendChild(g);
+for(let c=1;c<=10;c++)btn(String(c),()=>subjects(c),COL[c%5],g);
+btn('वापस',home,'back')};
+langMenu=function(){title('कौन सी भाषा सीखनी है?');
+btn('🔤 अंग्रेज़ी',()=>TRL0(),'c1');
+btn('📗 हिंदी',()=>lvl("भाषा","हिंदी"),'c3');
+btn('🌴 तमिल',()=>lvl("भाषा","तमिल"),'c2');
+btn('🌙 उर्दू',()=>lvl("भाषा","उर्दू"),'c4');
+btn('🕉️ संस्कृत',()=>lvl("भाषा","संस्कृत"),'c5');
+btn('वापस',home,'back')};
+home=function(){title('क्या सीखना है?');
+btn('📚 क्लास क्विज़',()=>classes(),'c3');
+btn('🔤 अंग्रेज़ी अनुवाद',()=>langMenu(),'c1')};
+home();
+</script>
