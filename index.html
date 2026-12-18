@@ -1065,7 +1065,6 @@ btn('वापस',home,'back')};
 <script>
 trLevel=function(){title('कौन सी भाषा सीखनी है?');
 btn('🔤 अंग्रेज़ी',()=>TRL0(),'c1');
-btn('📗 हिंदी',()=>lvl("भाषा","हिंदी"),'c3');
 btn('🌴 तमिल',()=>lvl("भाषा","तमिल"),'c2');
 btn('🌙 उर्दू',()=>lvl("भाषा","उर्दू"),'c4');
 btn('🕉️ संस्कृत',()=>lvl("भाषा","संस्कृत"),'c5');
@@ -1088,12 +1087,4 @@ const PRESUBZ=subjects;
 subjects=function(c){
 if(c=="भाषा")return trLevel();
 return PRESUBZ(c)};
-</script>
-<script>
-trLevel=function(){title('कौन सी भाषा सीखनी है?');
-btn('🔤 अंग्रेज़ी',()=>TRL0(),'c1');
-btn('🌴 तमिल',()=>lvl("भाषा","तमिल"),'c2');
-btn('🌙 उर्दू',()=>lvl("भाषा","उर्दू"),'c4');
-btn('🕉️ संस्कृत',()=>lvl("भाषा","संस्कृत"),'c5');
-btn('वापस',home,'back')};
 </script>
