@@ -869,7 +869,31 @@ const pool=IMP9.filter(r=>!S.seen[sk].includes(r[0]));
 if(pool.length)return pool.slice(0,5).map(r=>({q:r[0],o:r.slice(1),a:r[1]}))}
 return getQsOld(c,s,L)};
  </script>
-</body>
+<script>
+play=function(c,s,L){
+const qs=getQs(c,s,L);
+if(!qs){title('इस विषय के नए सवाल अभी खत्म हो गए।');btn('वापस',()=>subjects(c),'back');return}
+let i=0,sc=0,lock=false;
+function show(){
+lock=false;
+if(i>=qs.length){const ok=sc>=Math.ceil(qs.length*0.6);
+if(ok){qs.forEach(x=>S.seen[c+s].push(x.q));S.lv[c+s]=L+1;save()}
+title((ok?'🎉 शाबाश! ':'😅 फिर कोशिश करो! ')+sc+'/'+qs.length,100);
+btn(ok?'अगला लेवल ➜':'दोबारा',()=>lvl(c,s),ok?'c2':'c1');return}
+const x=qs[i];title(x.q,i/qs.length*100);
+const bs=[];
+sh(x.o).forEach(t=>{const b=btn(t,()=>{
+if(lock)return;lock=true;
+if(t===x.a){sc++;b.classList.add('ok');setTimeout(()=>{i++;show()},700)}
+else{b.classList.add('bad');
+bs.forEach(z=>{if(z.textContent===x.a)z.classList.add('ok')});
+const m=document.createElement('div');m.className='big';
+m.textContent='❌ आपने गलत जवाब दिया। सही उत्तर: '+x.a;
+app.appendChild(m);
+setTimeout(()=>{i++;show()},2500)}
+},'opt');bs.push(b)})}
+show()};
+</script></body>
 </html>
 <script>
 subjects=function(c){tab(0);title('Class '+c);
