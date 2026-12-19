@@ -1148,6 +1148,26 @@ btn('🕉️ संस्कृत',()=>lvl("भाषा","संस्कृ�
 btn('वापस',home,'back')};
 </script>
 <script>
+var SCQ=[];
+var SCPREV=getQs;
+getQs=function(c,s,L){
+if(s!="Science"&&s!="विज्ञान")return SCPREV(c,s,L);
+var en=s=="Science",qi=en?2:1,ai=en?4:3,sk=c+s;
+S.seen[sk]=S.seen[sk]||[];var seen=S.seen[sk];
+var all=SCQ.filter(function(r){return r[0]<=c});
+var pool=all.filter(function(r){return r[0]>=c-1});
+if(pool.length<6)pool=all;
+var out=[],z=0;
+while(out.length<5&&z++<300&&pool.length){
+var r=pool[R(0,pool.length-1)],q=r[qi];
+if(seen.includes(q)||out.some(function(y){return y.q==q}))continue;
+var a=r[ai],w=[];
+sh(all).forEach(function(x){if(w.length<3&&x[ai]!==a&&w.indexOf(x[ai])<0)w.push(x[ai])});
+if(w.length<3)continue;
+out.push({q:q,o:[a].concat(w),a:a})}
+return out.length?out:SCPREV(c,s,L)};
+</script>
+<script>
 const ENH=[
 [1,"What is the English word for 'सेब'?","'सेब' को अंग्रेज़ी में क्या कहते हैं?","Apple","Mango","Banana","Grapes"],
 [1,"What is the English word for 'पानी'?","'पानी' को अंग्रेज़ी में क्या कहते हैं?","Water","Milk","Tea","Juice"],
