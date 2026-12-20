@@ -2709,17 +2709,24 @@ SCQ.push(
 );
 </script>
 <script>
-const HM0=home;
-home=function(){HM0();
-btn('🔢 सवालों की गिनती',()=>{
-title('विज्ञान के सवाल');
+function K(f){try{return f()}catch(e){return 0}}
+const HM1=home;
+home=function(){HM1();
+btn('📊 पूरी गिनती',()=>{
+title('सवालों की गिनती');
 const d=document.createElement('div');d.className='big';
 let t='';
-for(let c=1;c<=10;c++){t+='कक्षा '+c+': '+SCQ.filter(r=>r[0]==c).length+'<br>'}
-d.innerHTML=t+'<br>कुल: '+SCQ.length;
-app.appendChild(d);
+for(let c=1;c<=10;c++){
+t+='<b>कक्षा '+c+'</b><br>विज्ञान: '+K(()=>SCQ.filter(r=>r[0]==c).length)+'<br>सामाजिक विज्ञान: '+K(()=>SSQ.filter(r=>r[0]==c).length)+'<br>गणित: अनगिनत<br><br>'}
+t+='<b>भाषाएँ</b><br>अंग्रेज़ी: '+(K(()=>EN.length)+K(()=>ENH.length));
+t+='<br>संस्कृत: '+K(()=>LNG["संस्कृत"].length);
+t+='<br>उर्दू: '+K(()=>LNG["उर्दू"].length);
+t+='<br>तमिल: '+K(()=>LNG["तमिल"].length);
+t+='<br><br><b>कुल विज्ञान: '+K(()=>SCQ.length)+'</b>';
+t+='<br><b>कुल सामाजिक विज्ञान: '+K(()=>SSQ.length)+'</b>';
+d.innerHTML=t;app.appendChild(d);
 btn('वापस',home,'back')},'c4')};
 home();
-</script>
+    </script>
 
 
