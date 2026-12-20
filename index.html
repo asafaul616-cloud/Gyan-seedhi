@@ -2728,5 +2728,349 @@ d.innerHTML=t;app.appendChild(d);
 btn('वापस',home,'back')},'c4')};
 home();
     </script>
+<script>
+const HM2=home;
+home=function(){HM2();
+btn('📘 अंग्रेज़ी और हिंदी गिनती',()=>{
+title('अंग्रेज़ी और हिंदी');
+const d=document.createElement('div');d.className='big';
+let t='<b>अंग्रेज़ी कोर्स</b><br>सवाल: '+K(()=>EN.length)+'<br>हिंदी अनुवाद वाले सवाल: '+K(()=>ENH.length);
+t+='<br><br><b>हिंदी शब्द (भाषा सीखो)</b><br>'+K(()=>LNG["हिंदी"].length);
+t+='<br><br><b>क्लास की हिंदी</b><br>';
+for(let c=1;c<=10;c++){t+='कक्षा '+c+': '+K(()=>BANK[String(c)]["हिंदी"].length)+'<br>'}
+d.innerHTML=t;app.appendChild(d);
+btn('वापस',home,'back')},'c3')};
+home();
+    </script>
+<script>
+var HQ=[];
+var HPREV=getQs;
+getQs=function(c,s,L){
+if(s!="हिंदी"||c=="भाषा")return HPREV(c,s,L);
+var sk=c+s;S.seen[sk]=S.seen[sk]||[];var seen=S.seen[sk];
+var all=HQ.filter(function(r){return r[0]<=c});
+var pool=all.filter(function(r){return r[0]>=c-1});
+if(pool.length<6)pool=all;
+var out=[],z=0;
+while(out.length<5&&z++<300&&pool.length){
+var r=pool[R(0,pool.length-1)],q=r[1];
+if(seen.includes(q)||out.some(function(y){return y.q==q}))continue;
+out.push({q:q,o:[r[2],r[3],r[4],r[5]],a:r[2]})}
+return out.length?out:HPREV(c,s,L)};
+HQ.push(
+[1,"'सेब' का पहला अक्षर कौन सा है?","स","क","म","ग"],
+[1,"'आम' में कौन सा स्वर है?","आ","इ","उ","ए"],
+[1,"'कमल' का पहला अक्षर कौन सा है?","क","ल","म","ख"],
+[1,"'पानी' का दूसरा नाम क्या है?","जल","आग","हवा","मिट्टी"],
+[1,"'दिन' का उल्टा क्या है?","रात","सुबह","शाम","धूप"],
+[1,"'बड़ा' का उल्टा क्या है?","छोटा","लंबा","मोटा","भारी"],
+[1,"'माँ' का दूसरा नाम क्या है?","माता","पिता","भाई","दादी"],
+[1,"'गाय' क्या है?","जानवर","फल","फूल","रंग"],
+[1,"'लाल' क्या है?","रंग","फल","जानवर","दिन"],
+[1,"'सूरज' का दूसरा नाम क्या है?","सूर्य","चाँद","तारा","बादल"],
+[1,"'अ' से शुरू होने वाला शब्द कौन सा है?","अनार","कमल","गमला","चम्मच"],
+[1,"'क' से शुरू होने वाला शब्द कौन सा है?","कमल","अनार","आम","इमली"]
+);
+</script>
+<script>
+SCQ.push(
+[1,"कौन सा जानवर रात में चमकता है?","Which insect glows at night?","जुगनू","Firefly"],
+[2,"पौधे को पानी कौन देता है?","Who gives water to plants?","हम और बारिश","We and rain"],
+[3,"हमारी रीढ़ की हड्डी कैसी होती है?","Our backbone is?","लचीली","Flexible"],
+[4,"मिट्टी में रहकर उसे उपजाऊ कौन बनाता है?","Which animal makes soil fertile?","केंचुआ","Earthworm"],
+[5,"ऊष्मा किस दिशा में बहती है?","Heat flows from?","गर्म से ठंडे की ओर","Hot to cold"],
+[6,"चुंबक को स्वतंत्र लटकाने पर वह क्या बताता है?","A hanging magnet shows?","दिशा","Direction"],
+[8,"प्रकाश संश्लेषण में पौधा क्या छोड़ता है?","Plants release what in photosynthesis?","ऑक्सीजन","Oxygen"],
+[10,"आवर्त सारणी में कितने आवर्त होते हैं?","How many periods in the periodic table?","सात","Seven"]
+);
+</script>
 
+<script>
+SCQ.push(
+[1,"हम किससे खाना खाते हैं?","What do we eat food with?","हाथ से","Hands"],
+[2,"कौन सी चीज़ हवा में उड़ती है?","Which thing flies in the air?","गुब्बारा","Balloon"],
+[3,"पौधे में फूल के बाद क्या आता है?","What comes after a flower?","फल","Fruit"],
+[4,"पृथ्वी पर पानी कितने रूपों में मिलता है?","In how many forms is water found?","तीन","Three"],
+[5,"सबसे बड़ा ग्रह कौन सा है?","Which is the biggest planet?","बृहस्पति","Jupiter"],
+[6,"पौधों की पत्तियों में क्या बनता है?","What is made in the leaves?","भोजन","Food"],
+[7,"मानव रक्त का pH लगभग कितना होता है?","Approximate pH of human blood?","7.4","7.4"],
+[9,"ऊर्जा संरक्षण का नियम क्या कहता है?","Law of conservation of energy says?","ऊर्जा नष्ट नहीं होती","Energy is not destroyed"]
+);
+</script>
+<script>
+SCQ.push(
+[1,"हम किससे साँस लेते हैं?","What do we breathe with?","फेफड़ों से","Lungs"],
+[1,"पेड़ की पत्तियों का रंग कैसा होता है?","Colour of leaves?","हरा","Green"],
+[1,"कौन सा जानवर अंडे देता है?","Which animal lays eggs?","चिड़िया","Bird"],
+[1,"गर्मी में पंखा क्या देता है?","What does a fan give in summer?","हवा","Air"],
+[1,"कौन सी चीज़ मीठी होती है?","Which thing is sweet?","गुड़","Jaggery"],
+[1,"बिल्ली क्या पीती है?","What does a cat drink?","दूध","Milk"],
+[1,"हम रात में क्या जलाते हैं?","What do we light at night?","बल्ब","Bulb"],
+[1,"मुर्गी के बच्चे को क्या कहते हैं?","What is a baby hen called?","चूज़ा","Chick"]
+);
+</script>
+<script>
+SCQ.push(
+[1,"कौन सा जानवर दूध देता है?","Which animal gives milk?","बकरी","Goat"],
+[1,"हम कान से क्या करते हैं?","What do we do with ears?","सुनते हैं","Hear"],
+[1,"फल कहाँ से मिलते हैं?","Where do fruits come from?","पेड़ से","Trees"],
+[1,"कौन सा जानवर सबसे तेज़ दौड़ता है?","Which animal runs very fast?","घोड़ा","Horse"],
+[1,"सूरज किस समय निकलता है?","When does the Sun come out?","सुबह","Morning"],
+[1,"कौन सा रंग आसमान का है?","Which is the colour of the sky?","नीला","Blue"],
+[1,"बारिश में हम क्या ओढ़ते हैं?","What do we hold in rain?","छाता","Umbrella"],
+[1,"कौन सा जानवर बहुत बड़ा होता है?","Which animal is very big?","हाथी","Elephant"]
+);
+</script>
+<script>
+SCQ.push(
+[1,"कौन सा पक्षी रात में देखता है?","Which bird sees at night?","उल्लू","Owl"],
+[1,"हम रोज़ कितनी बार खाना खाते हैं?","How many times a day do we eat?","तीन बार","Three times"],
+[1,"कौन सी चीज़ गरम होती है?","Which thing is hot?","आग","Fire"],
+[1,"हमारे कितने पैर होते हैं?","How many feet do we have?","दो","Two"],
+[1,"कौन सा जानवर पानी में रहता है?","Which animal lives in water?","मगरमच्छ","Crocodile"],
+[1,"पेड़ से हमें क्या मिलता है?","What do we get from trees?","लकड़ी","Wood"],
+[1,"हमें चलने के लिए क्या चाहिए?","What do we need to walk?","पैर","Legs"],
+[1,"रात में आसमान में क्या चमकता है?","What shines in the night sky?","तारे","Stars"]
+);
+</script>
+<script>
+SCQ.push(
+[1,"कौन सा जानवर घास खाता है?","Which animal eats grass?","गाय","Cow"],
+[1,"हम हाथ कब धोते हैं?","When do we wash hands?","खाने से पहले","Before eating"],
+[1,"कौन सा पक्षी तैरता है?","Which bird swims?","बत्तख","Duck"],
+[1,"कौन सा फल हरा होता है?","Which fruit is green?","अंगूर","Grapes"],
+[1,"हमारी नाक कितने होते हैं?","How many noses do we have?","एक","One"],
+[1,"हम किस अंग से स्वाद लेते हैं?","Which organ tastes food?","जीभ","Tongue"],
+[1,"कौन सा जानवर कूदकर चलता है?","Which animal hops?","मेंढक","Frog"],
+[1,"दिन के बाद क्या आता है?","What comes after day?","रात","Night"]
+);
+ </script>
+<script>
+SCQ.push(
+[1,"हम किस अंग से स्वाद लेते हैं?","Which organ do we taste with?","जीभ","Tongue"],
+[1,"कौन सा जानवर ऊँचा होता है?","Which animal is tall?","जिराफ़","Giraffe"],
+[1,"हम किससे बाल सँवारते हैं?","What do we comb hair with?","कंघी","Comb"],
+[1,"कौन सा फल हरा होता है?","Which fruit is green?","अंगूर","Grapes"],
+[1,"मछली कहाँ रहती है?","Where does a fish live?","तालाब में","Pond"],
+[1,"तितली के कितने पंख होते हैं?","How many wings does a butterfly have?","चार","Four"],
+[1,"सर्दी में हम क्या पीते हैं?","What do we drink in winter?","गरम दूध","Hot milk"],
+[1,"दाँत किसलिए होते हैं?","What are teeth for?","खाना चबाने के लिए","Chewing food"]
+);
+</script>
+<script>
+SCQ.push(
+[1,"कौन सा पक्षी तैरता है?","Which bird swims?","बत्तख","Duck"],
+[1,"हम सोने के लिए क्या इस्तेमाल करते हैं?","What do we use to sleep on?","बिस्तर","Bed"],
+[1,"कौन सा जानवर लंबी गर्दन वाला है?","Which animal has a long neck?","जिराफ़","Giraffe"],
+[1,"पानी का स्वाद कैसा होता है?","How does water taste?","बिना स्वाद का","Tasteless"],
+[1,"कौन सी चीज़ नरम होती है?","Which thing is soft?","रुई","Cotton"],
+[1,"कौन सी चीज़ कठोर होती है?","Which thing is hard?","पत्थर","Stone"],
+[1,"कौन सा पक्षी रात को आवाज़ करता है?","Which bird hoots at night?","उल्लू","Owl"],
+[1,"हम हाथ किससे धोते हैं?","What do we wash hands with?","साबुन और पानी","Soap and water"]
+);
+</script>
+<script>
+SCQ.push(
+[1,"कौन सा जानवर अंडा नहीं देता?","Which animal does not lay eggs?","गाय","Cow"],
+[1,"हम किससे सूँघते हैं?","What do we smell with?","नाक से","Nose"],
+[1,"कौन सी चीज़ चिकनी होती है?","Which thing is smooth?","काँच","Glass"],
+[1,"पतंग किसके सहारे उड़ती है?","A kite flies with the help of?","हवा के","Wind"],
+[1,"कौन सा फूल पानी में उगता है?","Which flower grows in water?","कमल","Lotus"],
+[1,"हमें नींद कब आती है?","When do we feel sleepy?","थकने पर","When tired"],
+[1,"कौन सा जानवर अपनी पूँछ हिलाता है?","Which animal wags its tail?","कुत्ता","Dog"],
+[1,"सुबह उठकर हम क्या करते हैं?","What do we do after waking up?","ब्रश","Brush teeth"]
+);
+</script>
+<script>
+SCQ.push(
+[1,"कौन सा जानवर पूँछ हिलाता है?","Which animal wags its tail?","कुत्ता","Dog"],
+[1,"पतंग किससे उड़ती है?","What makes a kite fly?","हवा से","Wind"],
+[1,"हम आँखें किसलिए इस्तेमाल करते हैं?","What do we use eyes for?","देखने के लिए","Seeing"],
+[1,"कौन सा जानवर घास खाता है?","Which animal eats grass?","गाय","Cow"],
+[1,"कौन सी चीज़ मुलायम होती है?","Which thing is soft?","रुई","Cotton"],
+[1,"कौन सी चीज़ कठोर होती है?","Which thing is hard?","पत्थर","Stone"],
+[1,"पानी का स्वाद कैसा होता है?","How does water taste?","बिना स्वाद का","Tasteless"],
+[1,"कौन सा जानवर रात में बोलता है?","Which animal calls at night?","उल्लू","Owl"]
+);
+</script>
+<script>
+SCQ.push(
+[1,"कौन सा पक्षी तैरता है?","Which bird swims?","बत्तख","Duck"],
+[1,"कौन सी चीज़ चमकती है?","Which thing shines?","तारा","Star"],
+[1,"हम कपड़े क्यों पहनते हैं?","Why do we wear clothes?","शरीर ढकने के लिए","To cover the body"],
+[1,"कौन सी सब्ज़ी हरी होती है?","Which vegetable is green?","पालक","Spinach"],
+[1,"गाय के कितने पैर होते हैं?","How many legs does a cow have?","चार","Four"],
+[1,"कौन सा जानवर सबसे धीरे चलता है?","Which animal is very slow?","कछुआ","Tortoise"],
+[1,"सुबह उठकर हम क्या करते हैं?","What do we do after waking up?","मुँह धोते हैं","Wash our face"],
+[1,"कौन सा मौसम बहुत गरम होता है?","Which season is very hot?","गर्मी","Summer"]
+);
+</script>
+<script>
+SCQ.push(
+[2,"जो जानवर घर में पाले जाते हैं, वे क्या कहलाते हैं?","Animals kept at home are called?","पालतू जानवर","Pet animals"],
+[2,"जो जानवर जंगल में रहते हैं, वे क्या कहलाते हैं?","Animals living in forests are called?","जंगली जानवर","Wild animals"],
+[2,"पानी जमकर क्या बनता है?","Water freezes into?","बर्फ़","Ice"],
+[2,"घर का गंदा पानी कहाँ बहाना चाहिए?","Where should dirty water be drained?","नाली में","Drain"],
+[2,"फल खाने से हमें क्या मिलता है?","Eating fruits gives us?","विटामिन","Vitamins"],
+[2,"बीज को अंकुरित होने के लिए क्या चाहिए?","A seed needs what to sprout?","पानी और हवा","Water and air"],
+[2,"दिन में तारे क्यों नहीं दिखते?","Why can't we see stars by day?","सूरज की तेज़ रोशनी से","Bright sunlight"],
+[2,"छाया कब बनती है?","When is a shadow formed?","जब रोशनी रुकती है","When light is blocked"]
+);
+</script>
+<script>
+SCQ.push(
+[1,"इनमें कौन सी चीज़ जीवित है?","Which of these is living?","पेड़","Tree"],
+[1,"इनमें कौन सी चीज़ निर्जीव है?","Which of these is non-living?","पत्थर","Stone"],
+[1,"साँस लेना किसकी निशानी है?","Breathing is a sign of?","जीवित होने की","Being alive"],
+[1,"पौधे अपनी जगह से चल सकते हैं?","Can plants move from place to place?","नहीं","No"],
+[1,"खाने को ढककर क्यों रखते हैं?","Why do we cover food?","मक्खियों से बचाने के लिए","To keep flies away"],
+[1,"नाखून क्यों काटने चाहिए?","Why should we cut nails?","गंदगी से बचने के लिए","To avoid dirt"],
+[1,"हमारा दिल क्या करता है?","What does our heart do?","खून को पंप करता है","Pumps blood"],
+[1,"चोट लगने पर घाव पर क्या लगाना चाहिए?","What should we put on a wound?","दवा और पट्टी","Medicine and bandage"]
+);
+</script>
+<script>
+SCQ.push(
+[1,"इनमें कौन सी चीज़ जीवित है?","Which of these is living?","पेड़","Tree"],
+[1,"इनमें कौन सी चीज़ निर्जीव है?","Which of these is non-living?","पत्थर","Stone"],
+[1,"साँस लेना किसकी निशानी है?","Breathing is a sign of?","जीवित होने की","Being alive"],
+[1,"खाने को ढककर क्यों रखते हैं?","Why do we cover food?","मक्खियों से बचाने के लिए","To keep flies away"],
+[1,"नाखून क्यों काटने चाहिए?","Why should we cut nails?","गंदगी से बचने के लिए","To avoid dirt"],
+[1,"चोट लगने पर घाव पर क्या लगाते हैं?","What do we put on a wound?","पट्टी","Bandage"],
+[1,"हमारा दिल क्या करता है?","What does our heart do?","खून पहुँचाता है","Pumps blood"],
+[1,"गर्मी में हम क्या पीते हैं?","What do we drink in summer?","छाछ","Buttermilk"]
+);
+</script>
+<script>
+SCQ.push(
+[1,"कौन सा जानवर सबसे ऊँचा होता है?","Which animal is the tallest?","जिराफ़","Giraffe"],
+[1,"पेड़ का सबसे ऊपरी हिस्सा कौन सा है?","Topmost part of a tree?","पत्तियाँ","Leaves"],
+[1,"कौन सी चीज़ पानी में घुल जाती है?","Which thing dissolves in water?","चीनी","Sugar"],
+[1,"कौन सी चीज़ पानी में नहीं घुलती?","Which thing does not dissolve in water?","रेत","Sand"],
+[1,"हमें साँस लेने के लिए क्या चाहिए?","What do we need to breathe?","हवा","Air"],
+[1,"कौन सा जानवर अंडे से निकलता है?","Which animal comes from an egg?","साँप","Snake"],
+[1,"हम भोजन को किसकी मदद से चबाते हैं?","What helps us chew food?","दाँत","Teeth"],
+[1,"कौन सी चीज़ हमें ठंड से बचाती है?","What protects us from cold?","ऊनी कपड़े","Woollen clothes"]
+);
+</script>
+<script>
+SCQ.push(
+[1,"कौन सा जानवर रात में घूमता है?","Which animal roams at night?","चमगादड़","Bat"],
+[1,"पक्षी अपना घर कहाँ बनाते हैं?","Where do birds make homes?","घोंसले में","Nest"],
+[1,"कौन सी चीज़ हवा से चलती है?","Which thing moves with wind?","पतंग","Kite"],
+[1,"हम साबुन से क्या धोते हैं?","What do we wash with soap?","हाथ","Hands"],
+[1,"सेब किस रंग का हो सकता है?","What colour can an apple be?","लाल","Red"],
+[1,"बारिश कहाँ से गिरती है?","Where does rain fall from?","बादलों से","Clouds"],
+[1,"मछली किससे साँस लेती है?","What does a fish breathe with?","गलफड़ों से","Gills"],
+[1,"कौन सा जानवर शहद बनाता है?","Which insect makes honey?","मधुमक्खी","Honeybee"]
+);
+</script>
+<script>
+SCQ.push(
+[1,"कौन सा जानवर पानी और ज़मीन दोनों पर रहता है?","Which animal lives on land and water?","मेंढक","Frog"],
+[1,"कौन सा अंग हमें गंध बताता है?","Which organ tells us smell?","नाक","Nose"],
+[1,"फल पकने पर कैसे हो जाते हैं?","Fruits become what when ripe?","मीठे","Sweet"],
+[1,"पेड़ किससे ज़मीन में टिके रहते हैं?","What holds a tree in the ground?","जड़ से","Roots"],
+[1,"कौन सी चीज़ हमें रोशनी देती है?","What gives us light?","बल्ब","Bulb"],
+[1,"कौन सा जानवर तैरकर नदी पार करता है?","Which animal swims across rivers?","हाथी","Elephant"],
+[1,"सर्दी में हम क्या पहनते हैं?","What do we wear in winter?","टोपी और स्वेटर","Cap and sweater"],
+[1,"रोज़ सुबह हमें क्या करना चाहिए?","What should we do every morning?","दाँत साफ़ करना","Brush teeth"]
+);
+</script>
+<script>
+SCQ.push(
+[1,"कौन सा जानवर अपनी सूँड़ से पानी पीता है?","Which animal drinks with its trunk?","हाथी","Elephant"],
+[1,"कौन सी चीज़ हमें गरमी देती है?","What gives us warmth?","आग","Fire"],
+[1,"कौन सा पक्षी सफ़ेद होता है?","Which bird is white?","बगुला","Egret"],
+[1,"हम पैरों में क्या पहनते हैं?","What do we wear on feet?","चप्पल","Slippers"],
+[1,"बीज से क्या उगता है?","What grows from a seed?","पौधा","Plant"],
+[1,"कौन सा फल छिलके से ढका होता है?","Which fruit has a peel?","केला","Banana"],
+[1,"कौन सा जानवर बहुत तेज़ दहाड़ता है?","Which animal roars loudly?","शेर","Lion"],
+[1,"रात में हमें नींद क्यों आती है?","Why do we feel sleepy at night?","थकान से","Tiredness"]
+);
+</script>
+<script>
+SCQ.push(
+[1,"भैंस गर्मी में कहाँ लोटती है?","Where does a buffalo roll in summer?","तालाब में","Pond"],
+[1,"कौन सा फूल पानी में उगता है?","Which flower grows in water?","कमल","Lotus"],
+[1,"किस जानवर की पीठ पर कूबड़ होता है?","Which animal has a hump?","ऊँट","Camel"],
+[1,"दूध खराब न हो इसलिए कहाँ रखते हैं?","Where do we keep milk so it stays fresh?","फ्रिज में","Fridge"],
+[1,"कौन सा कीड़ा पत्ते खाता है?","Which insect eats leaves?","इल्ली","Caterpillar"],
+[1,"सर्दी में हमें गर्मी कौन देता है?","What gives us warmth in winter?","आग","Fire"],
+[1,"कौन सा फल खट्टा होता है?","Which fruit is sour?","इमली","Tamarind"],
+[1,"सोने के लिए कैसी जगह चाहिए?","What kind of place do we need to sleep?","शांत जगह","Quiet place"]
+);
+</script>
+<script>
+SCQ.push(
+[2,"कौन सा जानवर सिर्फ़ पौधे खाता है?","Which animal eats only plants?","हिरण","Deer"],
+[2,"पौधे में फूल कहाँ लगते हैं?","Where do flowers grow on a plant?","डाल पर","Branch"],
+[2,"कौन सी चीज़ बिजली से चलती है?","Which thing runs on electricity?","टीवी","Television"],
+[2,"बादलों में क्या भरा होता है?","What fills the clouds?","पानी की बूँदें","Water droplets"],
+[2,"सबसे बड़ा समुद्री जानवर कौन सा है?","Biggest sea animal?","नीली व्हेल","Blue whale"],
+[2,"मुर्गी के पंख किसलिए होते हैं?","What are a hen's feathers for?","शरीर ढकने के लिए","Covering the body"],
+[2,"बारिश के बाद चीज़ें कैसी हो जाती हैं?","After rain things become?","गीली","Wet"],
+[2,"पतझड़ में पत्ते कैसे रंग के हो जाते हैं?","Leaves turn what colour in autumn?","पीले-भूरे","Yellow-brown"]
+);
+</script>
+<script>
+SCQ.push(
+[1,"कौन सा पक्षी बहुत ऊँचा उड़ता है?","Which bird flies very high?","चील","Eagle"],
+[1,"रात को सोने के लिए कैसी जगह चाहिए?","What kind of place do we need to sleep?","शांत जगह","Quiet place"],
+[1,"कौन सा जानवर सूँड़ से पानी पीता है?","Which animal drinks water with a trunk?","हाथी","Elephant"],
+[1,"कौन सी चीज़ गीली होती है?","Which thing is wet?","पानी","Water"],
+[1,"पानी किस चीज़ से भरा जाता है?","What do we fill water in?","बर्तन में","Container"],
+[1,"कौन सा जानवर दूध पीकर बड़ा होता है?","Which animal drinks milk when young?","बछड़ा","Calf"],
+[1,"सुबह सूरज किस ओर से निकलता है?","From which side does the Sun rise?","पूरब","East"],
+[1,"कौन सी चीज़ हम खा सकते हैं?","Which thing can we eat?","रोटी","Roti"]
+);
+</script>
+<script>
+SCQ.push(
+[1,"हम किस अंग से छूकर महसूस करते हैं?","Which organ feels by touching?","त्वचा","Skin"],
+[1,"कौन सा जानवर हमें अंडे देता है?","Which bird gives us eggs?","मुर्गी","Hen"],
+[1,"कौन सी चीज़ हवा में तैरती है?","Which thing floats in the air?","गुब्बारा","Balloon"],
+[1,"बिल्ली की मूँछें किसलिए होती हैं?","What are a cat's whiskers for?","रास्ता महसूस करने के लिए","Feeling its way"],
+[1,"हम दाँत कितनी बार साफ़ करें?","How many times should we brush?","दो बार","Twice"],
+[1,"कौन सा जानवर रेगिस्तान में रहता है?","Which animal lives in a desert?","ऊँट","Camel"],
+[1,"खाना खाने से पहले हम क्या करें?","What should we do before eating?","हाथ धोएँ","Wash hands"],
+[1,"पेड़ पर पके फल कौन खाता है?","Who eats ripe fruits on trees?","तोता","Parrot"]
+);
+</script>
+<script>
+SCQ.push(
+[1,"कौन सा जानवर सबसे बड़ा समुद्री जीव है?","Biggest sea animal?","व्हेल","Whale"],
+[1,"पेड़ की डाल पर क्या लगते हैं?","What grows on a branch?","पत्ते और फूल","Leaves and flowers"],
+[1,"कौन सी चीज़ बिजली से चलती है?","Which thing runs on electricity?","टीवी","TV"],
+[1,"बादलों में क्या भरा होता है?","What is in clouds?","पानी की बूँदें","Water droplets"],
+[1,"कौन सा जानवर घास खाता है?","Which animal eats grass?","हिरण","Deer"],
+[1,"बारिश के बाद मिट्टी की खुशबू कैसी होती है?","Smell of soil after rain?","सोंधी","Earthy"],
+[1,"मुर्गी के शरीर पर क्या होता है?","What covers a hen's body?","पंख","Feathers"],
+[1,"कौन सा जानवर दूध देता है और सींग वाला है?","Which horned animal gives milk?","भैंस","Buffalo"]
+);
+</script>
+<script>
+SCQ.push(
+[1,"कौन सी चीज़ चुंबक से चिपकती है?","Which thing sticks to a magnet?","लोहे की कील","Iron nail"],
+[1,"कौन सा पक्षी सबसे बड़ा है?","Which bird is the biggest?","शुतुरमुर्ग","Ostrich"],
+[1,"सुबह सूरज किस ओर से निकलता है?","From which side does the Sun rise?","पूरब","East"],
+[1,"कौन सा जानवर दिन में सोता है?","Which animal sleeps by day?","चमगादड़","Bat"],
+[1,"हम पानी कब ज़्यादा पीते हैं?","When do we drink more water?","गर्मी में","In summer"],
+[1,"कौन सा पौधा काँटों वाला है?","Which plant has thorns?","गुलाब","Rose"],
+[1,"हाथी की सूँड़ किसके काम आती है?","What is an elephant's trunk used for?","पानी पीने के लिए","Drinking water"],
+[1,"कौन सी चीज़ खाने में खट्टी है?","Which thing tastes sour?","इमली","Tamarind"]
+);
+</script>
+<script>
+SCQ.push(
+[1,"कौन सा जानवर अपनी पीठ पर कूबड़ रखता है?","Which animal has a hump on its back?","ऊँट","Camel"],
+[1,"सुबह कौन सा पक्षी बाँग देता है?","Which bird crows in the morning?","मुर्गा","Rooster"],
+[1,"कौन सी चीज़ आग से जलती है?","Which thing burns in fire?","लकड़ी","Wood"],
+[1,"नदी का पानी कैसा होता है?","How is river water?","बहता हुआ","Flowing"],
+[1,"कौन सी चीज़ हमें छाया देती है?","What gives us shade?","छतरी","Umbrella"],
+[1,"कौन सी चीज़ से हम बाल काटते हैं?","What do we cut hair with?","कैंची","Scissors"],
+[1,"रात में अँधेरा क्यों होता है?","Why is it dark at night?","सूरज नहीं होता","Sun is not there"],
+[1,"कौन सा जानवर पेड़ की पत्तियाँ खाता है?","Which animal eats tree leaves?","जिराफ़","Giraffe"]
+);
+</script>
 
