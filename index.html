@@ -2708,6 +2708,18 @@ SCQ.push(
 [10,"विद्युत फ्यूज़ किस पदार्थ का बना होता है?","A fuse wire is made of?","कम गलनांक वाली मिश्रधातु","Low melting alloy"]
 );
 </script>
-
+<script>
+const HM0=home;
+home=function(){HM0();
+btn('🔢 सवालों की गिनती',()=>{
+title('विज्ञान के सवाल');
+const d=document.createElement('div');d.className='big';
+let t='';
+for(let c=1;c<=10;c++){t+='कक्षा '+c+': '+SCQ.filter(r=>r[0]==c).length+'<br>'}
+d.innerHTML=t+'<br>कुल: '+SCQ.length;
+app.appendChild(d);
+btn('वापस',home,'back')},'c4')};
+home();
+</script>
 
 
