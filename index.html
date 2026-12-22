@@ -5133,4 +5133,121 @@ SSQ.push(
 [1,"महात्मा गांधी भारत के पहले प्रधानमंत्री थे। सही या ग़लत?","Gandhiji was India's first Prime Minister. True or false?","ग़लत","False","tf"]
 );
 </script>
-
+<script>
+var EQ=[];
+var EPREV=getQs;
+getQs=function(c,s,L){
+if(s!="English"||c=="भाषा")return EPREV(c,s,L);
+var sk=c+s;S.seen[sk]=S.seen[sk]||[];var seen=S.seen[sk];
+var all=EQ.filter(function(r){return r[0]<=c});
+var pool=all.filter(function(r){return r[0]>=c-1});
+if(pool.length<6)pool=all;
+var out=[],z=0;
+while(out.length<5&&z++<300&&pool.length){
+var r=pool[R(0,pool.length-1)];
+var q=r[1]+'<br><small style="font-size:15px;font-weight:400">'+r[2]+'</small>';
+if(seen.includes(q)||out.some(function(y){return y.q==q}))continue;
+out.push({q:q,o:[r[3],r[4],r[5],r[6]],a:r[3]})}
+return out.length?out:EPREV(c,s,L)};
+EQ.push(
+[1,"Which letter comes after A?","A के बाद कौन सा अक्षर?","B","C","D","Z"],
+[1,"Which letter comes after C?","C के बाद कौन सा अक्षर?","D","B","E","F"],
+[1,"Which letter comes after E?","E के बाद कौन सा अक्षर?","F","D","G","H"],
+[1,"Which letter comes after G?","G के बाद कौन सा अक्षर?","H","F","I","J"],
+[1,"Which letter comes after K?","K के बाद कौन सा अक्षर?","L","J","M","N"],
+[1,"Which letter comes after M?","M के बाद कौन सा अक्षर?","N","L","O","P"],
+[1,"Which letter comes after P?","P के बाद कौन सा अक्षर?","Q","O","R","S"],
+[1,"Which letter comes after S?","S के बाद कौन सा अक्षर?","T","R","U","V"],
+[1,"Which letter comes before C?","C से पहले कौन सा अक्षर?","B","D","A","E"],
+[1,"Which letter comes before F?","F से पहले कौन सा अक्षर?","E","G","D","H"],
+[1,"Which letter comes before J?","J से पहले कौन सा अक्षर?","I","K","H","L"],
+[1,"Which letter comes before R?","R से पहले कौन सा अक्षर?","Q","S","P","T"],
+[1,"Which is the first letter?","पहला अक्षर कौन सा है?","A","B","Z","M"],
+[1,"Which is the last letter?","आख़िरी अक्षर कौन सा है?","Z","Y","A","X"],
+[1,"Which is a vowel?","स्वर कौन सा है?","O","B","K","T"],
+[1,"How many vowels are there?","स्वर कितने होते हैं?","5","3","4","6"],
+[1,"How many letters in the alphabet?","वर्णमाला में कितने अक्षर?","26","20","24","25"],
+[1,"Small letter of A?","A का छोटा रूप?","a","b","d","e"],
+[1,"Capital letter of b?","b का बड़ा रूप?","B","D","P","R"],
+[1,"Apple starts with?","Apple किस अक्षर से शुरू?","A","B","C","D"],
+[1,"Ball starts with?","Ball किस अक्षर से शुरू?","B","D","P","R"],
+[1,"Cat starts with?","Cat किस अक्षर से शुरू?","C","K","S","G"],
+[1,"Dog starts with?","Dog किस अक्षर से शुरू?","D","B","G","T"],
+[1,"Egg starts with?","Egg किस अक्षर से शुरू?","E","A","I","O"],
+[1,"Fish starts with?","Fish किस अक्षर से शुरू?","F","P","S","H"],
+[1,"Goat starts with?","Goat किस अक्षर से शुरू?","G","J","C","K"],
+[1,"Hen starts with?","Hen किस अक्षर से शुरू?","H","N","M","A"],
+[1,"Ice starts with?","Ice किस अक्षर से शुरू?","I","E","A","L"],
+[1,"Jug starts with?","Jug किस अक्षर से शुरू?","J","G","Z","Y"],
+[1,"Kite starts with?","Kite किस अक्षर से शुरू?","K","C","T","Q"],
+[1,"Lion starts with?","Lion किस अक्षर से शुरू?","L","R","N","M"],
+[1,"Monkey starts with?","Monkey किस अक्षर से शुरू?","M","N","W","B"],
+[1,"Nest starts with?","Nest किस अक्षर से शुरू?","N","M","L","R"],
+[1,"Orange starts with?","Orange किस अक्षर से शुरू?","O","A","U","E"],
+[1,"Pen starts with?","Pen किस अक्षर से शुरू?","P","B","D","Q"],
+[1,"Queen starts with?","Queen किस अक्षर से शुरू?","Q","K","G","P"],
+[1,"Rabbit starts with?","Rabbit किस अक्षर से शुरू?","R","P","B","L"],
+[1,"Sun starts with?","Sun किस अक्षर से शुरू?","S","C","Z","T"],
+[1,"Tiger starts with?","Tiger किस अक्षर से शुरू?","T","D","P","L"],
+[1,"Umbrella starts with?","Umbrella किस अक्षर से शुरू?","U","O","A","N"],
+[1,"Van starts with?","Van किस अक्षर से शुरू?","V","W","B","N"],
+[1,"Watch starts with?","Watch किस अक्षर से शुरू?","W","V","M","N"],
+[1,"X-ray starts with?","X-ray किस अक्षर से शुरू?","X","Z","S","Y"],
+[1,"Yak starts with?","Yak किस अक्षर से शुरू?","Y","J","T","V"],
+[1,"Zebra starts with?","Zebra किस अक्षर से शुरू?","Z","S","X","Y"],
+[1,"Opposite of hot?","hot का उल्टा?","cold","warm","big","wet"],
+[1,"Opposite of big?","big का उल्टा?","small","tall","long","fat"],
+[1,"Opposite of up?","up का उल्टा?","down","top","left","over"],
+[1,"Opposite of day?","day का उल्टा?","night","noon","sun","light"],
+[1,"Opposite of fast?","fast का उल्टा?","slow","quick","run","late"],
+[1,"Opposite of happy?","happy का उल्टा?","sad","glad","good","kind"],
+[1,"Opposite of open?","open का उल्टा?","close","door","wide","push"],
+[1,"Opposite of in?","in का उल्टा?","out","on","at","up"],
+[1,"Opposite of old?","old का उल्टा?","new","aged","big","dirty"],
+[1,"Opposite of long?","long का उल्टा?","short","tall","wide","thin"],
+[1,"Plural of cat?","cat का बहुवचन?","cats","cates","cat's","caties"],
+[1,"Plural of dog?","dog का बहुवचन?","dogs","doges","dog's","dogies"],
+[1,"Plural of box?","box का बहुवचन?","boxes","boxs","boxies","boxen"],
+[1,"Plural of bus?","bus का बहुवचन?","buses","buss","busies","bus's"],
+[1,"Plural of book?","book का बहुवचन?","books","bookes","bookies","book's"],
+[1,"Plural of baby?","baby का बहुवचन?","babies","babys","babyes","baby's"],
+[1,"Plural of man?","man का बहुवचन?","men","mans","manes","mens"],
+[1,"Plural of child?","child का बहुवचन?","children","childs","childes","childrens"],
+[1,"___ apple","खाली जगह भरो","an","a","the","two"],
+[1,"___ ball","खाली जगह भरो","a","an","two","some"],
+[1,"___ egg","खाली जगह भरो","an","a","the","two"],
+[1,"___ umbrella","खाली जगह भरो","an","a","the","two"],
+[1,"___ cat","खाली जगह भरो","a","an","two","some"],
+[1,"___ orange","खाली जगह भरो","an","a","the","two"],
+[1,"I ___ a boy.","खाली जगह भरो","am","is","are","be"],
+[1,"She ___ happy.","खाली जगह भरो","is","am","are","be"],
+[1,"They ___ friends.","खाली जगह भरो","are","is","am","be"],
+[1,"He ___ tall.","खाली जगह भरो","is","am","are","be"],
+[1,"We ___ students.","खाली जगह भरो","are","is","am","be"],
+[1,"It ___ a dog.","खाली जगह भरो","is","am","are","be"],
+[1,"What colour is the sky?","आसमान का रंग?","blue","red","green","black"],
+[1,"What colour is grass?","घास का रंग?","green","red","blue","pink"],
+[1,"What colour is a banana?","केले का रंग?","yellow","blue","black","green"],
+[1,"What colour is milk?","दूध का रंग?","white","black","red","blue"],
+[1,"What colour is a ripe tomato?","पके टमाटर का रंग?","red","blue","white","black"],
+[1,"What number is 1?","1 को अंग्रेज़ी में?","one","two","three","ten"],
+[1,"What number is 2?","2 को अंग्रेज़ी में?","two","one","three","four"],
+[1,"What number is 3?","3 को अंग्रेज़ी में?","three","two","five","six"],
+[1,"What number is 5?","5 को अंग्रेज़ी में?","five","four","six","nine"],
+[1,"What number is 10?","10 को अंग्रेज़ी में?","ten","nine","eleven","two"],
+[1,"Which animal says meow?","कौन सा जानवर म्याऊँ करता है?","cat","dog","cow","hen"],
+[1,"Which animal says moo?","कौन सा जानवर मू करता है?","cow","cat","dog","duck"],
+[1,"Which animal says quack?","कौन सा जानवर क्वैक करता है?","duck","cow","cat","lion"],
+[1,"We see with our ___.","हम किससे देखते हैं?","eyes","ears","nose","hands"],
+[1,"We hear with our ___.","हम किससे सुनते हैं?","ears","eyes","nose","legs"],
+[1,"We smell with our ___.","हम किससे सूँघते हैं?","nose","ears","eyes","hands"],
+[1,"We walk with our ___.","हम किससे चलते हैं?","legs","eyes","ears","nose"],
+[1,"Which is a fruit?","फल कौन सा है?","mango","potato","chair","pen"],
+[1,"Which is an animal?","जानवर कौन सा है?","lion","table","apple","book"],
+[1,"Which is a bird?","पक्षी कौन सा है?","parrot","cat","fish","goat"],
+[1,"Which is a vegetable?","सब्ज़ी कौन सी है?","potato","mango","chair","pen"],
+[1,"Which is a day?","दिन कौन सा है?","Sunday","January","blue","apple"],
+[1,"Which is a month?","महीना कौन सा है?","January","Monday","green","dog"],
+[1,"Which shape is a ball?","गेंद का आकार?","round","square","long","flat"]
+);
+</script>
