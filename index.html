@@ -4439,4 +4439,30 @@ while(cnt>0&&z++<100){var r=X[R(0,X.length-1)](),i=R(0,base.length-1);
 if(seen.includes(r.q)||base.some(function(y){return y.q==r.q}))continue;base[i]=r;cnt--}
 return base};
           </script>
+<script>
+var CK=function(f){try{return f()}catch(e){return 0}};
+const HM3=home;
+home=function(){HM3();
+Array.from(app.children).forEach(function(e){
+var t=e.textContent||'';
+if(t.indexOf('पूरी गिनती')>-1||t.indexOf('अंग्रेज़ी और हिंदी गिनती')>-1||t.indexOf('सवालों की गिनती')>-1)e.remove()});
+btn('📊 सभी विषयों की गिनती',function(){
+title('सभी विषयों की गिनती');
+var d=document.createElement('div');d.className='big';
+var t='',ts=0,tss=0,th=0;
+for(var c=1;c<=10;c++){
+var a=CK(function(){return SCQ.filter(function(r){return r[0]==c}).length});
+var b=CK(function(){return SSQ.filter(function(r){return r[0]==c}).length});
+var h=CK(function(){return HQ.filter(function(r){return r[0]==c}).length});
+ts+=a;tss+=b;th+=h;
+t+='<b>कक्षा '+c+'</b><br>विज्ञान: '+a+'<br>सामाजिक विज्ञान: '+b+'<br>हिंदी: '+h+'<br>गणित: अनगिनत<br><br>'}
+t+='<b>भाषा सीखो</b><br>अंग्रेज़ी कोर्स: '+(CK(function(){return EN.length})+CK(function(){return ENH.length}));
+t+='<br>तमिल: '+CK(function(){return LNG["तमिल"].length});
+t+='<br>उर्दू: '+CK(function(){return LNG["उर्दू"].length});
+t+='<br>संस्कृत: '+CK(function(){return LNG["संस्कृत"].length});
+t+='<br><br><b>कुल विज्ञान: '+ts+'</b><br><b>कुल सामाजिक विज्ञान: '+tss+'</b><br><b>कुल हिंदी: '+th+'</b>';
+d.innerHTML=t;app.appendChild(d);
+btn('वापस',home,'back')},'c4')};
+home();
+</script>
 
