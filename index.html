@@ -4465,4 +4465,32 @@ d.innerHTML=t;app.appendChild(d);
 btn('वापस',home,'back')},'c4')};
 home();
 </script>
+<script>
+var CK2=function(f){try{return f()}catch(e){return 0}};
+const HM4=home;
+home=function(){HM4();
+Array.from(app.children).forEach(function(e){
+if((e.textContent||'').indexOf('सभी विषयों की गिनती')>-1)e.remove()});
+btn('📊 सभी विषयों की गिनती',function(){
+title('सभी विषयों की गिनती');
+var d=document.createElement('div');d.className='big';
+var t='',ts=0,tss=0,th=0,te=0;
+for(var c=1;c<=10;c++){
+var a=CK2(function(){return SCQ.filter(function(r){return r[0]==c}).length});
+var b=CK2(function(){return SSQ.filter(function(r){return r[0]==c}).length});
+var h=CK2(function(){return HQ.filter(function(r){return r[0]==c}).length});
+var e=CK2(function(){return BANK[String(c)]["English"].length});
+var sk=CK2(function(){return SK.filter(function(w){return w[0]<=c+2}).length});
+var ur=CK2(function(){return UR.filter(function(w){return w[0]<=c+2}).length});
+ts+=a;tss+=b;th+=h;te+=e;
+t+='<b>कक्षा '+c+'</b><br>विज्ञान: '+a+'<br>सामाजिक विज्ञान: '+b+'<br>हिंदी: '+h+'<br>अंग्रेज़ी: '+e+'<br>संस्कृत: '+sk+'<br>उर्दू: '+ur+'<br>गणित: अनगिनत<br><br>'}
+t+='<b>भाषा सीखो</b><br>अंग्रेज़ी कोर्स: '+(CK2(function(){return EN.length})+CK2(function(){return ENH.length}));
+t+='<br>तमिल: '+CK2(function(){return LNG["तमिल"].length});
+t+='<br>उर्दू: '+CK2(function(){return LNG["उर्दू"].length});
+t+='<br>संस्कृत: '+CK2(function(){return LNG["संस्कृत"].length});
+t+='<br><br><b>कुल विज्ञान: '+ts+'</b><br><b>कुल सामाजिक विज्ञान: '+tss+'</b><br><b>कुल हिंदी: '+th+'</b><br><b>कुल अंग्रेज़ी: '+te+'</b>';
+d.innerHTML=t;app.appendChild(d);
+btn('वापस',home,'back')},'c4')};
+home();
+</script>
 
