@@ -5251,3 +5251,27 @@ EQ.push(
 [1,"Which shape is a ball?","गेंद का आकार?","round","square","long","flat"]
 );
 </script>
+<script>
+var CK3=function(f){try{return f()}catch(e){return 0}};
+const HM5=home;
+home=function(){HM5();
+Array.from(app.children).forEach(function(e){
+if((e.textContent||'').indexOf('सभी विषयों की गिनती')>-1)e.remove()});
+btn('📊 सभी विषयों की गिनती',function(){
+title('सभी विषयों की गिनती');
+var d=document.createElement('div');d.className='big';
+var t='',ts=0,tss=0,th=0,te=0;
+for(var c=1;c<=10;c++){
+var a=CK3(function(){return SCQ.filter(function(r){return r[0]==c}).length});
+var b=CK3(function(){return SSQ.filter(function(r){return r[0]==c}).length});
+var h=CK3(function(){return HQ.filter(function(r){return r[0]==c}).length});
+var e=CK3(function(){return EQ.filter(function(r){return r[0]==c}).length});
+var sk=CK3(function(){return SK.filter(function(w){return w[0]<=c+2}).length});
+var ur=CK3(function(){return UR.filter(function(w){return w[0]<=c+2}).length});
+ts+=a;tss+=b;th+=h;te+=e;
+t+='<b>कक्षा '+c+'</b><br>विज्ञान: '+a+'<br>सामाजिक विज्ञान: '+b+'<br>हिंदी: '+h+'<br>अंग्रेज़ी: '+e+'<br>संस्कृत: '+sk+'<br>उर्दू: '+ur+'<br>गणित: अनगिनत<br><br>'}
+t+='<b>कुल विज्ञान: '+ts+'</b><br><b>कुल सामाजिक विज्ञान: '+tss+'</b><br><b>कुल हिंदी: '+th+'</b><br><b>कुल अंग्रेज़ी: '+te+'</b>';
+d.innerHTML=t;app.appendChild(d);
+btn('वापस',home,'back')},'c4')};
+home();
+</script>
