@@ -5582,3 +5582,33 @@ EQ.push(
 [1,"Make a word: L L A B","सही शब्द बनाओ","BALL","LLAB","ALBL","LBLA"]
 );
 </script>
+<script>
+play=function(c,s,L){
+var qs=getQs(c,s,L);
+if(!qs||!qs.length){title('इस विषय के नए सवाल अभी खत्म हो गए।');btn('वापस',function(){lvl(c,s)},'back');return}
+var i=0,sc=0,lock=false;
+function show(){
+lock=false;
+if(i>=qs.length){
+var ok=sc>=Math.ceil(qs.length*0.6);
+if(ok){S.seen[c+s]=S.seen[c+s]||[];qs.forEach(function(x){S.seen[c+s].push(x.q)});S.lv[c+s]=L+1;save()}
+title((ok?'🎉 शाबाश! ':'😅 फिर कोशिश करो! ')+sc+'/'+qs.length,100);
+btn(ok?'अगला लेवल ➜':'दोबारा',function(){lvl(c,s)},ok?'c2':'c1');
+btn('वापस',function(){lvl(c,s)},'back');
+return}
+var x=qs[i];
+title(x.q,i/qs.length*100);
+var bs=[],m=document.createElement('div');m.className='big';
+sh(x.o).forEach(function(t){
+var b=btn(t,function(){
+if(lock)return;lock=true;
+if(t===x.a){sc++;b.classList.add('ok');setTimeout(function(){i++;show()},700)}
+else{b.classList.add('bad');
+bs.forEach(function(z){if(z.textContent===x.a)z.classList.add('ok')});
+m.textContent='❌ आपने गलत जवाब दिया। सही उत्तर: '+x.a;
+setTimeout(function(){i++;show()},2500)}
+},'opt');bs.push(b)});
+app.appendChild(m);
+btn('वापस',function(){lvl(c,s)},'back')}
+show()};
+</script>
