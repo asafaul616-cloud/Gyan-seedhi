@@ -5612,3 +5612,10 @@ app.appendChild(m);
 btn('वापस',function(){lvl(c,s)},'back')}
 show()};
 </script>
+<script>
+(function(){
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),a=[];
+while(w.nextNode()){if(w.currentNode.textContent.indexOf('var e=CK2')>-1)a.push(w.currentNode)}
+a.forEach(function(n){n.remove()})
+})();
+</script>
