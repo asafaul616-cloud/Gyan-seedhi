@@ -5619,3 +5619,12 @@ while(w.nextNode()){if(w.currentNode.textContent.indexOf('var e=CK2')>-1)a.push(
 a.forEach(function(n){n.remove()})
 })();
 </script>
+<script>
+(function(){
+function fix(){
+document.querySelectorAll('button,div,span').forEach(function(e){
+if(e.children.length===0&&e.textContent.trim()==='वापस')e.textContent='Back'})}
+new MutationObserver(fix).observe(document.body,{childList:true,subtree:true});
+fix();
+})();
+</script>
