@@ -6278,3 +6278,25 @@ SKQ.push(
 [1,"'विद्यार्थी' को संस्कृत में क्या कहते हैं?","छात्रः","शिक्षकः","पुत्रः","भ्राता"]
 );
  </script>
+<script>
+var CK4=function(f){try{return f()}catch(e){return 0}};
+const HM6=home;
+home=function(){HM6();
+Array.from(app.children).forEach(function(e){
+if((e.textContent||'').indexOf('सभी विषयों की गिनती')>-1)e.remove()});
+btn('📊 सभी विषयों की गिनती',function(){
+title('सभी विषयों की गिनती');
+var d=document.createElement('div');d.className='big';
+var t='';
+for(var c=1;c<=10;c++){
+var a=CK4(function(){return SCQ.filter(function(r){return r[0]==c}).length});
+var b=CK4(function(){return SSQ.filter(function(r){return r[0]==c}).length});
+var h=CK4(function(){return HQ.filter(function(r){return r[0]==c}).length});
+var e=CK4(function(){return EQ.filter(function(r){return r[0]==c}).length});
+var sk=CK4(function(){return SKQ.filter(function(r){return r[0]==c}).length});
+var ur=CK4(function(){return UR.filter(function(w){return w[0]<=c+2}).length});
+t+='<b>कक्षा '+c+'</b><br>विज्ञान: '+a+'<br>सामाजिक विज्ञान: '+b+'<br>हिंदी: '+h+'<br>अंग्रेज़ी: '+e+'<br>संस्कृत: '+sk+'<br>उर्दू: '+ur+'<br>गणित: अनगिनत<br><br>'}
+d.innerHTML=t;app.appendChild(d);
+btn('वापस',home,'back')},'c4')};
+home();
+</script>
