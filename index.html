@@ -6604,3 +6604,28 @@ UQ.push(
 [1,"'مہربانی' का हिंदी अर्थ क्या है?","मेहरबानी","धन्यवाद","अलविदा","स्वागत"]
 );
 </script>
+<script>
+setInterval(function(){
+var t=document.body.innerText;
+if(t.indexOf("उर्दू:")<0)return;
+var n={};
+UQ.forEach(function(r){n[r[0]]=(n[r[0]]||0)+1});
+var els=document.querySelectorAll("div,p,span,li");
+var cls=0;
+els.forEach(function(e){
+if(e.children.length>0)return;
+var x=e.innerText||"";
+var m=x.match(/कक्षा\s*(\d+)/);
+if(m)cls=+m[1];
+});
+var all=document.body.innerHTML;
+var parts=all.split(/(कक्षा\s*\d+)/);
+var out="",c=0;
+for(var i=0;i<parts.length;i++){
+var p=parts[i],mm=p.match(/^कक्षा\s*(\d+)$/);
+if(mm){c=+mm[1];out+=p;continue}
+if(c){p=p.replace(/उर्दू:\s*\d+/,"उर्दू: "+(n[c]||0))}
+out+=p}
+if(out!==all)document.body.innerHTML=out;
+},1500);
+</script>
