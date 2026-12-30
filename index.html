@@ -11537,3 +11537,197 @@ UQ.push(
 [2,"'ی' को क्या कहते हैं?","ये","नून","वाव","बे"]
 );
 </script>
+<script>
+(function(){
+var PREV2=getQs;
+function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a}
+function pick(a){return a[rnd(0,a.length-1)]}
+function opts(ans,lo,hi){
+var s=[ans],t=0;
+while(s.length<4&&t++<200){
+var d=ans+rnd(-6,6);
+if(d>=lo&&d<=hi&&!s.includes(d))s.push(d)}
+while(s.length<4){var d=ans+s.length+rnd(1,4);if(!s.includes(d))s.push(d)}
+return s}
+function mk(hi,en,ans,lo,hiN){
+var o=opts(ans,lo==null?0:lo,hiN==null?999:hiN);
+return {h:hi,e:en,a:ans,o:o}}
+var G=[
+function(){var a=rnd(10,60),b=rnd(10,39);return mk(a+" + "+b+" = ?",a+" + "+b+" = ?",a+b)},
+function(){var a=rnd(21,99),b=rnd(10,a-1);return mk(a+" − "+b+" = ?",a+" − "+b+" = ?",a-b)},
+function(){var a=rnd(100,500),b=rnd(10,200);return mk(a+" + "+b+" = ?",a+" + "+b+" = ?",a+b)},
+function(){var a=rnd(100,900),b=rnd(10,a-1);return mk(a+" − "+b+" = ?",a+" − "+b+" = ?",a-b)},
+function(){var t=pick([2,3,4,5,10]),n=rnd(1,10);return mk(t+" × "+n+" = ?",t+" × "+n+" = ?",t*n)},
+function(){var t=pick([2,3,4,5,10]),n=rnd(1,10);return mk(t*n+" ÷ "+t+" = ?",t*n+" ÷ "+t+" = ?",n)},
+function(){var n=rnd(10,98);return mk(n+" के बाद की संख्या?","Number after "+n+"?",n+1)},
+function(){var n=rnd(11,99);return mk(n+" से पहले की संख्या?","Number before "+n+"?",n-1)},
+function(){var n=rnd(101,998);return mk(n+" के बाद की संख्या?","Number after "+n+"?",n+1)},
+function(){var n=rnd(102,999);return mk(n+" से पहले की संख्या?","Number before "+n+"?",n-1)},
+function(){var n=rnd(11,99);return mk(n+" में दहाई का अंक?","Tens digit of "+n+"?",Math.floor(n/10),0,9)},
+function(){var n=rnd(11,99);return mk(n+" में इकाई का अंक?","Ones digit of "+n+"?",n%10,0,9)},
+function(){var n=rnd(101,999);return mk(n+" में सैकड़े का अंक?","Hundreds digit of "+n+"?",Math.floor(n/100),0,9)},
+function(){var a=rnd(1,9),b=rnd(0,9);return mk(a+" दहाई और "+b+" इकाई = ?",a+" tens and "+b+" ones = ?",a*10+b)},
+function(){var a=rnd(1,9),b=rnd(0,9),c=rnd(0,9);return mk(a+" सैकड़ा, "+b+" दहाई, "+c+" इकाई = ?",a+" hundreds, "+b+" tens, "+c+" ones = ?",a*100+b*10+c)},
+function(){var a=rnd(10,99),b=rnd(10,99);while(a==b)b=rnd(10,99);return mk(a+" और "+b+" में बड़ी संख्या?",
+"Bigger number: "+a+" or "+b+"?",Math.max(a,b),10,99)},
+function(){var a=rnd(10,99),b=rnd(10,99);while(a==b)b=rnd(10,99);return mk(a+" और "+b+" में छोटी संख्या?",
+"Smaller number: "+a+" or "+b+"?",Math.min(a,b),10,99)},
+function(){var a=rnd(100,500);return mk(a+" में 10 जोड़ो।","Add 10 to "+a+".",a+10)},
+function(){var a=rnd(110,900);return mk(a+" में से 10 घटाओ।","Subtract 10 from "+a+".",a-10)},
+function(){var a=rnd(100,800);return mk(a+" में 100 जोड़ो।","Add 100 to "+a+".",a+100)},
+function(){var n=rnd(1,20);return mk(n+" का दुगुना?","Double of "+n+"?",n*2)},
+function(){var n=rnd(1,25);return mk(n*2+" का आधा?","Half of "+(n*2)+"?",n)},
+function(){var n=rnd(1,20);return mk(n+" का तिगुना?","Triple of "+n+"?",n*3)},
+function(){var n=rnd(1,10)*4;return mk(n+" का चौथाई?","One-fourth of "+n+"?",n/4)},
+function(){var a=rnd(1,9)*2,b=rnd(1,9)*2;return mk(a+" + "+b+" में कितने जोड़े हैं? ("+a+"+"+b+")",a+" + "+b+" = ?",a+b)},
+function(){var a=rnd(2,9),b=rnd(2,9);return mk("एक डिब्बे में "+a+" पेन हैं। "+b+" डिब्बों में कुल कितने?","A box has "+a+" pens. How many in "+b+" boxes?",a*b)},
+function(){var a=rnd(20,80),b=rnd(5,19);return mk("राम के पास "+a+" कंचे थे। उसने "+b+" और जीते। अब कितने?","Ram had "+a+" marbles. He won "+b+" more. How many now?",a+b)},
+function(){var a=rnd(30,90),b=rnd(5,29);return mk("सीता के पास "+a+" टॉफ़ी थीं। उसने "+b+" बाँट दीं। कितनी बचीं?","Sita had "+a+" toffees. She gave away "+b+". How many left?",a-b)},
+function(){var a=rnd(2,5),b=rnd(2,6);return mk(a+" बच्चों में "+(a*b)+" आम बराबर बाँटे। हर एक को कितने?",(a*b)+" mangoes shared equally among "+a+" children. Each gets?",b)},
+function(){var a=rnd(5,40),b=rnd(5,40);return mk("पिंकी के पास "+a+" रुपये और रिंकी के पास "+b+" रुपये हैं। कुल कितने?","Pinky has Rs "+a+" and Rinki has Rs "+b+". Total?",a+b)},
+function(){var a=rnd(20,90),b=rnd(5,19);return mk("दुकान में "+a+" किताबें थीं। "+b+" बिक गईं। कितनी बचीं?","A shop had "+a+" books. "+b+" were sold. How many left?",a-b)},
+function(){var a=rnd(1,10);return mk("₹"+a+" में कितने पैसे होते हैं?","How many paise in Rs "+a+"?",a*100,100,1000)},
+function(){var a=rnd(1,5);return mk("₹"+(a*10)+" में ₹10 के कितने नोट होते हैं?","How many Rs 10 notes make Rs "+(a*10)+"?",a)},
+function(){var a=rnd(1,5),b=rnd(1,5);return mk("₹"+(a*5)+" और ₹"+(b*5)+" का कुल योग?","Total of Rs "+(a*5)+" and Rs "+(b*5)+"?",a*5+b*5)},
+function(){var h=rnd(1,12);return mk("घड़ी में छोटी सुई "+h+" पर और बड़ी सुई 12 पर है। समय क्या है?","Short hand at "+h+", long hand at 12. What time?",h,1,12)},
+function(){var d=pick([["सोमवार","मंगलवार"],["मंगलवार","बुधवार"],["बुधवार","गुरुवार"],["गुरुवार","शुक्रवार"],["शुक्रवार","शनिवार"],["शनिवार","रविवार"]]);return {h:d[0]+" के बाद कौन सा दिन?",e:"Which day comes after "+({"सोमवार":"Monday","मंगलवार":"Tuesday","बुधवार":"Wednesday","गुरुवार":"Thursday","शुक्रवार":"Friday","शनिवार":"Saturday"}[d[0]])+"?",a:d[1],o:["सोमवार","मंगलवार","बुधवार","गुरुवार","शुक्रवार","शनिवार","रविवार"].filter(function(x){return x!=d[1]}).sort(function(){return Math.random()-.5}).slice(0,3).concat([d[1]])}},
+function(){return {h:"एक सप्ताह में कितने दिन होते हैं?",e:"How many days in a week?",a:7,o:[7,5,6,10]}},
+function(){return {h:"एक साल में कितने महीने होते हैं?",e:"How many months in a year?",a:12,o:[12,10,11,9]}},
+function(){return {h:"एक घंटे में कितने मिनट होते हैं?",e:"How many minutes in an hour?",a:60,o:[60,30,100,24]}},
+function(){return {h:"एक दिन में कितने घंटे होते हैं?",e:"How many hours in a day?",a:24,o:[24,12,60,7]}},
+function(){var s=rnd(1,15)*2;var a=[s,s+2,s+4];return {h:"क्रम पूरा करो: "+a[0]+", "+a[1]+", "+a[2]+", __",e:"Complete: "+a[0]+", "+a[1]+", "+a[2]+", __",a:s+6,o:opts(s+6,0,200)}},
+function(){var s=rnd(1,10)*5;var a=[s,s+5,s+10];return {h:"क्रम पूरा करो: "+a[0]+", "+a[1]+", "+a[2]+", __",e:"Complete: "+a[0]+", "+a[1]+", "+a[2]+", __",a:s+15,o:opts(s+15,0,200)}},
+function(){var s=rnd(5,10)*10;var a=[s,s-10,s-20];return {h:"क्रम पूरा करो: "+a[0]+", "+a[1]+", "+a[2]+", __",e:"Complete: "+a[0]+", "+a[1]+", "+a[2]+", __",a:s-30,o:opts(s-30,0,200)}},
+function(){var s=rnd(1,5)*10;return {h:"क्रम पूरा करो: "+s+", "+(s+10)+", "+(s+20)+", __",e:"Complete: "+s+", "+(s+10)+", "+(s+20)+", __",a:s+30,o:opts(s+30,0,200)}},
+function(){var n=rnd(1,99);return {h:n+" सम है या विषम?",e:"Is "+n+" even or odd?",a:(n%2==0?"सम":"विषम"),o:["सम","विषम","दोनों","कोई नहीं"]}},
+function(){var p=pick([["त्रिभुज",3],["वर्ग",4],["आयत",4],["पंचभुज",5],["षट्भुज",6]]);return {h:p[0]+" की कितनी भुजाएँ होती हैं?",e:"How many sides does a "+({"त्रिभुज":"triangle","वर्ग":"square","आयत":"rectangle","पंचभुज":"pentagon","षट्भुज":"hexagon"}[p[0]])+" have?",a:p[1],o:opts(p[1],2,8)}},
+function(){var n=rnd(2,5)*100+rnd(1,9)*10;return {h:n+" को शब्दों में पढ़ें तो सैकड़े का अंक कौन सा है?",e:"What is the hundreds digit of "+n+"?",a:Math.floor(n/100),o:opts(Math.floor(n/100),0,9)}},
+function(){var a=rnd(1,9),b=rnd(1,9);return mk(a+" × "+b+" = ?",a+" × "+b+" = ?",a*b)},
+function(){var a=rnd(2,5);var n=rnd(1,6);return mk(a+" का पहाड़ा: "+a+" × "+n+" = ?","Table of "+a+": "+a+" × "+n+" = ?",a*n)},
+function(){var a=rnd(1,9)*2,b=rnd(1,5);return mk(a+" में "+b+" जोड़ो, फिर "+b+" घटाओ। उत्तर?","Add "+b+" to "+a+" then subtract "+b+". Answer?",a)},
+function(){var h=rnd(30,120);return mk("एक रस्सी "+h+" सेमी लंबी है। 10 सेमी काटी। बची हुई लंबाई?","A rope is "+h+" cm long. 10 cm was cut. Length left?",h-10)},
+function(){return {h:"1 मीटर में कितने सेंटीमीटर होते हैं?",e:"How many centimetres in 1 metre?",a:100,o:[100,10,1000,50]}},
+function(){return {h:"1 किलोग्राम में कितने ग्राम होते हैं?",e:"How many grams in 1 kilogram?",a:1000,o:[1000,100,10,500]}},
+function(){return {h:"1 लीटर में कितने मिलीलीटर होते हैं?",e:"How many millilitres in 1 litre?",a:1000,o:[1000,100,10,500]}},
+function(){var n=rnd(1,10);return mk(n+" दहाई में कितनी इकाइयाँ?",n+" tens = how many ones?",n*10,10,100)},
+function(){var n=rnd(1,9);return mk(n+" सैकड़े में कितनी दहाइयाँ?",n+" hundreds = how many tens?",n*10,10,100)},
+function(){var a=rnd(20,99),b=rnd(20,99);return mk(a+" + "+b+" = ?",a+" + "+b+" = ?",a+b)},
+function(){var a=rnd(51,99),b=rnd(11,50);return mk(a+" − "+b+" = ?",a+" − "+b+" = ?",a-b)}
+];
+getQs=function(c,s,L){
+var isMath=(s=="गणित"||s=="Maths"||s=="Math"||s=="maths");
+if(!isMath||c!=2)return PREV2(c,s,L);
+var out=[],seen={},z=0;
+while(out.length<5&&z++<80){
+var g=pick(G)(),key=g.h;
+if(seen[key])continue;seen[key]=1;
+var shuffled=g.o.slice().sort(function(){return Math.random()-.5});
+var isEn=(L==="en"||s==="Maths");
+out.push({q:isEn?g.e:g.h,o:shuffled.map(String),a:String(g.a)})}
+return out.length?out:PREV2(c,s,L)};
+})();
+</script>
+<script>
+(function(){
+var PREV3=getQs;
+function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a}
+function pick(a){return a[rnd(0,a.length-1)]}
+function opts(ans,lo,hi){
+var s=[ans],t=0;
+while(s.length<4&&t++<200){
+var d=ans+rnd(-6,6);
+if(d>=lo&&d<=hi&&!s.includes(d))s.push(d)}
+while(s.length<4){var d=ans+s.length+rnd(1,4);if(!s.includes(d))s.push(d)}
+return s}
+function mk(h,e,ans,lo,hi){return {h:h,e:e,a:ans,o:opts(ans,lo==null?0:lo,hi==null?999:hi)}}
+var H=[
+function(){var a=rnd(10,90),b=rnd(10,90),c=rnd(10,90);var m=Math.max(a,b,c);return mk("इनमें सबसे बड़ी संख्या कौन सी है? "+a+", "+b+", "+c,"Which is the biggest? "+a+", "+b+", "+c,m,0,100)},
+function(){var a=rnd(10,90),b=rnd(10,90),c=rnd(10,90);var m=Math.min(a,b,c);return mk("इनमें सबसे छोटी संख्या कौन सी है? "+a+", "+b+", "+c,"Which is the smallest? "+a+", "+b+", "+c,m,0,100)},
+function(){var a=rnd(100,900),b=rnd(100,900),c=rnd(100,900);var m=Math.max(a,b,c);return mk("इनमें सबसे बड़ी संख्या कौन सी है? "+a+", "+b+", "+c,"Which is the biggest? "+a+", "+b+", "+c,m,100,999)},
+function(){var a=rnd(100,900),b=rnd(100,900),c=rnd(100,900);var m=Math.min(a,b,c);return mk("इनमें सबसे छोटी संख्या कौन सी है? "+a+", "+b+", "+c,"Which is the smallest? "+a+", "+b+", "+c,m,100,999)},
+function(){var d=[rnd(1,9),rnd(1,9)];return mk(d[0]+" और "+d[1]+" अंकों से बनी सबसे बड़ी दो अंकों की संख्या?","Biggest 2-digit number from digits "+d[0]+" and "+d[1]+"?",Math.max(d[0]*10+d[1],d[1]*10+d[0]),10,99)},
+function(){var d=[rnd(1,9),rnd(1,9)];return mk(d[0]+" और "+d[1]+" अंकों से बनी सबसे छोटी दो अंकों की संख्या?","Smallest 2-digit number from digits "+d[0]+" and "+d[1]+"?",Math.min(d[0]*10+d[1],d[1]*10+d[0]),10,99)},
+function(){var a=rnd(3,6),b=rnd(2,5);return mk("एक थैले में "+a+" सेब हैं। "+b+" थैलों में कितने सेब होंगे?","A bag has "+a+" apples. How many apples in "+b+" bags?",a*b)},
+function(){var a=rnd(2,5),b=rnd(2,5);return mk("एक हफ़्ते में "+a+" बार स्कूल में खेल होता है। "+b+" हफ़्तों में कितनी बार?","Games are played "+a+" times a week. How many times in "+b+" weeks?",a*b)},
+function(){var a=rnd(2,5),b=rnd(2,6);return mk("एक मेज़ पर "+a+" बच्चे बैठते हैं। "+b+" मेज़ों पर कितने बच्चे?","Each table seats "+a+" children. How many on "+b+" tables?",a*b)},
+function(){var a=rnd(2,5),b=rnd(3,9);return mk("एक साइकिल में 2 पहिए होते हैं। "+b+" साइकिलों में कितने पहिए?","A cycle has 2 wheels. How many wheels in "+b+" cycles?",2*b)},
+function(){var b=rnd(2,9);return mk("एक तिपहिया में 3 पहिए होते हैं। "+b+" तिपहियों में कितने पहिए?","A rickshaw has 3 wheels. Wheels in "+b+" rickshaws?",3*b)},
+function(){var b=rnd(2,9);return mk("एक कुत्ते के 4 पैर होते हैं। "+b+" कुत्तों के कितने पैर?","A dog has 4 legs. Legs of "+b+" dogs?",4*b)},
+function(){var b=rnd(2,9);return mk("एक हाथ में 5 उँगलियाँ होती हैं। "+b+" हाथों में कितनी उँगलियाँ?","One hand has 5 fingers. Fingers on "+b+" hands?",5*b)},
+function(){var b=rnd(2,9);return mk("एक पक्षी के 2 पैर होते हैं। "+b+" पक्षियों के कितने पैर?","A bird has 2 legs. Legs of "+b+" birds?",2*b)},
+function(){var a=rnd(2,5),b=rnd(2,5);return mk(a*b+" टॉफ़ी "+a+" बच्चों में बराबर बाँटी गईं। हर बच्चे को कितनी मिलीं?",a*b+" toffees shared equally among "+a+" children. How many each?",b)},
+function(){var a=rnd(2,5),b=rnd(2,5);return mk(a*b+" किताबें "+a+" अलमारियों में बराबर रखीं। हर अलमारी में कितनी?",a*b+" books put equally in "+a+" shelves. How many in each?",b)},
+function(){var a=rnd(2,5),b=rnd(2,6);return mk(a*b+" को "+a+" से भाग दो।","Divide "+a*b+" by "+a+".",b)},
+function(){var a=pick([2,5,10]),b=rnd(2,9);return mk(a*b+" में "+a+" कितनी बार आता है?","How many times does "+a+" go into "+a*b+"?",b)},
+function(){var a=rnd(1,3)*10+rnd(0,4);return mk("घड़ी में 6 बजे के बाद 30 मिनट हुए तो कौन सा समय? (साढ़े छह = 6:30)","What time is half past 6?",630,0,1200)},
+function(){return {h:"घड़ी में बड़ी सुई 6 पर हो तो कितने मिनट हुए?",e:"If the long hand is at 6, how many minutes past?",a:30,o:[30,6,60,15]}},
+function(){return {h:"घड़ी में बड़ी सुई 3 पर हो तो कितने मिनट हुए?",e:"If the long hand is at 3, how many minutes past?",a:15,o:[15,3,30,45]}},
+function(){return {h:"घड़ी में बड़ी सुई 9 पर हो तो कितने मिनट हुए?",e:"If the long hand is at 9, how many minutes past?",a:45,o:[45,9,30,15]}},
+function(){return {h:"आधे घंटे में कितने मिनट होते हैं?",e:"How many minutes in half an hour?",a:30,o:[30,15,60,45]}},
+function(){return {h:"एक चौथाई घंटे में कितने मिनट होते हैं?",e:"How many minutes in a quarter of an hour?",a:15,o:[15,30,45,60]}},
+function(){return {h:"जनवरी में कितने दिन होते हैं?",e:"How many days in January?",a:31,o:[31,30,28,29]}},
+function(){return {h:"अप्रैल में कितने दिन होते हैं?",e:"How many days in April?",a:30,o:[30,31,28,29]}},
+function(){return {h:"फ़रवरी में (सामान्य वर्ष में) कितने दिन होते हैं?",e:"How many days in February in a normal year?",a:28,o:[28,29,30,31]}},
+function(){return {h:"सप्ताह का आख़िरी दिन कौन सा माना जाता है?",e:"Which is the last day of the week?",a:"शनिवार",o:["शनिवार","रविवार","सोमवार","शुक्रवार"]}},
+function(){var a=rnd(1,5)*10,b=rnd(1,5)*10;return mk("₹"+a+" और ₹"+b+" को जोड़ो।","Add Rs "+a+" and Rs "+b+".",a+b)},
+function(){var a=rnd(5,9)*10,b=rnd(1,4)*10;return mk("₹"+a+" में से ₹"+b+" घटाओ।","Subtract Rs "+b+" from Rs "+a+".",a-b)},
+function(){var a=rnd(2,9),b=rnd(2,9);return mk("एक पेन ₹"+a+" का है। "+b+" पेन कितने रुपये के?","A pen costs Rs "+a+". Cost of "+b+" pens?",a*b)},
+function(){var a=rnd(20,90),b=rnd(5,19);return mk("मीना के पास ₹"+a+" थे। उसने ₹"+b+" की टॉफ़ी ख़रीदी। कितने बचे?","Meena had Rs "+a+". She bought toffees for Rs "+b+". How much is left?",a-b)},
+function(){var a=pick([2,5,10]),b=rnd(2,6);return mk(a+" रुपये के "+b+" सिक्कों का कुल मूल्य?","Total value of "+b+" coins of Rs "+a+"?",a*b)},
+function(){var a=pick([10,20,50]),b=rnd(2,5);return mk(a+" रुपये के "+b+" नोटों का कुल मूल्य?","Total value of "+b+" notes of Rs "+a+"?",a*b)},
+function(){var a=pick([5,10,20,50]);return mk("₹100 में ₹"+a+" के कितने नोट बनेंगे?","How many Rs "+a+" notes make Rs 100?",100/a,1,20)},
+function(){var a=rnd(1,9)*10;return mk("₹"+a+" में कितने पैसे?","How many paise in Rs "+a+"?",a*100,100,1000)},
+function(){var a=rnd(1,6),b=rnd(1,6);return mk(a+" मीटर और "+b+" मीटर को जोड़ो।","Add "+a+" m and "+b+" m.",a+b)},
+function(){var a=rnd(5,12),b=rnd(1,4);return mk(a+" किलो आटे में से "+b+" किलो ख़र्च हुआ। कितना बचा?","Out of "+a+" kg flour, "+b+" kg was used. How much is left?",a-b)},
+function(){var a=rnd(1,5),b=rnd(1,5);return mk(a+" लीटर और "+b+" लीटर दूध मिलाकर कितना?","How much milk is "+a+" L and "+b+" L together?",a+b)},
+function(){var a=rnd(5,9),b=rnd(1,4);return mk("एक बाल्टी में "+a+" लीटर पानी है। "+b+" लीटर निकाला। कितना बचा?","A bucket has "+a+" L water. "+b+" L taken out. How much is left?",a-b)},
+function(){var p=pick([["गेंद","गोला","ball","sphere"],["पासा","घन","dice","cube"],["डिब्बा","घनाभ","box","cuboid"],["टोपी (जोकर वाली)","शंकु","joker cap","cone"],["डिब्बा (गोल)","बेलन","tin can","cylinder"]]);return {h:p[0]+" किस आकार की होती है?",e:"A "+p[2]+" has the shape of a?",a:p[1],o:["गोला","घन","घनाभ","शंकु","बेलन"].filter(function(x){return x!=p[1]}).sort(function(){return Math.random()-.5}).slice(0,3).concat([p[1]])}},
+function(){return {h:"वर्ग की सभी भुजाएँ कैसी होती हैं?",e:"All sides of a square are?",a:"बराबर",o:["बराबर","अलग-अलग","छोटी","बड़ी"]}},
+function(){return {h:"आयत की आमने-सामने की भुजाएँ कैसी होती हैं?",e:"Opposite sides of a rectangle are?",a:"बराबर",o:["बराबर","अलग-अलग","छोटी","बड़ी"]}},
+function(){return {h:"त्रिभुज के कितने कोने होते हैं?",e:"How many corners does a triangle have?",a:3,o:[3,4,5,2]}},
+function(){return {h:"वर्ग के कितने कोने होते हैं?",e:"How many corners does a square have?",a:4,o:[4,3,5,2]}},
+function(){return {h:"गोले में कितने कोने होते हैं?",e:"How many corners does a circle have?",a:0,o:[0,1,2,3]}},
+function(){var a=rnd(2,8);return mk("चित्र में "+a+" तारे हैं और "+a+" और जोड़ दिए। कुल कितने?","There are "+a+" stars and "+a+" more are added. How many in all?",a*2)},
+function(){var a=rnd(3,9),b=rnd(1,2);return mk("एक पेड़ पर "+a+" चिड़ियाँ थीं। "+b+" उड़ गईं। कितनी बचीं?","There were "+a+" birds on a tree. "+b+" flew away. How many are left?",a-b)},
+function(){var a=rnd(5,9),b=rnd(2,4);return mk("बाग़ में "+a+" फूल थे। "+b+" और खिले। कुल कितने?","A garden had "+a+" flowers. "+b+" more bloomed. How many in all?",a+b)},
+function(){var a=rnd(20,60),b=rnd(10,39);return mk("__ + "+b+" = "+(a+b)+". खाली जगह में क्या आएगा?","__ + "+b+" = "+(a+b)+". What goes in the blank?",a)},
+function(){var a=rnd(30,80),b=rnd(10,29);return mk(a+" − __ = "+(a-b)+". खाली जगह में क्या आएगा?",a+" − __ = "+(a-b)+". What goes in the blank?",b)},
+function(){var a=rnd(2,9),b=rnd(2,9);return mk(a+" × __ = "+(a*b)+". खाली जगह में क्या आएगा?",a+" × __ = "+(a*b)+". What goes in the blank?",b)},
+function(){var a=rnd(3,9)*10,b=rnd(1,9);return mk(a+" + "+b+" = ?",a+" + "+b+" = ?",a+b)},
+function(){var a=rnd(4,9)*10+rnd(1,9),b=rnd(1,9);return mk(a+" − "+b+" = ?",a+" − "+b+" = ?",a-b)},
+function(){var a=rnd(1,5)*100+rnd(1,9)*10,b=rnd(1,5)*100;return mk(a+" + "+b+" = ?",a+" + "+b+" = ?",a+b)},
+function(){var a=rnd(6,9)*100,b=rnd(1,5)*100;return mk(a+" − "+b+" = ?",a+" − "+b+" = ?",a-b)},
+function(){var n=rnd(2,9);return mk(n+" जोड़ "+n+" जोड़ "+n+" = ?",n+" + "+n+" + "+n+" = ?",n*3)},
+function(){var n=rnd(1,9);return mk("10 में कितना जोड़ें कि "+(10+n)+" हो जाए?","What to add to 10 to get "+(10+n)+"?",n,1,9)},
+function(){var n=rnd(1,9);return mk("20 में कितना जोड़ें कि "+(20+n)+" हो जाए?","What to add to 20 to get "+(20+n)+"?",n,1,9)},
+function(){var n=rnd(1,9);return mk("100 में से "+n*10+" घटाओ।","Subtract "+n*10+" from 100.",100-n*10)},
+function(){var n=rnd(2,9);return mk(n+" गुना 10 = ?",n+" times 10 = ?",n*10)},
+function(){var n=rnd(2,9);return mk(n+" गुना 5 = ?",n+" times 5 = ?",n*5)},
+function(){var n=rnd(2,9);return mk(n+" गुना 2 = ?",n+" times 2 = ?",n*2)},
+function(){var n=rnd(2,9);return mk(n+" गुना 3 = ?",n+" times 3 = ?",n*3)},
+function(){var n=rnd(2,9);return mk(n+" गुना 4 = ?",n+" times 4 = ?",n*4)},
+function(){var n=rnd(1,10);return mk(n*10+" में 10 की कितनी दहाइयाँ?",n*10+" has how many tens?",n,1,10)},
+function(){var n=rnd(11,99);return mk(n+" को दहाई और इकाई में तोड़ो: दहाई + इकाई = ?",n+" = tens + ones. What is tens × 10?",Math.floor(n/10)*10,10,90)},
+function(){var n=rnd(101,999);return mk(n+" में दहाई का अंक कौन सा है?","Tens digit of "+n+"?",Math.floor(n/10)%10,0,9)},
+function(){var n=rnd(101,999);return mk(n+" में इकाई का अंक कौन सा है?","Ones digit of "+n+"?",n%10,0,9)},
+function(){var n=rnd(10,99);return mk(n+" से 1 कम?","One less than "+n+"?",n-1)},
+function(){var n=rnd(10,99);return mk(n+" से 1 ज़्यादा?","One more than "+n+"?",n+1)},
+function(){var n=rnd(11,99);return mk(n+" से 10 ज़्यादा?","Ten more than "+n+"?",n+10)},
+function(){var n=rnd(20,99);return mk(n+" से 10 कम?","Ten less than "+n+"?",n-10)},
+function(){var n=rnd(101,899);return mk(n+" से 100 ज़्यादा?","One hundred more than "+n+"?",n+100)},
+function(){var n=rnd(201,999);return mk(n+" से 100 कम?","One hundred less than "+n+"?",n-100)}
+];
+getQs=function(c,s,L){
+var isMath=(s=="गणित"||s=="Maths"||s=="Math"||s=="maths");
+if(!isMath||c!=2)return PREV3(c,s,L);
+if(Math.random()<0.5)return PREV3(c,s,L);
+var out=[],seen={},z=0;
+while(out.length<5&&z++<80){
+var g=pick(H)(),key=g.h;
+if(seen[key])continue;seen[key]=1;
+var shuffled=g.o.slice().sort(function(){return Math.random()-.5});
+var isEn=(L==="en"||s==="Maths");
+out.push({q:isEn?g.e:g.h,o:shuffled.map(String),a:String(g.a)})}
+return out.length?out:PREV3(c,s,L)};
+})();
+    </script>
